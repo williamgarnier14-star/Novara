@@ -136,6 +136,7 @@ export const PROJECTS = [
     text: 'Site multi-pages complet : estimation, biens en vente, conseils et avis clients.',
     alt: 'Aperçu du site Emilie Caignet Immobilier',
     image: 'emilie',
+    activity: 'Immobilier',
   },
   {
     url: 'https://velora-nine-pink.vercel.app',
@@ -144,6 +145,7 @@ export const PROJECTS = [
     text: 'Site élégant pour un restaurant : la maison, les menus dégustation, les accords mets et vins et la réservation.',
     alt: 'Aperçu du site du restaurant Velora',
     image: 'velora',
+    activity: 'Restaurant',
   },
   {
     url: 'https://arbois.vercel.app',
@@ -152,6 +154,7 @@ export const PROJECTS = [
     text: 'Site pour un artisan menuisier : savoir-faire, réalisations, l\'atelier et demande de devis.',
     alt: 'Aperçu du site de la menuiserie Arbois',
     image: 'arbois',
+    activity: 'Menuiserie',
   },
 ]
 

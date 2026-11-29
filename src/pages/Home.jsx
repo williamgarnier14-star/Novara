@@ -227,17 +227,34 @@ function FaqItem({ q, a, index }) {
 const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb }
 
 function Projects() {
+  const [filter, setFilter] = useState('Tous')
+  const activities = ['Tous', ...PROJECTS.map((p) => p.activity)]
+  const shown = filter === 'Tous' ? PROJECTS : PROJECTS.filter((p) => p.activity === filter)
   return (
     <section id="realisations" className="mx-auto max-w-[1180px] scroll-mt-24 px-6 py-24 md:py-32">
       <SectionHead eyebrow="Réalisations" title="Exemples de réalisations" />
-      <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((p, i) => (
+      <div className="fade-up fade-up-2 mt-10 flex flex-wrap justify-center gap-2.5" role="group" aria-label="Filtrer par activité">
+        {activities.map((a) => (
+          <button
+            key={a}
+            type="button"
+            onClick={() => setFilter(a)}
+            aria-pressed={filter === a}
+            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 ${filter === a ? 'bg-blue-glow text-white' : 'border border-white/15 bg-white/[0.04] text-slate-body hover:border-white/30 hover:text-white'}`}
+            style={filter === a ? { boxShadow: '0 0 18px rgba(59,108,224,0.35)' } : undefined}
+          >
+            {a}
+          </button>
+        ))}
+      </div>
+      <div className={`mt-10 grid gap-6 ${shown.length === 1 ? 'mx-auto max-w-[720px]' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
+        {shown.map((p, i) => (
           <a
             key={p.url}
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`fade-up fade-up-${i + 1} group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm transition-colors duration-200 hover:border-white/20`}
+            className={`group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm transition-colors duration-200 hover:border-white/20`}
           >
             <div className="overflow-hidden">
               <img
