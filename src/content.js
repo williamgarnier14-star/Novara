@@ -156,6 +156,15 @@ export const PROJECTS = [
     image: 'arbois',
     activity: 'Menuiserie',
   },
+  {
+    url: 'https://exemple-p-tisserie-chi.vercel.app',
+    category: 'Site vitrine — Pâtisserie à Saint-Malo',
+    name: 'Maison Valmont',
+    text: 'Site raffiné pour une pâtisserie : créations, commandes sur mesure, boutique et réservation de dégustation.',
+    alt: 'Aperçu du site de la pâtisserie Maison Valmont',
+    image: 'valmont',
+    activity: 'Pâtisserie',
+  },
 ]
 
 export const FAQ = [

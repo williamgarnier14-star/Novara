@@ -5,6 +5,7 @@ import { Shell, SectionHead, Stars, inputCls } from '../components/ui.jsx'
 import projectThumb from '../assets/emilie-project-thumb.jpg'
 import veloraThumb from '../assets/velora-project-thumb.jpg'
 import arboisThumb from '../assets/arbois-project-thumb.jpg'
+import valmontThumb from '../assets/valmont-project-thumb.jpg'
 import PresentationVideo from '../components/PresentationVideo.jsx'
 
 const ICONS = { zap: Zap, palette: Palette, wallet: Wallet, lifebuoy: LifeBuoy }
@@ -224,7 +225,7 @@ function FaqItem({ q, a, index }) {
   )
 }
 
-const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb }
+const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb }
 
 function Projects() {
   const [filter, setFilter] = useState('Tous')
@@ -247,7 +248,7 @@ function Projects() {
           </button>
         ))}
       </div>
-      <div className={`mt-10 grid gap-6 ${shown.length === 1 ? 'mx-auto max-w-[720px]' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
+      <div className={`mt-10 grid gap-6 ${shown.length === 1 ? 'mx-auto max-w-[720px]' : shown.length === 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2'}`}>
         {shown.map((p, i) => (
           <a
             key={p.url}
