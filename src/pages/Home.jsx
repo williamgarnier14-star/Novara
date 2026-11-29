@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Bot, Check, ChevronDown, Globe, LifeBuoy, LoaderCircle, Palette, Play, Star, Wallet, X, Zap } from 'lucide-react'
-import { PROFILES, KEY_FACTS, WHY, STEPS, PLANS, FAQ, FORM_WEB, EXTERNAL } from '../content.js'
+import { PROFILES, KEY_FACTS, WHY, STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, EXTERNAL } from '../content.js'
 import { Shell, SectionHead, Stars, inputCls } from '../components/ui.jsx'
+import projectThumb from '../assets/emilie-project-thumb.jpg'
 import PresentationVideo from '../components/PresentationVideo.jsx'
 
 const ICONS = { zap: Zap, palette: Palette, wallet: Wallet, lifebuoy: LifeBuoy }
@@ -221,6 +222,41 @@ function FaqItem({ q, a, index }) {
   )
 }
 
+function Projects() {
+  const p = PROJECTS[0]
+  return (
+    <section id="realisations" className="mx-auto max-w-[1180px] scroll-mt-24 px-6 py-24 md:py-32">
+      <SectionHead eyebrow="Réalisations" title="Des sites pensés pour convertir" />
+      <a
+        href={p.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fade-up fade-up-2 group mx-auto mt-14 flex max-w-[880px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm transition-colors duration-200 hover:border-white/20"
+      >
+        <div className="overflow-hidden">
+          <img
+            src={projectThumb}
+            alt={p.alt}
+            width="1600"
+            height="1000"
+            className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </div>
+        <div className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-blue-soft">{p.category}</p>
+            <p className="mt-1.5 text-lg font-semibold text-white">{p.name}</p>
+            <p className="mt-1 text-[14px] text-slate-body">{p.text}</p>
+          </div>
+          <span className="inline-flex flex-none items-center gap-1.5 rounded-full border-2 border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 group-hover:border-white/30">
+            Voir le site <ArrowUpRight size={15} />
+          </span>
+        </div>
+      </a>
+    </section>
+  )
+}
+
 function Faq() {
   return (
     <section id="faq" className="mx-auto max-w-[760px] scroll-mt-24 px-6 py-24 md:py-32">
@@ -241,6 +277,7 @@ export default function Home() {
       <Why />
       <Process />
       <Pricing />
+      <Projects />
       <Faq />
       <Contact />
     </Shell>
