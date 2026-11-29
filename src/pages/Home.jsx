@@ -4,6 +4,7 @@ import { PROFILES, KEY_FACTS, WHY, STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, EXTERN
 import { Shell, SectionHead, Stars, inputCls } from '../components/ui.jsx'
 import projectThumb from '../assets/emilie-project-thumb.jpg'
 import veloraThumb from '../assets/velora-project-thumb.jpg'
+import arboisThumb from '../assets/arbois-project-thumb.jpg'
 import PresentationVideo from '../components/PresentationVideo.jsx'
 
 const ICONS = { zap: Zap, palette: Palette, wallet: Wallet, lifebuoy: LifeBuoy }
@@ -223,13 +224,13 @@ function FaqItem({ q, a, index }) {
   )
 }
 
-const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb }
+const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb }
 
 function Projects() {
   return (
     <section id="realisations" className="mx-auto max-w-[1180px] scroll-mt-24 px-6 py-24 md:py-32">
       <SectionHead eyebrow="Réalisations" title="Exemples de réalisations" />
-      <div className="mt-14 grid gap-6 lg:grid-cols-2">
+      <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {PROJECTS.map((p, i) => (
           <a
             key={p.url}

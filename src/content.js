@@ -145,6 +145,14 @@ export const PROJECTS = [
     alt: 'Aperçu du site du restaurant Velora',
     image: 'velora',
   },
+  {
+    url: 'https://arbois.vercel.app',
+    category: 'Site vitrine — Menuisier à Saint-Malo',
+    name: 'Arbois',
+    text: 'Site pour un artisan menuisier : savoir-faire, réalisations, l\'atelier et demande de devis.',
+    alt: 'Aperçu du site de la menuiserie Arbois',
+    image: 'arbois',
+  },
 ]
 
 export const FAQ = [
