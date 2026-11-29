@@ -135,6 +135,15 @@ export const PROJECTS = [
     name: 'Emilie Caignet Immobilier',
     text: 'Site multi-pages complet : estimation, biens en vente, conseils et avis clients.',
     alt: 'Aperçu du site Emilie Caignet Immobilier',
+    image: 'emilie',
+  },
+  {
+    url: 'https://velora-nine-pink.vercel.app',
+    category: 'Site vitrine — Restaurant gastronomique',
+    name: 'Velora',
+    text: 'Site élégant pour un restaurant : la maison, les menus dégustation, les accords mets et vins et la réservation.',
+    alt: 'Aperçu du site du restaurant Velora',
+    image: 'velora',
   },
 ]
 
