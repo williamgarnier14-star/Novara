@@ -14,7 +14,7 @@ export function Background() {
         className="animate-breathe absolute h-[600px] w-[600px] rounded-full blur-[100px]"
         style={{ bottom: '-150px', left: '-100px', background: 'radial-gradient(circle, rgba(110,143,232,0.10) 0%, transparent 70%)', animationDelay: '2s' }}
       />
-      <svg className="absolute -right-24 top-24 h-[620px] w-[620px] opacity-[0.07] md:right-0" viewBox="0 0 24 24" fill="none" stroke="#6E8FE8" strokeWidth="0.35">
+      <svg className="n-motif absolute -right-24 top-24 h-[620px] w-[620px] opacity-[0.07] md:right-0" viewBox="0 0 24 24" fill="none" stroke="#6E8FE8" strokeWidth="0.35">
         <path d="M2.5 2V22M4.4 2V22M6.3 2V22M17.7 2V22M19.6 2V22M21.5 2V22" />
         <path d="M6.3 2.3L17.7 16.8M6.3 4.9L17.7 19.4M6.3 7.5L17.7 22" />
       </svg>
@@ -118,7 +118,7 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', h
         <a
           href={cta.href}
           {...ext}
-          className="hidden flex-none items-center gap-1.5 rounded-full bg-blue-glow px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue-deep lg:inline-flex"
+          className="hidden flex-none items-center gap-1.5 rounded-full bg-blue-glow px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 active:scale-[0.97] hover:bg-blue-deep lg:inline-flex"
         >
           {cta.label} <ArrowUpRight size={15} />
         </a>
@@ -192,7 +192,7 @@ export function Footer({ current = '/' }) {
 export function SectionHead({ eyebrow, title, className = '', id }) {
   return (
     <div className="text-center">
-      <span className="fade-up mx-auto flex h-5 w-fit items-end gap-[3px]" aria-hidden="true">
+      <span className="fade-up stripes mx-auto flex h-5 w-fit items-end gap-[3px]" aria-hidden="true">
         <i className="block h-full w-[2px] rounded-full bg-blue-soft/70" />
         <i className="block h-full w-[2px] rounded-full bg-blue-soft/70" />
         <i className="block h-full w-[2px] rounded-full bg-blue-glow" />

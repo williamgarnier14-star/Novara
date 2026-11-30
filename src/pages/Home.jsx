@@ -12,21 +12,21 @@ function Hero() {
   return (
     <section className="px-6 pb-16 pt-32 text-center md:pb-20 md:pt-40">
       <div className="mx-auto max-w-[880px]">
-        <div className="fade-up inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[13px] font-medium text-slate-body">
+        <div className="hero-in hero-fade inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[13px] font-medium text-slate-body">
           <span className="animate-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-blue-glow" />
           Sites web dès 490 € · livrés en 1 à 3 jours
         </div>
-        <h1 className="fade-up fade-up-1 mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-white md:text-7xl">
-          Plus de visibilité, <span className="font-serif italic text-blue-soft">plus de clients</span>.
+        <h1 className="hero-in hero-lead mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-white md:text-7xl">
+          Plus de visibilité, <span className="hero-accent font-serif italic text-blue-soft">plus de clients</span>.
         </h1>
-        <p className="fade-up fade-up-2 mx-auto mt-6 max-w-[620px] text-lg leading-relaxed text-slate-body md:text-xl">
+        <p className="hero-in hero-sub mx-auto mt-6 max-w-[620px] text-lg leading-relaxed text-slate-body md:text-xl">
           Des sites sur mesure, rapides et visibles sur Google, pour les indépendants et les petites entreprises.
         </p>
-        <div className="fade-up fade-up-3 mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
+        <div className="hero-in hero-cta mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
           <a
             href={FORM_WEB}
             {...EXTERNAL}
-            className="rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-blue-deep"
+            className="rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:-translate-y-px hover:bg-blue-deep"
             style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
           >
             <span className="inline-flex items-center gap-2">Démarrer mon projet <ArrowUpRight size={17} /></span>
@@ -38,11 +38,11 @@ function Hero() {
             Voir les tarifs
           </a>
         </div>
-        <p className="fade-up fade-up-3 mt-4 text-[13px] text-slate-body">Formulaire de 3 minutes, s’ouvre dans un nouvel onglet.</p>
+        <p className="hero-in hero-note mt-4 text-[13px] text-slate-body">Formulaire de 3 minutes, s’ouvre dans un nouvel onglet.</p>
         <a
           href="#realisations"
           aria-label="Découvrir"
-          className="fade-up fade-up-4 mt-10 inline-flex flex-col items-center gap-2 text-[13px] font-medium text-slate-body transition-colors duration-200 hover:text-white"
+          className="hero-in hero-note mt-10 inline-flex flex-col items-center gap-2 text-[13px] font-medium text-slate-body transition-colors duration-200 hover:text-white"
         >
           Découvrir
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15">
@@ -65,7 +65,7 @@ function Contact() {
         <a
           href={FORM_WEB}
           {...EXTERNAL}
-          className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-blue-deep"
+          className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:-translate-y-px hover:bg-blue-deep"
           style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
         >
           Démarrer mon projet <ArrowUpRight size={17} />
@@ -182,11 +182,11 @@ function Projects() {
       <div className={`mt-10 grid gap-6 ${shown.length === 1 ? 'mx-auto max-w-[720px]' : shown.length === 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2'}`}>
         {shown.map((p, i) => (
           <a
-            key={p.url}
+            key={`${filter}-${p.url}`}
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-colors duration-200 hover:border-white/20`}
+            className={`card-swap group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-colors duration-200 hover:border-white/20`}
           >
             <div className="overflow-hidden">
               <img

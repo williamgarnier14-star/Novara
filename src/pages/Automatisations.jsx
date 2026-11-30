@@ -21,7 +21,7 @@ function PrimaryCta({ className = '' }) {
     <a
       href={FORM_AUTO}
       {...EXTERNAL}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-blue-deep ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:-translate-y-px hover:bg-blue-deep ${className}`}
       style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
     >
       Décrire mon quotidien <ArrowRight size={17} />
