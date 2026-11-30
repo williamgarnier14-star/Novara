@@ -14,13 +14,13 @@ function Hero() {
       <div className="mx-auto max-w-[880px]">
         <div className="fade-up inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[13px] font-medium text-slate-body">
           <span className="animate-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-blue-glow" />
-          Pays de Saint-Malo · sites dès 490 €
+          Sites web dès 490 € · livrés en 1 à 3 jours
         </div>
         <h1 className="fade-up fade-up-1 mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-white md:text-7xl">
           Plus de visibilité, <span className="font-serif italic text-blue-soft">plus de clients</span>.
         </h1>
         <p className="fade-up fade-up-2 mx-auto mt-6 max-w-[620px] text-lg leading-relaxed text-slate-body md:text-xl">
-          Des sites sur mesure, rapides et visibles sur Google, livrés en 1 à 3 jours pour les indépendants et les petites entreprises.
+          Des sites sur mesure, rapides et visibles sur Google, pour les indépendants et les petites entreprises.
         </p>
         <div className="fade-up fade-up-3 mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
           <a
