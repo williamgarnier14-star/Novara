@@ -130,7 +130,7 @@ export const PLANS = [
 
 export const PROJECTS = [
   {
-    url: 'https://emilie-caignet-immobilier.vercel.app/',
+    url: 'https://www.emiliecaignetimmobilier.fr',
     category: 'Site vitrine — Mandataire immobilier',
     name: 'Emilie Caignet Immobilier',
     text: 'Site multi-pages complet : estimation, biens en vente, conseils et avis clients.',
