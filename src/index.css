@@ -32,9 +32,9 @@ body {
 
 .fade-up {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateX(-56px);
   filter: blur(6px);
-  transition: opacity 0.75s var(--ease-soft), transform 0.75s var(--ease-soft), filter 0.75s var(--ease-soft);
+  transition: opacity 0.85s var(--ease-soft), transform 0.85s var(--ease-soft), filter 0.85s var(--ease-soft);
 }
 .fade-up.in-view {
   opacity: 1;
