@@ -131,7 +131,7 @@ export const PLANS = [
 export const PROJECTS = [
   {
     url: 'https://www.emiliecaignetimmobilier.fr',
-    category: 'Site vitrine — Mandataire immobilier',
+    category: 'Mandataire immobilier',
     name: 'Emilie Caignet Immobilier',
     text: 'Site multi-pages complet : estimation, biens en vente, conseils et avis clients.',
     alt: 'Aperçu du site Emilie Caignet Immobilier',
@@ -140,7 +140,7 @@ export const PROJECTS = [
   },
   {
     url: 'https://velora-nine-pink.vercel.app',
-    category: 'Site vitrine — Restaurant gastronomique',
+    category: 'Restaurant gastronomique',
     name: 'Velora',
     text: 'Site élégant pour un restaurant : la maison, les menus dégustation, les accords mets et vins et la réservation.',
     alt: 'Aperçu du site du restaurant Velora',
@@ -149,7 +149,7 @@ export const PROJECTS = [
   },
   {
     url: 'https://arbois.vercel.app',
-    category: 'Site vitrine — Menuisier à Saint-Malo',
+    category: 'Menuisier à Saint-Malo',
     name: 'Arbois',
     text: 'Site pour un artisan menuisier : savoir-faire, réalisations, l\'atelier et demande de devis.',
     alt: 'Aperçu du site de la menuiserie Arbois',
@@ -158,7 +158,7 @@ export const PROJECTS = [
   },
   {
     url: 'https://exemple-p-tisserie-chi.vercel.app',
-    category: 'Site vitrine — Pâtisserie à Saint-Malo',
+    category: 'Pâtisserie à Saint-Malo',
     name: 'Maison Valmont',
     text: 'Site raffiné pour une pâtisserie : créations, commandes sur mesure, boutique et réservation de dégustation.',
     alt: 'Aperçu du site de la pâtisserie Maison Valmont',
