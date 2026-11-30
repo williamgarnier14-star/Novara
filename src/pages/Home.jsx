@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Bot, Check, ChevronDown, Globe, LifeBuoy, LoaderCircle, Palette, Play, Star, Wallet, X, Zap } from 'lucide-react'
-import { PROFILES, KEY_FACTS, WHY, STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, EXTERNAL } from '../content.js'
+import { ArrowUpRight, Check, ChevronDown } from 'lucide-react'
+import { STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, EXTERNAL } from '../content.js'
 import { Shell, SectionHead, Stars, inputCls } from '../components/ui.jsx'
 import projectThumb from '../assets/emilie-project-thumb.jpg'
 import veloraThumb from '../assets/velora-project-thumb.jpg'
 import arboisThumb from '../assets/arbois-project-thumb.jpg'
 import valmontThumb from '../assets/valmont-project-thumb.jpg'
 import PresentationVideo from '../components/PresentationVideo.jsx'
-
-const ICONS = { zap: Zap, palette: Palette, wallet: Wallet, lifebuoy: LifeBuoy }
 
 function Hero() {
   return (
@@ -22,7 +20,7 @@ function Hero() {
           Plus de visibilité, <span className="font-serif italic text-blue-soft">plus de clients</span>.
         </h1>
         <p className="fade-up fade-up-2 mx-auto mt-6 max-w-[620px] text-lg leading-relaxed text-slate-body md:text-xl">
-          Je conçois et développe des sites sur mesure pour les indépendants et petites entreprises qui veulent un site rapide, soigné, et pensé pour convertir — pas un simple gabarit.
+          Des sites sur mesure, rapides et visibles sur Google, pour les indépendants et les petites entreprises.
         </p>
         <div className="fade-up fade-up-3 mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
           <a
@@ -40,9 +38,8 @@ function Hero() {
             Voir les tarifs
           </a>
         </div>
-        <PresentationVideo className="fade-up fade-up-4 mt-10" src="/presentation.mp4" poster="/presentation-poster.jpg" duration="0:45" label="Voir ma présentation" />
         <a
-          href="#pour-qui"
+          href="#realisations"
           aria-label="Découvrir"
           className="fade-up fade-up-4 mt-10 inline-flex flex-col items-center gap-2 text-[13px] font-medium text-slate-body transition-colors duration-200 hover:text-white"
         >
@@ -72,73 +69,6 @@ function Contact() {
         >
           Démarrer mon projet <ArrowUpRight size={17} />
         </a>
-      </div>
-    </section>
-  )
-}
-
-function ForWho() {
-  return (
-    <section id="pour-qui" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-24 md:py-32">
-      <SectionHead eyebrow="Pour qui" title="Deux profils, une seule exigence : un site qui travaille pour vous." className="mx-auto max-w-lg" />
-      <div className="mt-14 grid gap-6 md:grid-cols-2">
-        {PROFILES.map((p, i) => (
-          <div key={p.n} className={`fade-up fade-up-${i + 1} rounded-2xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-sm`}>
-            <p className="text-5xl font-extrabold leading-none text-white/10">{p.n}</p>
-            <span className="mt-4 inline-block rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-slate-body">{p.badge}</span>
-            <h3 className="mt-4 text-xl font-bold text-white">{p.title}</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-slate-body">{p.text}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-// GEO : un bloc de faits courts et précis que Google et les IA peuvent citer tel quel
-function KeyFacts() {
-  return (
-    <section id="en-bref" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 pb-24 md:pb-32" aria-labelledby="en-bref-title">
-      <div className="fade-up rounded-2xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-sm md:p-10">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-blue-soft">En bref</p>
-        <h2 id="en-bref-title" className="mt-3 text-2xl font-bold tracking-tight text-white md:text-3xl">
-          Création de site web sur mesure pour indépendants, artisans et PME
-        </h2>
-        <p className="mt-4 max-w-[760px] text-[15px] leading-relaxed text-slate-body">
-          Agence Novara crée des sites internet sur mesure, rapides et optimisés pour Google, pour les indépendants et les petites entreprises qui veulent transformer leurs visiteurs en clients. Chaque site est conçu à partir de zéro, sans modèle générique, avec un prix fixe annoncé dès le départ.
-        </p>
-        <dl className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-          {KEY_FACTS.map((f) => (
-            <div key={f.label} className="border-t border-white/10 pt-4">
-              <dt className="text-[12px] font-semibold uppercase tracking-wide text-blue-soft">{f.label}</dt>
-              <dd className="mt-1.5 text-[14.5px] leading-relaxed text-white">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  )
-}
-
-function Why() {
-  return (
-    <section className="bg-navy-900/50 py-24 md:py-32">
-      <div className="mx-auto max-w-[1080px] px-6">
-        <SectionHead eyebrow="Pourquoi Agence Novara" title="Une approche simple, sans mauvaise surprise" />
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY.map((w, i) => {
-            const Icon = ICONS[w.icon]
-            return (
-              <div key={w.title} className={`fade-up fade-up-${i + 1} rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm`}>
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-glow/15 text-blue-soft">
-                  <Icon size={18} />
-                </div>
-                <h3 className="mt-4 text-base font-semibold text-white">{w.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-slate-body">{w.text}</p>
-              </div>
-            )
-          })}
-        </div>
       </div>
     </section>
   )
@@ -284,6 +214,15 @@ function Projects() {
   )
 }
 
+function Video() {
+  return (
+    <section className="mx-auto max-w-[880px] px-6 pb-8 pt-16 text-center">
+      <SectionHead eyebrow="Présentation" title="Agence Novara en 45 secondes" />
+      <PresentationVideo className="fade-up fade-up-2 mt-10" src="/presentation.mp4" poster="/presentation-poster.jpg" duration="0:45" label="Voir la présentation" />
+    </section>
+  )
+}
+
 function Faq() {
   return (
     <section id="faq" className="mx-auto max-w-[760px] scroll-mt-24 px-6 py-24 md:py-32">
@@ -299,13 +238,11 @@ export default function Home() {
   return (
     <Shell current="/">
       <Hero />
-      <ForWho />
-      <KeyFacts />
-      <Why />
+      <Projects />
       <Process />
       <Pricing />
-      <Projects />
       <Faq />
+      <Video />
       <Contact />
     </Shell>
   )

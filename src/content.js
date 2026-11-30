@@ -181,24 +181,12 @@ export const FAQ = [
     a: "Oui. Chaque site est rapide, adapté au mobile et structuré pour les moteurs de recherche : titres, descriptions, données structurées et contenus clairs. Cette structure aide aussi les assistants IA comme ChatGPT, Gemini ou Perplexity à comprendre votre activité et à la recommander.",
   },
   {
-    q: "Quelle différence entre un site sur mesure et un site fait avec un modèle ?",
-    a: "Un modèle (template) est générique et partagé par des milliers de sites. Un site sur mesure est conçu pour votre activité, votre image et vos clients : il est plus rapide, se démarque davantage et est pensé pour transformer les visiteurs en demandes de contact.",
-  },
-  {
     q: 'Est-ce que je peux modifier le contenu moi-même après ?',
     a: 'Oui. Selon vos besoins, le site peut être livré avec une interface simple vous permettant de modifier textes et images, ou je peux rester disponible pour effectuer les mises à jour à votre place.',
   },
   {
-    q: 'Que se passe-t-il si je ne suis pas satisfait ?',
-    a: "Chaque formule inclut un nombre d'allers-retours de révisions pour ajuster le design avant la mise en ligne. L'objectif est toujours d'aboutir à un site qui vous convient pleinement.",
-  },
-  {
     q: 'Proposez-vous la maintenance après la mise en ligne ?',
     a: "Oui, sous forme d'accompagnement ponctuel ou d'un forfait mensuel selon vos besoins — nous en discutons ensemble une fois le site livré.",
-  },
-  {
-    q: 'Comment démarrer mon projet ?',
-    a: "Décrivez votre projet dans le formulaire de contact. Nous vous recontactons pour un premier échange offert de 30 minutes, sans engagement, puis nous vous proposons la formule adaptée et un délai précis.",
   },
 ]
 
