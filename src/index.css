@@ -59,3 +59,10 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Finitions typographiques et surfaces du navigateur */
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+::selection { background: rgba(59, 108, 224, 0.45); color: #fff; }
+html { scrollbar-color: #2a3a63 #060912; }
+a:focus-visible, button:focus-visible { outline: 2px solid #6E8FE8; outline-offset: 3px; }

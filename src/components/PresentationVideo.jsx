@@ -4,7 +4,7 @@ import { Play } from 'lucide-react'
 export default function PresentationVideo({ src, poster, duration, label, className = "" }) {
   const [playing, setPlaying] = useState(false)
   return (
-    <div className={`relative mx-auto max-w-[640px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm ${className}`}>
+    <div className={`relative mx-auto max-w-[640px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] ${className}`}>
       <div className="relative aspect-video bg-navy-900">
         {playing ? (
           <video
@@ -26,7 +26,7 @@ export default function PresentationVideo({ src, poster, duration, label, classN
             <span className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-navy-950/30" />
             <span
               className="relative flex h-16 w-16 flex-none items-center justify-center rounded-full bg-blue-glow text-white transition-transform duration-200 group-hover:scale-105"
-              style={{ boxShadow: '0 0 30px rgba(59,108,224,0.5)' }}
+              style={{ boxShadow: '0 14px 38px -14px rgba(2,6,23,0.85)' }}
             >
               <Play size={22} className="ml-0.5" fill="currentColor" />
             </span>

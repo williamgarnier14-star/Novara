@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, EXTERNAL } from '../content.js'
-import { Shell, SectionHead, Stars, inputCls } from '../components/ui.jsx'
+import { Shell, SectionHead } from '../components/ui.jsx'
 import projectThumb from '../assets/emilie-project-thumb.jpg'
 import veloraThumb from '../assets/velora-project-thumb.jpg'
 import arboisThumb from '../assets/arbois-project-thumb.jpg'
@@ -14,22 +14,22 @@ function Hero() {
       <div className="mx-auto max-w-[880px]">
         <div className="fade-up inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[13px] font-medium text-slate-body">
           <span className="animate-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-blue-glow" />
-          Sites web dès 490 € · livrés en 1 à 3 jours
+          Pays de Saint-Malo · sites dès 490 €
         </div>
         <h1 className="fade-up fade-up-1 mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-white md:text-7xl">
           Plus de visibilité, <span className="font-serif italic text-blue-soft">plus de clients</span>.
         </h1>
         <p className="fade-up fade-up-2 mx-auto mt-6 max-w-[620px] text-lg leading-relaxed text-slate-body md:text-xl">
-          Des sites sur mesure, rapides et visibles sur Google, pour les indépendants et les petites entreprises.
+          Des sites sur mesure, rapides et visibles sur Google, livrés en 1 à 3 jours pour les indépendants et les petites entreprises.
         </p>
         <div className="fade-up fade-up-3 mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
           <a
             href={FORM_WEB}
             {...EXTERNAL}
-            className="rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-blue-soft"
-            style={{ boxShadow: '0 0 24px rgba(59,108,224,0.35)' }}
+            className="rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-blue-deep"
+            style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
           >
-            Démarrer mon projet
+            <span className="inline-flex items-center gap-2">Démarrer mon projet <ArrowUpRight size={17} /></span>
           </a>
           <a
             href="#tarifs"
@@ -38,6 +38,7 @@ function Hero() {
             Voir les tarifs
           </a>
         </div>
+        <p className="fade-up fade-up-3 mt-4 text-[13px] text-slate-body">Formulaire de 3 minutes, s’ouvre dans un nouvel onglet.</p>
         <a
           href="#realisations"
           aria-label="Découvrir"
@@ -56,7 +57,7 @@ function Hero() {
 function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-[720px] scroll-mt-24 px-6 py-24 text-center md:py-32">
-      <div className="fade-up rounded-3xl border border-white/10 bg-white/[0.04] p-12 backdrop-blur-sm md:p-16">
+      <div className="fade-up rounded-3xl border border-white/10 bg-white/[0.04] p-12 md:p-16">
         <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">Prêt à avoir un site qui vous ressemble ?</h2>
         <p className="mx-auto mt-4 max-w-lg text-[15.5px] text-slate-body">
           Décrivez votre projet en quelques minutes. Nous vous recontactons pour un premier échange de 30 minutes, offert et sans engagement.
@@ -64,8 +65,8 @@ function Contact() {
         <a
           href={FORM_WEB}
           {...EXTERNAL}
-          className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-blue-soft"
-          style={{ boxShadow: '0 0 24px rgba(59,108,224,0.35)' }}
+          className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-blue-deep"
+          style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
         >
           Démarrer mon projet <ArrowUpRight size={17} />
         </a>
@@ -102,7 +103,7 @@ function Pricing() {
         {PLANS.map((p, i) => (
           <div
             key={p.name}
-            className={`fade-up fade-up-${i + 1} relative flex flex-col rounded-2xl border p-8 backdrop-blur-sm ${p.highlight ? 'border-blue-glow bg-white/[0.06]' : 'border-white/10 bg-white/[0.04]'}`}
+            className={`fade-up fade-up-${i + 1} relative flex flex-col rounded-2xl border p-8 ${p.highlight ? 'border-blue-glow bg-white/[0.06]' : 'border-white/10 bg-white/[0.04]'}`}
           >
             {p.highlight && (
               <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-blue-glow px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
@@ -123,9 +124,9 @@ function Pricing() {
             <a
               href={FORM_WEB}
               {...EXTERNAL}
-              className={`mt-8 rounded-xl px-6 py-3 text-center text-sm font-semibold transition-all duration-200 ${p.highlight ? 'bg-blue-glow text-white hover:bg-blue-soft' : 'border-2 border-white/15 text-white hover:border-white/30 hover:bg-white/[0.03]'}`}
+              className={`mt-8 rounded-xl px-6 py-3 text-center text-sm font-semibold transition-all duration-200 ${p.highlight ? 'bg-blue-glow text-white hover:bg-blue-deep' : 'border-2 border-white/15 text-white hover:border-white/30 hover:bg-white/[0.03]'}`}
             >
-              Choisir {p.name}
+              <span className="inline-flex items-center justify-center gap-1.5">Choisir {p.name} <ArrowUpRight size={15} /></span>
             </a>
           </div>
         ))}
@@ -137,7 +138,7 @@ function Pricing() {
 function FaqItem({ q, a, index }) {
   const [open, setOpen] = useState(false)
   return (
-    <div className={`fade-up fade-up-${Math.min(index + 1, 4)} overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm`}>
+    <div className={`fade-up fade-up-${Math.min(index + 1, 4)} overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]`}>
       <h3>
         <button
           type="button"
@@ -172,7 +173,7 @@ function Projects() {
             onClick={() => setFilter(a)}
             aria-pressed={filter === a}
             className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 ${filter === a ? 'bg-blue-glow text-white' : 'border border-white/15 bg-white/[0.04] text-slate-body hover:border-white/30 hover:text-white'}`}
-            style={filter === a ? { boxShadow: '0 0 18px rgba(59,108,224,0.35)' } : undefined}
+            style={filter === a ? { boxShadow: '0 14px 26px -14px rgba(2,6,23,0.85)' } : undefined}
           >
             {a}
           </button>
@@ -185,7 +186,7 @@ function Projects() {
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm transition-colors duration-200 hover:border-white/20`}
+            className={`group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-colors duration-200 hover:border-white/20`}
           >
             <div className="overflow-hidden">
               <img

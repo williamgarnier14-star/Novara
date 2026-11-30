@@ -13,7 +13,7 @@ export default function APropos() {
     <Shell current="/a-propos">
       <section className="px-6 pb-16 pt-28 md:pt-36">
         <div className="mx-auto grid max-w-[1080px] items-center gap-12 md:grid-cols-[320px_1fr]">
-          <div className="fade-up mx-auto flex aspect-square w-60 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-navy-800 to-navy-900 md:w-full" style={{ boxShadow: '0 0 60px rgba(59,108,224,0.25)' }}>
+          <div className="fade-up mx-auto flex aspect-square w-60 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-navy-800 to-navy-900 md:w-full" style={{ boxShadow: '0 14px 68px -14px rgba(2,6,23,0.85)' }}>
             {/* Remplacer par une photo d'Émilie : src/assets/emilie.jpg */}
             <span className="font-display text-6xl font-semibold text-blue-soft" aria-hidden="true">ÉC</span>
           </div>
@@ -30,7 +30,7 @@ export default function APropos() {
               <p>Mon approche reste la même : écouter, simplifier, puis vous rendre autonome.</p>
             </div>
             <div className="fade-up fade-up-3 mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={FORM_WEB} {...EXTERNAL} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-glow px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-soft">Démarrer un projet web <ArrowRight size={16} /></a>
+              <a href={FORM_WEB} {...EXTERNAL} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-glow px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-deep">Démarrer un projet web <ArrowRight size={16} /></a>
               <a href={FORM_AUTO} {...EXTERNAL} className="inline-flex items-center justify-center rounded-xl border-2 border-white/15 px-6 py-3 font-semibold text-white transition-colors hover:border-white/30">Décrire mon quotidien</a>
             </div>
           </div>

@@ -132,3 +132,19 @@ export const AUTO_FAQ = [
     a: 'Non. Les assistants préparent des brouillons, des listes d’actions ou des rappels. Vous validez avant tout envoi aux clients, et les cas qui demandent votre avis vous sont signalés.',
   },
 ]
+
+// Détails de livraison, présentés en questions fréquentes
+export const DELIVERY_FAQ = [
+  {
+    q: 'Puis-je tester la solution avant de valider ?',
+    a: 'Oui. Après la démonstration, vous disposez de 15 jours calendaires pour essayer la version de test sur des situations réelles. Au moins un aller-retour de modifications est inclus avant la validation finale.',
+  },
+  {
+    q: 'Que se passe-t-il après la validation ?',
+    a: 'Après validation écrite et règlement, nous installons la solution sur vos comptes. Vous recevez une formation, une notice et un dossier technique qui permet de la reprendre ou de la faire évoluer avec un autre prestataire.',
+  },
+  {
+    q: 'Et si un problème apparaît après la mise en service ?',
+    a: 'Vous disposez de 15 jours calendaires après la mise en service pour signaler un bug ou demander un dernier ajustement dans le périmètre prévu, avec ou sans abonnement de suivi.',
+  },
+]

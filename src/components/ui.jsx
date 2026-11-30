@@ -14,13 +14,10 @@ export function Background() {
         className="animate-breathe absolute h-[600px] w-[600px] rounded-full blur-[100px]"
         style={{ bottom: '-150px', left: '-100px', background: 'radial-gradient(circle, rgba(110,143,232,0.10) 0%, transparent 70%)', animationDelay: '2s' }}
       />
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }}
-      />
+      <svg className="absolute -right-24 top-24 h-[620px] w-[620px] opacity-[0.07] md:right-0" viewBox="0 0 24 24" fill="none" stroke="#6E8FE8" strokeWidth="0.35">
+        <path d="M2.5 2V22M4.4 2V22M6.3 2V22M17.7 2V22M19.6 2V22M21.5 2V22" />
+        <path d="M6.3 2.3L17.7 16.8M6.3 4.9L17.7 19.4M6.3 7.5L17.7 22" />
+      </svg>
     </div>
   )
 }
@@ -64,7 +61,7 @@ export function ScrollProgress() {
   }, [])
   return (
     <div className="fixed inset-x-0 top-0 z-[60] h-[3px]" aria-hidden="true">
-      <div ref={bar} className="h-full bg-blue-glow transition-[width] duration-100 ease-linear" style={{ width: '0%', boxShadow: '0 0 8px rgba(59,108,224,0.6)' }} />
+      <div ref={bar} className="h-full bg-blue-glow transition-[width] duration-100 ease-linear" style={{ width: '0%' }} />
     </div>
   )
 }
@@ -78,7 +75,7 @@ export function Logo({ className = 'text-lg', size = 46 }) {
         width={size}
         height={size}
         className="flex-none rounded-full"
-        style={{ width: size, height: size, boxShadow: '0 0 18px rgba(59,108,224,0.35)' }}
+        style={{ width: size, height: size, boxShadow: '0 14px 26px -14px rgba(2,6,23,0.85)' }}
       />
       <span className="font-display font-semibold tracking-[0.04em] text-white">
         <span className="whitespace-nowrap">AGENCE NOVARA</span>
@@ -87,16 +84,27 @@ export function Logo({ className = 'text-lg', size = 46 }) {
   )
 }
 
+// Sur la page Automatisations, « Tarifs » et « Contact » restent sur la page
+export function pageNav(current) {
+  if (current !== '/automatisations') return NAV
+  return NAV.map((l) =>
+    l.label === 'Tarifs' ? { ...l, href: '/automatisations#tarifs' }
+      : l.label === 'Contact' ? { ...l, href: '/automatisations#questionnaire' }
+      : l,
+  )
+}
+
 export function Header({ current = '/', cta = { label: 'Démarrer mon projet', href: FORM_WEB } }) {
   const ext = cta.href.startsWith('http') ? EXTERNAL : {}
   const [open, setOpen] = useState(false)
   const isCurrent = (href) => href === current
+  const links = pageNav(current)
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-navy-950/70 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-6 px-6 py-5">
         <a href="/" aria-label="Agence Novara, accueil"><Logo /></a>
         <nav className="hidden gap-7 text-sm font-medium text-slate-body lg:flex" aria-label="Navigation principale">
-          {NAV.map((l) => (
+          {links.map((l) => (
             <a
               key={l.label}
               href={l.href}
@@ -110,7 +118,7 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', h
         <a
           href={cta.href}
           {...ext}
-          className="hidden flex-none items-center gap-1.5 rounded-full bg-blue-glow px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue-soft lg:inline-flex"
+          className="hidden flex-none items-center gap-1.5 rounded-full bg-blue-glow px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue-deep lg:inline-flex"
         >
           {cta.label} <ArrowUpRight size={15} />
         </a>
@@ -132,7 +140,7 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', h
                 href={t.href}
                 aria-current={active ? 'page' : undefined}
                 className={`rounded-lg py-2.5 text-center text-sm font-semibold transition-colors duration-200 ${active ? 'bg-blue-glow text-white' : 'text-slate-body hover:text-white'}`}
-                style={active ? { boxShadow: '0 0 18px rgba(59,108,224,0.35)' } : undefined}
+                style={active ? { boxShadow: '0 14px 26px -14px rgba(2,6,23,0.85)' } : undefined}
               >
                 {t.label}
               </a>
@@ -143,7 +151,7 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', h
       {open && (
         <div className="border-b border-white/[0.06] bg-navy-900 lg:hidden">
           <nav className="mx-auto flex max-w-[1180px] flex-col px-6" aria-label="Navigation mobile">
-            {NAV.map((l) => (
+            {links.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
@@ -164,13 +172,14 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', h
   )
 }
 
-export function Footer() {
+export function Footer({ current = '/' }) {
+  const footerLinks = current === '/automatisations' ? FOOTER_LINKS.map((l) => (l.label === 'Contact' ? { ...l, href: '/automatisations#questionnaire' } : l)) : FOOTER_LINKS
   return (
     <footer className="border-t border-white/[0.06] px-6 py-10">
       <div className="mx-auto flex max-w-[1180px] flex-col items-center justify-between gap-5 md:flex-row">
         <Logo className="text-sm" size={36} />
         <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-slate-body" aria-label="Liens utiles">
-          {FOOTER_LINKS.map((l) => (
+          {footerLinks.map((l) => (
             <a key={l.href} href={l.href} className="transition-colors duration-200 hover:text-white">{l.label}</a>
           ))}
         </nav>
@@ -183,8 +192,12 @@ export function Footer() {
 export function SectionHead({ eyebrow, title, className = '', id }) {
   return (
     <div className="text-center">
-      <p className="fade-up text-[13px] font-semibold uppercase tracking-[0.14em] text-blue-soft">{eyebrow}</p>
-      <h2 id={id} className={`fade-up fade-up-1 mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl ${className}`}>{title}</h2>
+      <span className="fade-up mx-auto flex h-5 w-fit items-end gap-[3px]" aria-hidden="true">
+        <i className="block h-full w-[2px] rounded-full bg-blue-soft/70" />
+        <i className="block h-full w-[2px] rounded-full bg-blue-soft/70" />
+        <i className="block h-full w-[2px] rounded-full bg-blue-glow" />
+      </span>
+      <h2 id={id} className={`fade-up fade-up-1 mt-4 text-3xl font-bold tracking-tight text-white md:text-4xl ${className}`}>{title}</h2>
     </div>
   )
 }
@@ -201,7 +214,7 @@ export function Stars({ rating, size = 16 }) {
 
 export const inputCls =
   'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-body/70 focus:border-blue-glow focus:outline-none'
-export const card = 'rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm'
+export const card = 'rounded-2xl border border-white/10 bg-white/[0.04]'
 
 export function Shell({ current, cta, children }) {
   return (
@@ -212,7 +225,7 @@ export function Shell({ current, cta, children }) {
       <div className="relative z-10">
         <Header current={current} cta={cta} />
         <main>{children}</main>
-        <Footer />
+        <Footer current={current} />
       </div>
     </>
   )

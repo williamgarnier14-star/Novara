@@ -78,15 +78,15 @@ export const WHY = [
 
 export const STEPS = [
   { n: '01', title: 'Découverte', text: 'Nous échangeons sur votre activité, vos objectifs et ce dont vous avez vraiment besoin.' },
-  { n: '02', title: 'Design', text: 'Je vous propose une direction visuelle sur mesure, alignée avec votre image.' },
-  { n: '03', title: 'Développement', text: 'Je code le site : rapide, adapté à tous les écrans, optimisé pour le référencement.' },
-  { n: '04', title: 'Lancement', text: 'Mise en ligne, formation rapide, et je reste disponible après livraison.' },
+  { n: '02', title: 'Design', text: 'Nous vous proposons une direction visuelle sur mesure, alignée avec votre image.' },
+  { n: '03', title: 'Développement', text: 'Nous codons le site : rapide, adapté à tous les écrans, optimisé pour le référencement.' },
+  { n: '04', title: 'Lancement', text: 'Mise en ligne, formation rapide, et nous restons disponibles après la livraison.' },
 ]
 
 export const PLANS = [
   {
     name: 'Essentiel',
-    price: '490€',
+    price: '490 €',
     amount: 490,
     tagline: 'Pour démarrer avec un site propre et efficace',
     features: [
@@ -99,9 +99,9 @@ export const PLANS = [
   },
   {
     name: 'Pro',
-    price: '790€',
+    price: '790 €',
     amount: 790,
-    tagline: 'Le plus choisi, pour un site qui structure votre activité',
+    tagline: 'Pour un site qui structure votre activité',
     features: [
       "Site multi-pages (jusqu'à 5 pages)",
       'Design adapté à tous les écrans, sur mesure',
@@ -113,7 +113,7 @@ export const PLANS = [
   },
   {
     name: 'Signature',
-    price: '990€',
+    price: '990 €',
     amount: 990,
     tagline: 'Pour un site entièrement sur mesure, sans compromis',
     features: [

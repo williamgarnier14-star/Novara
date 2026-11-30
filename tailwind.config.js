@@ -12,6 +12,7 @@ export default {
         blue: {
           glow: '#3B6CE0',
           soft: '#6E8FE8',
+          deep: '#2D57C2',
         },
         slate: {
           body: '#9AA5B8',
@@ -20,6 +21,7 @@ export default {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         display: ['Space Grotesk', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
     },
   },

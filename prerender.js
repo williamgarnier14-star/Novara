@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 
 const dist = path.resolve('dist')
 const ssr = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
-const { render, PAGES, SITE_URL, IDENTITY: I, PLANS, FAQ, KEY_FACTS, AUTO_FAQ, SECTORS, auditPrice, FORM_WEB, FORM_AUTO } = ssr
+const { render, PAGES, SITE_URL, IDENTITY: I, PLANS, FAQ, KEY_FACTS, AUTO_FAQ, DELIVERY_FAQ, SECTORS, auditPrice, FORM_WEB, FORM_AUTO } = ssr
 
 const home = `${SITE_URL}/`
 const orgId = `${home}#agence`
@@ -89,7 +89,7 @@ const graphs = {
         ],
       },
     },
-    faqPage(AUTO_FAQ),
+    faqPage([...AUTO_FAQ, ...DELIVERY_FAQ]),
     breadcrumb('Automatisation IA', `${SITE_URL}/automatisations`),
   ],
   apropos: [
