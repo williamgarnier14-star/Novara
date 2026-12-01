@@ -23,7 +23,8 @@ export const SETTINGS = {
   buildStagger: 0.1,        // décalage de construction entre deux sites
   // Tourniquet
   ringStep: { mobile: 0.42, desktop: 0.5 }, // angle entre deux sites (radians)
-  ringGap: { mobile: 1.08, desktop: 1.2 },  // distance entre deux sites (× largeur)
+  ringGap: { mobile: 1.06, desktop: 1.16 }, // distance entre deux sites (× largeur)
+  cardWidth: { mobile: 0.64, desktop: 0.4 }, // largeur du site de face (part de l'écran)
   snap: 0.1,                // vitesse de retour sur un site après un glisser
 }
 
@@ -288,7 +289,7 @@ export function createHeroScene(container, { mobile, images }) {
     const top = (layoutPx?.top ?? 90) + 16
     const bottom = h - (layoutPx?.bottom ?? 160) - 16
     const avail = Math.max(120, bottom - top) * perPx
-    const s = Math.min(avail * 0.9 / (H + bar + bezel * 2), visW * (mobile ? 0.84 : 0.56) / (W + bezel * 2), 1.5)
+    const s = Math.min(avail * 0.9 / (H + bar + bezel * 2), visW * (mobile ? SETTINGS.cardWidth.mobile : SETTINGS.cardWidth.desktop) / (W + bezel * 2), 1.5)
     world.scale.setScalar(s)
     world.position.y = (h / 2 - (top + bottom) / 2) * perPx
     view.cardPx = (W * s) / perPx

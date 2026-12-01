@@ -240,7 +240,7 @@ export default function Hero3D({ intro, projects, cta }) {
         <div ref={canvasRef} className="hero3d-canvas-wrap" aria-hidden="true" />
         <div ref={introRef} className="hero3d-intro relative z-10">{intro}</div>
         <div ref={outroRef} className="hero3d-outro z-10 px-6 text-center" inert>
-          <div className="mx-auto flex max-w-[560px] items-center justify-center gap-3 md:gap-5">
+          <div className="mx-auto flex max-w-[560px] items-center justify-center gap-2 md:gap-5">
             <button ref={prevRef} type="button" className={arrow} aria-label="Site précédent">
               <ChevronLeft size={20} />
             </button>
@@ -248,7 +248,7 @@ export default function Hero3D({ intro, projects, cta }) {
               {projects.map((p, i) => (
                 <div key={p.url} data-label={i} className="hero3d-label absolute inset-0">
                   <p className="truncate text-[12px] font-semibold uppercase tracking-[0.14em] text-blue-soft">{p.category}</p>
-                  <p className="mt-1 truncate font-display text-xl font-semibold text-white">{p.name}</p>
+                  <p className="mt-1 truncate font-display text-[17px] font-semibold text-white md:text-xl">{p.name}</p>
                 </div>
               ))}
             </div>
