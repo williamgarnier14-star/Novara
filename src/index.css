@@ -110,7 +110,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #6E8FE8; outline-offs
 .hero3d-canvas { display: block; width: 100%; height: 100%; }
 
 /* Animé au scroll : piste haute, bloc collant de la hauteur de l'écran */
-.hero3d-stage.is-3d { height: 340svh; }
+.hero3d-stage.is-3d { height: 300svh; }
 .is-3d .hero3d-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .is-3d .hero3d-canvas-wrap { display: block; position: absolute; inset: 0; }
 .is-3d .hero3d-canvas-wrap, .is-3d-still .hero3d-canvas-wrap { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
@@ -124,8 +124,32 @@ a:focus-visible, button:focus-visible { outline: 2px solid #6E8FE8; outline-offs
 .hero3d-label.is-active { opacity: 1; transform: none; }
 .hero3d-site { opacity: 0.35; transition: opacity 0.3s ease, border-color 0.2s, background-color 0.2s; }
 .hero3d-site.is-ready { opacity: 1; }
-@media (min-width: 768px) { .hero3d-stage.is-3d { height: 380svh; } }
+@media (min-width: 768px) { .hero3d-stage.is-3d { height: 340svh; } }
 
 /* Mouvement réduit : une image fixe sous le texte */
 .is-3d-still .hero3d-canvas-wrap { display: block; position: relative; height: min(56svh, 520px); }
 .is-3d-still .hero3d-outro { display: block; position: relative; margin: 0.5rem 0 3.5rem; }
+
+/* ---------- Démonstration d'automatisation (src/components/AutomationDemo.jsx) ---------- */
+.demo-panel { border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); opacity: 0.5; transition: opacity 0.4s var(--ease-soft), border-color 0.4s, background-color 0.4s; }
+.demo-panel.is-on { opacity: 1; border-color: rgba(59,108,224,0.45); background: rgba(255,255,255,0.05); }
+.demo-icon { background: rgba(59,108,224,0.15); color: #6E8FE8; transition: background-color 0.3s, color 0.3s; }
+.demo-panel.is-on .demo-icon { background: #3B6CE0; color: #fff; }
+.demo-item { opacity: 0; transform: translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease; }
+.demo-panel.is-on .demo-item { opacity: 1; transform: none; transition: opacity 0.45s var(--ease-soft) var(--d), transform 0.5s var(--ease-soft) var(--d); }
+.demo-row { background: rgba(59,108,224,0.18); }
+.demo-panel.is-on .demo-validate { animation: demoPress 2.4s ease-in-out 1s infinite; }
+@keyframes demoPress { 0%, 70%, 100% { transform: none; } 78% { transform: scale(0.95); } 86% { transform: none; } }
+/* Lien entre deux étapes : un point qui circule quand l'étape suivante s'allume */
+.demo-link { position: absolute; left: 50%; bottom: -0.75rem; width: 2px; height: 0.75rem; background: rgba(255,255,255,0.1); overflow: hidden; }
+.demo-link::after { content: ''; position: absolute; inset: 0; background: #6E8FE8; transform: scaleY(0); transform-origin: top; transition: transform 0.5s var(--ease-soft); }
+.demo-link.is-flow::after { transform: none; }
+@media (min-width: 768px) {
+  .demo-link { left: auto; right: -1rem; top: 50%; bottom: auto; width: 1rem; height: 2px; }
+  .demo-link::after { transform: scaleX(0); transform-origin: left; }
+  .demo-link.is-flow::after { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-panel, .demo-item, .demo-link::after { transition: none; }
+  .demo-panel.is-on .demo-validate { animation: none; }
+}

@@ -19,8 +19,8 @@ export const SETTINGS = {
   maxPixelRatio: { mobile: 1.5, desktop: 1.75 },
   damping: 0.09,          // 0.05 = très amorti, 0.15 = plus nerveux
   // Plages du scroll (0 → 1 sur toute la section)
-  firstBuild: [0.1, 0.46],  // le site de face se construit, ses voisins suivent
-  buildStagger: 0.12,       // décalage de construction entre deux sites
+  firstBuild: [0.1, 0.52],  // le site de face se construit, ses voisins suivent
+  buildStagger: 0.13,       // décalage de construction entre deux sites
   autoSpin: 0.12,           // rotation automatique (sites par seconde) ; 0 pour la couper
   autoResume: 4000,         // reprise après une action du visiteur (ms)
   // Tourniquet

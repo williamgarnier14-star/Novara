@@ -71,8 +71,8 @@ export function Confidentialite() {
       </S>
       <S title="Données collectées">
         <ul>
-          <li><strong>Formulaire « Projet web »</strong> (hébergé par Airtable) : prénom et nom, activité, e-mail, téléphone, formule envisagée, description du projet.</li>
-          <li><strong>Questionnaire « Automatisation IA »</strong> (hébergé par Airtable) : prénom et nom, activité, e-mail, téléphone, entreprise, organisation (seul ou en équipe), taille de l’équipe et services concernés, description d’une tâche, outils utilisés.</li>
+          <li><strong>Formulaire « Projet web »</strong> (hébergé par Airtable) : nom de l’entreprise, nom et prénom, e-mail, téléphone, adresse professionnelle, activité, SIRET (facultatif), documents joints (facultatif), besoin, site existant, objectifs, fonctionnalités souhaitées, contenus disponibles, délai de lancement, informations complémentaires.</li>
+          <li><strong>Questionnaire « Automatisation IA »</strong> (hébergé par Airtable) : nom de l’entreprise, nom et prénom, activité, e-mail, téléphone, ville, site internet (facultatif), besoins à simplifier, principale difficulté, délai souhaité, message (facultatif).</li>
           <li><strong>Audit</strong> : notes d’entretien et, uniquement avec votre accord préalable, enregistrement audio de l’entretien.</li>
         </ul>
         <p>Pour chaque demande, nous enregistrons aussi le type de formulaire, la page d’origine et la date d’envoi.</p>
@@ -162,34 +162,38 @@ export function CGV() {
           <li><strong>Période de test</strong> : le Client dispose de 15 jours calendaires à compter de la mise à disposition de la version de test pour l’essayer sur des situations représentatives. Au moins un aller-retour de modifications dans le périmètre du devis est inclus avant la validation finale.</li>
           <li><strong>Validation</strong> : la version finale est validée par écrit (e-mail accepté).</li>
           <li><strong>Mise en service</strong> : après validation écrite et paiement intégral, la solution est installée sur les comptes du Client.</li>
-          <li><strong>Période d’ajustement</strong> : à compter de la mise en service, le Client dispose de 15 jours calendaires pour signaler une anomalie ou demander un dernier ajustement dans le périmètre prévu. Cette période est incluse, avec ou sans suivi. Les anomalies signalées pendant cette période sont corrigées sans frais.</li>
+          <li><strong>Période d’ajustement</strong> : à compter de la mise en service (pour un site web : de sa mise en ligne), le Client dispose de 15 jours calendaires pour signaler une anomalie ou demander un dernier ajustement dans le périmètre prévu. Cette période est incluse, avec ou sans suivi. Les anomalies signalées pendant cette période sont corrigées sans frais.</li>
           <li>Pour les automatisations qui se déclenchent peu souvent, le devis peut prévoir un protocole de test adapté.</li>
           <li>Toute demande hors périmètre fait l’objet d’un devis complémentaire.</li>
         </ul>
       </S>
       <S title="7. Livrables et droits">
         <p>Après paiement intégral, {I.brand} remet les éléments techniques prévus au devis, la notice d’utilisation, le dossier technique et la formation prévue. Le devis ou son annexe précise les livrables sur mesure et les droits transférés au Client.</p>
-        <p>Les outils et composants tiers restent soumis à leurs propres licences et conditions d’utilisation.</p>
+        <p><strong>Sites web</strong> : après paiement intégral, le Client devient propriétaire du site livré, de son code source et des contenus créés pour lui. Le nom de domaine est enregistré au nom du Client.</p>
+        <p>Les outils et composants tiers (polices, photographies sous licence, bibliothèques) restent soumis à leurs propres licences et conditions d’utilisation.</p>
       </S>
       <S title="8. Comptes, accès et autonomie du Client">
-        <p>Les comptes d’hébergement, d’automatisation et d’intelligence artificielle sont ouverts au nom du Client, qui conserve les accès administrateur et règle directement ses abonnements. Le Client peut accorder à {I.brand} un accès délégué et le révoquer à tout moment. Il conserve la possibilité de confier la reprise de la solution à un autre prestataire.</p>
+        <p>Les comptes d’hébergement (y compris pour les sites web), de nom de domaine, d’automatisation et d’intelligence artificielle sont ouverts au nom du Client, qui conserve les accès administrateur et règle directement ses abonnements. Le Client peut accorder à {I.brand} un accès délégué et le révoquer à tout moment. Il conserve la possibilité de confier la reprise de la solution à un autre prestataire.</p>
       </S>
-      <S title="9. Suivi facultatif">
+      <S title="9. Maintenance des sites web">
+        <p>Après la période d’ajustement, les modifications et mises à jour d’un site web font l’objet d’un devis, à la demande du Client. Aucun abonnement de maintenance n’est imposé.</p>
+      </S>
+      <S title="10. Suivi facultatif des automatisations">
         <p>Le suivi coûte 50 € par mois et comprend jusqu’à 30 minutes de petits ajustements ou de mises à jour des solutions installées. Les minutes non utilisées ne sont pas reportées. Les nouvelles fonctionnalités font l’objet d’un devis.</p>
         <p>Le suivi est sans engagement de durée. Le Client peut l’arrêter par simple e-mail à <Mail /> ; l’arrêt prend effet à la fin du mois en cours.</p>
       </S>
-      <S title="10. Confidentialité et données">
+      <S title="11. Confidentialité et données">
         <p>{I.brand} s’engage à garder confidentielles les informations communiquées par le Client et à ne les utiliser que pour la prestation. Les accès délégués sont utilisés uniquement dans le cadre de la mission et révoqués à sa fin.</p>
         <p>À la fin de la prestation, les données du Client sont restituées ou supprimées selon son choix. Lorsque {I.brand} traite des données personnelles pour le compte du Client, un accord de sous-traitance conforme à l’article 28 du RGPD est conclu.</p>
       </S>
-      <S title="11. Retards de paiement">
+      <S title="12. Retards de paiement">
         <p>Tout retard de paiement entraîne de plein droit des pénalités au taux de trois fois le taux d’intérêt légal, ainsi qu’une indemnité forfaitaire pour frais de recouvrement de 40 € (articles L. 441-10 et D. 441-5 du Code de commerce).</p>
         <p>En cas d’impayé, {I.brand} peut suspendre la mise en production, la mise en ligne ou l’installation jusqu’au règlement complet.</p>
       </S>
-      <S title="12. Responsabilité">
+      <S title="13. Responsabilité">
         <p>{I.brand} est tenue d’une obligation de moyens. Sa responsabilité ne peut être engagée en cas de dysfonctionnement d’un outil tiers, d’une modification apportée par le Client ou un tiers, ou d’une mauvaise utilisation de la solution.</p>
       </S>
-      <S title="13. Réclamations et litiges">
+      <S title="14. Réclamations et litiges">
         <p>Toute réclamation est à adresser à <Mail />. Les parties s’efforcent de trouver une solution amiable. À défaut, le litige est porté devant le tribunal compétent du ressort du siège du prestataire. Les présentes conditions sont soumises au droit français.</p>
       </S>
     </LegalPage>

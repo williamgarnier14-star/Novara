@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, ChevronDown } from 'lucide-react'
-import { STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, EXTERNAL } from '../content.js'
+import { ArrowUpRight, Check, ChevronDown, KeyRound, Server, Wrench } from 'lucide-react'
+import { STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, EXTERNAL, IDENTITY } from '../content.js'
 import { Shell, SectionHead } from '../components/ui.jsx'
-import projectThumb from '../assets/emilie-project-thumb.jpg'
-import veloraThumb from '../assets/velora-project-thumb.jpg'
-import arboisThumb from '../assets/arbois-project-thumb.jpg'
-import valmontThumb from '../assets/valmont-project-thumb.jpg'
+import projectThumb from '../assets/emilie-project-thumb.webp'
+import veloraThumb from '../assets/velora-project-thumb.webp'
+import arboisThumb from '../assets/arbois-project-thumb.webp'
+import valmontThumb from '../assets/valmont-project-thumb.webp'
 import PresentationVideo from '../components/PresentationVideo.jsx'
 import Hero3D from '../components/hero3d/Hero3D.jsx'
 
@@ -16,7 +16,7 @@ const HERO_CTA = { href: FORM_WEB, label: 'Démarrer un projet' }
 
 function Hero() {
   const intro = (
-    <div className="px-6 pb-16 pt-32 text-center md:pb-20 md:pt-40">
+    <div className="px-6 pb-12 pt-16 text-center md:pb-20 md:pt-32">
       <div className="mx-auto max-w-[880px]">
         <div className="hero-in hero-fade inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[13px] font-medium text-slate-body">
           <span className="animate-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-blue-glow" />
@@ -61,6 +61,54 @@ function Hero() {
   return <Hero3D intro={intro} projects={HERO_PROJECTS} cta={HERO_CTA} />
 }
 
+function About() {
+  return (
+    <section id="qui" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-16 md:py-24" aria-labelledby="qui-titre">
+      <div className={`fade-up grid items-center gap-8 rounded-3xl border border-white/10 bg-white/[0.04] p-8 md:grid-cols-[180px_1fr] md:gap-12 md:p-12`}>
+        <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-navy-800 to-navy-900 md:h-[180px] md:w-[180px]" style={{ boxShadow: '0 14px 48px -14px rgba(2,6,23,0.85)' }}>
+          {/* Remplacer par une photo d'Émilie : src/assets/emilie.jpg */}
+          <span className="font-display text-4xl font-semibold text-blue-soft md:text-5xl" aria-hidden="true">ÉC</span>
+        </div>
+        <div className="text-center md:text-left">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-blue-soft">Derrière Agence Novara</p>
+          <h2 id="qui-titre" className="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">{IDENTITY.owner}, fondatrice</h2>
+          <p className="mt-4 text-[15.5px] leading-relaxed text-slate-body">
+            Indépendante dans l’immobilier sur le Pays de Saint-Malo, je connais le quotidien de ceux qui font tout eux-mêmes : se faire connaître, répondre vite, ne rien oublier. J’ai créé {IDENTITY.brand} pour donner aux indépendants et aux petites entreprises un site qui leur ressemble et qui leur amène des clients.
+          </p>
+          <a href="/a-propos" className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-white transition-colors duration-200 hover:text-blue-soft">
+            Découvrir l’histoire de Novara <ArrowUpRight size={16} />
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// Conditions : propriété, hébergement, maintenance (voir aussi les CGV, article 7 et 8)
+const TERMS = [
+  { icon: KeyRound, title: 'Le site vous appartient', text: 'Après paiement, tout est à vous : le site, ses textes, ses images et votre nom de domaine. Vous restez libre de changer de prestataire.' },
+  { icon: Server, title: 'Hébergé à votre nom', text: 'L’hébergement et le nom de domaine sont ouverts à votre nom. Nous nous occupons de la mise en place, vous réglez directement les éventuels frais, sans intermédiaire.' },
+  { icon: Wrench, title: 'Maintenance à la demande', text: 'Les corrections sont offertes pendant 15 jours après la mise en ligne. Ensuite, chaque modification fait l’objet d’un devis, seulement quand vous en avez besoin.' },
+]
+
+function Terms() {
+  return (
+    <section id="conditions" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 pb-16 md:pb-24" aria-labelledby="conditions-titre">
+      <h2 id="conditions-titre" className="fade-up text-center text-2xl font-bold tracking-tight text-white md:text-3xl">Propriété, hébergement et maintenance</h2>
+      <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
+        {TERMS.map((t, i) => (
+          <li key={t.title} className={`fade-up fade-up-${i + 1} rounded-2xl border border-white/10 bg-white/[0.04] p-6`}>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-glow/15 text-blue-soft"><t.icon size={18} /></span>
+            <h3 className="mt-4 text-base font-semibold text-white">{t.title}</h3>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-slate-body">{t.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-center text-[13px] text-slate-body">Détails dans nos <a href="/cgv" className="underline decoration-white/30 underline-offset-2 hover:text-white">conditions générales de vente</a>.</p>
+    </section>
+  )
+}
+
 function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-[720px] scroll-mt-24 px-6 py-24 text-center md:py-32">
@@ -84,7 +132,7 @@ function Contact() {
 
 function Process() {
   return (
-    <section id="process" className="scroll-mt-24 bg-navy-900/50 py-24 md:py-32">
+    <section id="process" className="scroll-mt-24 bg-navy-900/50 py-16 md:py-24">
       <div className="mx-auto max-w-[1080px] px-6">
         <SectionHead eyebrow="Comment ça marche" title="Un process simple, en 4 étapes" />
         <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
@@ -104,7 +152,7 @@ function Process() {
 
 function Pricing() {
   return (
-    <section id="tarifs" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-24 md:py-32">
+    <section id="tarifs" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-16 md:py-24">
       <SectionHead eyebrow="Tarifs" title="Un prix clair, sans surprise" />
       <div className="mt-14 grid gap-6 md:grid-cols-3">
         {PLANS.map((p, i) => (
@@ -169,7 +217,7 @@ function Projects() {
   const activities = ['Tous', ...PROJECTS.map((p) => p.activity)]
   const shown = filter === 'Tous' ? PROJECTS : PROJECTS.filter((p) => p.activity === filter)
   return (
-    <section id="realisations" className="mx-auto max-w-[1180px] scroll-mt-24 px-6 py-24 md:py-32">
+    <section id="realisations" className="mx-auto max-w-[1180px] scroll-mt-24 px-6 py-16 md:py-24">
       <SectionHead eyebrow="Réalisations" title="Exemples de réalisations" />
       <div className="fade-up fade-up-2 mt-10 flex flex-wrap justify-center gap-2.5" role="group" aria-label="Filtrer par activité">
         {activities.map((a) => (
@@ -232,7 +280,7 @@ function Video() {
 
 function Faq() {
   return (
-    <section id="faq" className="mx-auto max-w-[760px] scroll-mt-24 px-6 py-24 md:py-32">
+    <section id="faq" className="mx-auto max-w-[760px] scroll-mt-24 px-6 py-16 md:py-24">
       <SectionHead eyebrow="Questions fréquentes" title="Tout ce qu'il faut savoir" />
       <div className="mt-14 flex flex-col gap-4">
         {FAQ.map((f, i) => <FaqItem key={f.q} q={f.q} a={f.a} index={i} />)}
@@ -247,7 +295,9 @@ export default function Home() {
       <Hero />
       <Projects />
       <Process />
+      <About />
       <Pricing />
+      <Terms />
       <Faq />
       <Video />
       <Contact />

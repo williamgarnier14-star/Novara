@@ -4,8 +4,8 @@ import path from 'node:path'
 
 const SITE = 'https://www.agencenovara.fr'
 const pages = [
-  { key: 'home', path: '/', title: 'Agence Novara — Sites web & automatisations. Plus de visibilité. Plus de temps.', description: 'Agence Novara crée des sites web sur mesure et des automatisations pour indépendants, artisans et PME. Sites dès 490 €, livrés en 1 à 3 jours. Pays de Saint-Malo.' },
-  { key: 'automatisations', path: '/automatisations', title: 'Automatisations sur mesure pour indépendants et TPE | Agence Novara', description: 'Agence Novara analyse vos habitudes de travail et conçoit des automatisations sur mesure pour les indépendants et petites entreprises. Premier échange offert de 30 minutes.' },
+  { key: 'home', path: '/', title: 'Création de site web à Saint-Malo dès 490 € | Agence Novara', description: 'Agence Novara crée des sites web sur mesure et des automatisations pour indépendants, artisans et PME. Sites dès 490 €, livrés en 1 à 3 jours. Pays de Saint-Malo.' },
+  { key: 'automatisations', path: '/automatisations', title: 'Automatisations sur mesure pour indépendants et TPE | Agence Novara', description: 'Agence Novara analyse vos habitudes de travail et crée des automatisations sur mesure pour indépendants et TPE. Premier échange de 30 minutes offert.' },
   { key: 'apropos', path: '/a-propos', title: 'À propos — Émilie Caignet, fondatrice d’Agence Novara', description: 'Émilie Caignet a fondé Agence Novara pour aider les indépendants et petites entreprises avec des sites web et des automatisations sur mesure. Pays de Saint-Malo.' },
   { key: 'mentions', path: '/mentions-legales', title: 'Mentions légales | Agence Novara', description: 'Mentions légales du site Agence Novara.' },
   { key: 'confidentialite', path: '/confidentialite', title: 'Politique de confidentialité | Agence Novara', description: 'Comment Agence Novara collecte, utilise et protège vos données personnelles.' },

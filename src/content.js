@@ -182,11 +182,15 @@ export const FAQ = [
   },
   {
     q: 'Est-ce que je peux modifier le contenu moi-même après ?',
-    a: 'Oui. Selon vos besoins, le site peut être livré avec une interface simple vous permettant de modifier textes et images, ou je peux rester disponible pour effectuer les mises à jour à votre place.',
+    a: 'Oui. Selon vos besoins, le site peut être livré avec une interface simple vous permettant de modifier textes et images, ou nous effectuons les mises à jour à votre place, sur devis.',
   },
   {
     q: 'Proposez-vous la maintenance après la mise en ligne ?',
-    a: "Oui, sous forme d'accompagnement ponctuel ou d'un forfait mensuel selon vos besoins — nous en discutons ensemble une fois le site livré.",
+    a: "Oui. Les corrections sont offertes pendant 15 jours après la mise en ligne. Ensuite, chaque modification fait l'objet d'un devis, uniquement quand vous en avez besoin.",
+  },
+  {
+    q: 'À qui appartient le site, et qui l’héberge ?',
+    a: "À vous. Après paiement intégral, le site, ses contenus et votre nom de domaine vous appartiennent. L'hébergement et le nom de domaine sont ouverts à votre nom : vous gardez les accès et réglez directement les éventuels frais. Vous pouvez confier votre site à un autre prestataire à tout moment.",
   },
 ]
 

@@ -9,7 +9,7 @@ export const PAGES = {
   home: {
     path: '/',
     Component: Home,
-    title: 'Agence Novara — Sites web & automatisations. Plus de visibilité. Plus de temps.',
+    title: 'Création de site web à Saint-Malo dès 490 € | Agence Novara',
     description:
       'Agence Novara crée des sites web sur mesure et des automatisations pour indépendants, artisans et PME. Sites dès 490 €, livrés en 1 à 3 jours. Pays de Saint-Malo.',
     priority: '1.0',

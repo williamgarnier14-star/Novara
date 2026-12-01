@@ -5,16 +5,17 @@ import {
 import { useState } from 'react'
 import { Shell, SectionHead, card } from '../components/ui.jsx'
 import PresentationVideo from '../components/PresentationVideo.jsx'
+import AutomationDemo from '../components/AutomationDemo.jsx'
 import { AuditSoloPrice, AuditDeduction } from '../components/AuditPrice.jsx'
 import { IDENTITY, FORM_AUTO, EXTERNAL } from '../content.js'
-import { DAY_CHANGE, SECTORS, CASE_STUDY, OPPORTUNITIES, AUTO_FAQ, DELIVERY_FAQ } from '../content-auto.js'
+import { SECTORS, CASE_STUDY, OPPORTUNITIES, AUTO_FAQ, DELIVERY_FAQ } from '../content-auto.js'
 
 const ICONS = {
   workflow: Workflow, hourglass: Hourglass, sparkles: Sparkles, hammer: Hammer, briefcase: Briefcase,
   home: House, store: Store, graduation: GraduationCap, calendar: CalendarCheck,
 }
 
-const CTA = { label: 'Décrire mon quotidien', href: FORM_AUTO }
+const CTA = { label: 'Réserver mon rendez-vous', short: 'Réserver', href: FORM_AUTO }
 
 function PrimaryCta({ className = '' }) {
   return (
@@ -24,14 +25,14 @@ function PrimaryCta({ className = '' }) {
       className={`inline-flex items-center justify-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:-translate-y-px hover:bg-blue-deep ${className}`}
       style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
     >
-      Décrire mon quotidien <ArrowRight size={17} />
+      Réserver mon rendez-vous <ArrowRight size={17} />
     </a>
   )
 }
 
 function Hero() {
   return (
-    <section className="px-6 pb-16 pt-28 md:pb-24 md:pt-36">
+    <section className="px-6 pb-12 pt-12 md:pb-20 md:pt-28">
       <div className="mx-auto max-w-[860px] text-center">
         <div className="fade-up inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[13px] font-medium text-slate-body">
           <span className="animate-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-blue-glow" />
@@ -40,16 +41,13 @@ function Hero() {
         <h1 className="fade-up fade-up-1 mt-6 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl">
           Supprimez vos tâches répétitives, <span className="font-serif italic text-blue-soft">gagnez du temps</span>.
         </h1>
-        <p className="fade-up fade-up-1 mt-6 text-xl font-semibold text-white/90 md:text-2xl">
-          Des automatisations qui s’adaptent à votre façon de travailler.
+        <p className="fade-up fade-up-2 mx-auto mt-5 max-w-[36rem] text-[17px] leading-relaxed text-slate-body md:mt-6 md:text-lg">
+          Des automatisations qui s’adaptent à votre façon de travailler : moins de doubles saisies, des relances programmées, des outils reliés entre eux.
         </p>
-        <p className="fade-up fade-up-2 mx-auto mt-6 max-w-[34rem] text-[17px] leading-relaxed text-slate-body md:text-lg">
-          Nous partons de vos outils et de vos habitudes pour supprimer les doubles saisies, programmer vos relances et relier vos outils.
-        </p>
-        <div className="fade-up fade-up-3 mt-10 flex flex-col items-center gap-4">
+        <div className="fade-up fade-up-3 mt-7 flex flex-col items-center gap-3 md:mt-9">
           <PrimaryCta />
           <p className="max-w-md text-[13.5px] leading-relaxed text-slate-body">
-            Après votre questionnaire, nous vous recontactons pour un premier échange de 30 minutes, offert et sans engagement.
+            Rendez-vous de 30 minutes en visio, offert et sans engagement. Questionnaire de 3 minutes.
           </p>
         </div>
         <PresentationVideo className="fade-up fade-up-4 mt-12" src="/presentation-automatisations.mp4" poster="/presentation-automatisations-poster.jpg" duration="0:24" label="Voir la présentation" />
@@ -60,34 +58,10 @@ function Hero() {
 
 function DayChange() {
   return (
-    <section className="bg-navy-900/50 py-24 md:py-32" aria-labelledby="journee">
-      <div className="mx-auto max-w-[1080px] px-6">
-        <SectionHead eyebrow="Démonstration" title="Ce qui change dans votre journée" id="journee" />
-        <ol className="mt-14 grid gap-5 md:grid-cols-3 md:gap-0">
-          {DAY_CHANGE.map((s, i) => {
-            const Icon = ICONS[s.icon]
-            const last = i === DAY_CHANGE.length - 1
-            return (
-              <li key={s.title} className={`fade-up fade-up-${i + 1} relative flex flex-col md:flex-row md:items-stretch`}>
-                <div className={`${card} flex w-full flex-col p-7 ${last ? 'border-blue-glow/60 bg-white/[0.06]' : ''}`}>
-                  <div className="flex items-center gap-3">
-                    <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-full ${last ? 'bg-blue-glow text-white' : 'bg-blue-glow/15 text-blue-soft'}`}>
-                      <Icon size={18} />
-                    </span>
-                    <span className="text-[12px] font-semibold uppercase tracking-wide text-blue-soft">Étape {i + 1}</span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-white">{s.title}</h3>
-                  <p className={`mt-3 text-[15px] leading-relaxed ${s.quote ? 'italic text-slate-body' : 'text-white/90'}`}>{s.text}</p>
-                </div>
-                {!last && (
-                  <span className="mx-auto flex h-8 w-8 flex-none rotate-90 items-center justify-center text-blue-soft md:mx-0 md:h-auto md:w-10 md:rotate-0" aria-hidden="true">
-                    <ArrowRight size={20} />
-                  </span>
-                )}
-              </li>
-            )
-          })}
-        </ol>
+    <section className="bg-navy-900/50 py-16 md:py-24" aria-labelledby="journee">
+      <div className="mx-auto max-w-[1180px] px-6">
+        <SectionHead eyebrow="Démonstration" title="Une demande traitée, sans ressaisie" id="journee" />
+        <AutomationDemo />
       </div>
     </section>
   )
@@ -97,7 +71,7 @@ function Sectors() {
   const [all, setAll] = useState(false)
   const list = all ? SECTORS : SECTORS.slice(0, 3)
   return (
-    <section className="mx-auto max-w-[1180px] px-6 py-24 md:py-32" aria-labelledby="metiers">
+    <section className="mx-auto max-w-[1180px] px-6 py-16 md:py-24" aria-labelledby="metiers">
       <SectionHead eyebrow="Par métier" title="À quoi cela ressemble dans votre métier ?" id="metiers" />
       <p className="fade-up fade-up-2 mx-auto mt-4 max-w-xl text-center text-[15px] text-slate-body">
         Des exemples de possibilités, à adapter à chaque entreprise.
@@ -138,7 +112,7 @@ function Sectors() {
 
 function CaseStudy() {
   return (
-    <section className="mx-auto max-w-[1080px] px-6 pb-24 md:pb-32" aria-labelledby="cas">
+    <section className="mx-auto max-w-[1080px] px-6 pb-16 md:pb-24" aria-labelledby="cas">
       <div className={`fade-up ${card} overflow-hidden`}>
         <div className="border-b border-white/10 bg-gradient-to-br from-navy-800 to-navy-900 p-8 md:p-10">
                     <h2 id="cas" className="mt-3 text-2xl font-bold tracking-tight text-white md:text-3xl">{CASE_STUDY.persona}</h2>
@@ -159,7 +133,7 @@ function CaseStudy() {
 
 function Audit() {
   return (
-    <section id="audit" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-24 md:py-32" aria-labelledby="audit-titre">
+    <section id="audit" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-16 md:py-24" aria-labelledby="audit-titre">
       <SectionHead eyebrow="L’audit" title="Un audit adapté à votre organisation" id="audit-titre" />
       <p className="fade-up fade-up-2 mx-auto mt-5 max-w-[60ch] text-center text-[15.5px] leading-relaxed text-slate-body">
         Besoin précis ? Nous vous proposons directement un devis. Vous cherchez par où commencer ? L’audit repère les actions les plus utiles.
@@ -246,7 +220,7 @@ function Pricing() {
     { name: 'Suivi facultatif', content: <><strong className="text-white">50 € par mois</strong>, jusqu’à 30 minutes de petits ajustements ou de mises à jour des solutions installées. Arrêt possible à la fin du mois. Les nouvelles fonctionnalités font l’objet d’un devis.</> },
   ]
   return (
-    <section id="tarifs" className="mx-auto max-w-[960px] scroll-mt-24 px-6 py-24 md:py-32" aria-labelledby="tarifs-auto">
+    <section id="tarifs" className="mx-auto max-w-[960px] scroll-mt-24 px-6 py-16 md:py-24" aria-labelledby="tarifs-auto">
       <SectionHead eyebrow="Tarifs" title="Des tarifs clairs, sans acompte" id="tarifs-auto" />
       <div className={`fade-up fade-up-2 ${card} mt-14 overflow-hidden`}>
         <dl>
@@ -277,7 +251,7 @@ function Pricing() {
 
 function Questionnaire() {
   return (
-    <section id="questionnaire" className="mx-auto max-w-[780px] scroll-mt-24 px-6 py-24 md:py-32" aria-labelledby="questionnaire-titre">
+    <section id="questionnaire" className="mx-auto max-w-[780px] scroll-mt-24 px-6 py-16 md:py-24" aria-labelledby="questionnaire-titre">
       <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 md:p-12">
         <div className="text-center">
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-glow/15 text-blue-soft"><MessagesSquare size={22} /></span>

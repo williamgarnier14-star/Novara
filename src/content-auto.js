@@ -3,29 +3,8 @@
 export const AUTO_META = {
   title: 'Automatisations sur mesure pour indépendants et TPE | Agence Novara',
   description:
-    'Agence Novara analyse vos habitudes de travail et conçoit des automatisations sur mesure pour les indépendants et petites entreprises. Premier échange offert de 30 minutes.',
+    'Agence Novara analyse vos habitudes de travail et crée des automatisations sur mesure pour indépendants et TPE. Premier échange de 30 minutes offert.',
 }
-
-export const DAY_CHANGE = [
-  {
-    icon: 'workflow',
-    title: 'Votre façon de travailler',
-    text: '« Je reçois mes demandes par e-mail et je suis mes devis dans un tableau. »',
-    quote: true,
-  },
-  {
-    icon: 'hourglass',
-    title: 'Ce qui vous prend du temps',
-    text: '« Je ressaisis les coordonnées et je dois penser à vérifier quels devis sont restés sans réponse. »',
-    quote: true,
-  },
-  {
-    icon: 'sparkles',
-    title: 'Ce qu’on simplifie ensemble',
-    text: 'Les nouvelles demandes se retrouvent dans votre tableau et un rappel vous indique quand relancer. Vous gardez la main sur le message envoyé au client.',
-    quote: false,
-  },
-]
 
 export const SECTORS = [
   {

@@ -66,16 +66,16 @@ export function ScrollProgress() {
   )
 }
 
-export function Logo({ className = 'text-lg', size = 46 }) {
+export function Logo({ className = 'text-lg', size = 46, compact = false }) {
   return (
-    <span className={`inline-flex items-center gap-3.5 ${className}`}>
+    <span className={`inline-flex items-center ${compact ? 'gap-2.5 lg:gap-3.5' : 'gap-3.5'} ${className}`}>
       <img
         src="/logo-novara.png"
         alt=""
         width={size}
         height={size}
-        className="flex-none rounded-full"
-        style={{ width: size, height: size, boxShadow: '0 14px 26px -14px rgba(2,6,23,0.85)' }}
+        className={`flex-none rounded-full ${compact ? 'h-9 w-9 lg:h-[46px] lg:w-[46px]' : ''}`}
+        style={{ ...(compact ? {} : { width: size, height: size }), boxShadow: '0 14px 26px -14px rgba(2,6,23,0.85)' }}
       />
       <span className="font-display font-semibold tracking-[0.04em] text-white">
         <span className="whitespace-nowrap">AGENCE NOVARA</span>
@@ -94,15 +94,15 @@ export function pageNav(current) {
   )
 }
 
-export function Header({ current = '/', cta = { label: 'Démarrer mon projet', href: FORM_WEB } }) {
+export function Header({ current = '/', cta = { label: 'Démarrer mon projet', short: 'Démarrer', href: FORM_WEB } }) {
   const ext = cta.href.startsWith('http') ? EXTERNAL : {}
   const [open, setOpen] = useState(false)
   const isCurrent = (href) => href === current
   const links = pageNav(current)
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-navy-950/70 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-6 px-6 py-5">
-        <a href="/" aria-label="Agence Novara, accueil"><Logo /></a>
+      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-2.5 lg:gap-6 lg:px-6 lg:py-5">
+        <a href="/" aria-label="Agence Novara, accueil"><Logo compact className="text-[15px] lg:text-lg" /></a>
         <nav className="hidden gap-7 text-sm font-medium text-slate-body lg:flex" aria-label="Navigation principale">
           {links.map((l) => (
             <a
@@ -122,13 +122,22 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', h
         >
           {cta.label} <ArrowUpRight size={15} />
         </a>
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-label="Ouvrir le menu" aria-expanded={open} className="text-white lg:hidden">
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <a
+            href={cta.href}
+            {...ext}
+            className="rounded-full bg-blue-glow px-3.5 py-1.5 text-[13px] font-semibold text-white transition-colors duration-200 active:scale-[0.97] hover:bg-blue-deep"
+          >
+            {cta.short || cta.label}
+          </a>
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open} className="flex h-10 w-10 items-center justify-center text-white">
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
       {/* Onglets mobiles : passer d'une offre à l'autre, toujours visibles en haut */}
-      <div className="mx-auto max-w-[1180px] px-6 pb-4 lg:hidden">
-        <nav className="grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1" aria-label="Nos offres">
+      <div className="mx-auto max-w-[1180px] px-5 pb-2.5 lg:hidden">
+        <nav className="grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-0.5" aria-label="Nos offres">
           {[
             { label: 'Site web', href: '/' },
             { label: 'Automatisation', href: '/automatisations' },
@@ -139,7 +148,7 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', h
                 key={t.href}
                 href={t.href}
                 aria-current={active ? 'page' : undefined}
-                className={`rounded-lg py-2.5 text-center text-sm font-semibold transition-colors duration-200 ${active ? 'bg-blue-glow text-white' : 'text-slate-body hover:text-white'}`}
+                className={`rounded-[10px] py-1.5 text-center text-[13px] font-semibold transition-colors duration-200 ${active ? 'bg-blue-glow text-white' : 'text-slate-body hover:text-white'}`}
                 style={active ? { boxShadow: '0 14px 26px -14px rgba(2,6,23,0.85)' } : undefined}
               >
                 {t.label}
