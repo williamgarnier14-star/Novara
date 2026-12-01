@@ -7,10 +7,11 @@ import veloraThumb from '../assets/velora-project-thumb.jpg'
 import arboisThumb from '../assets/arbois-project-thumb.jpg'
 import valmontThumb from '../assets/valmont-project-thumb.jpg'
 import PresentationVideo from '../components/PresentationVideo.jsx'
+import Hero3D from '../components/hero3d/Hero3D.jsx'
 
 function Hero() {
-  return (
-    <section className="px-6 pb-16 pt-32 text-center md:pb-20 md:pt-40">
+  const intro = (
+    <div className="px-6 pb-16 pt-32 text-center md:pb-20 md:pt-40">
       <div className="mx-auto max-w-[880px]">
         <div className="hero-in hero-fade inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[13px] font-medium text-slate-body">
           <span className="animate-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-blue-glow" />
@@ -50,8 +51,22 @@ function Hero() {
           </span>
         </a>
       </div>
-    </section>
+    </div>
   )
+  const outro = (
+    <div className="px-6 text-center">
+      <p className="text-[15px] text-slate-body">Un site sur mesure, assemblé pièce par pièce.</p>
+      <a
+        href={FORM_WEB}
+        {...EXTERNAL}
+        className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:-translate-y-px hover:bg-blue-deep"
+        style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
+      >
+        Démarrer un projet <ArrowUpRight size={17} />
+      </a>
+    </div>
+  )
+  return <Hero3D intro={intro} outro={outro} />
 }
 
 function Contact() {
