@@ -12,7 +12,7 @@ const STORY = [
   {
     kicker: 'Le terrain',
     title: 'Indépendante, sur le Pays de Saint-Malo',
-    text: 'Avant Agence Novara, il y a le quotidien d’une entrepreneure dans l’immobilier : se faire connaître, répondre vite aux demandes, suivre chaque client sans rien oublier. Les mêmes défis que ceux de nos clients.',
+    text: 'Avant Agence Novara, il y a le quotidien d’une entrepreneure indépendante : se faire connaître, répondre vite aux demandes, suivre chaque client sans rien oublier. Les mêmes défis que ceux de nos clients.',
   },
   {
     kicker: 'La création',
@@ -40,7 +40,7 @@ export default function APropos() {
             <h1 className="fade-up fade-up-1 mt-3 text-4xl font-extrabold tracking-tight text-white md:text-5xl">{IDENTITY.owner}, fondatrice d’{IDENTITY.brand}</h1>
             <div className="fade-up fade-up-2 mt-6 flex flex-col gap-4 text-[16px] leading-relaxed text-slate-body">
               <p>
-                Entrepreneure indépendante dans l’immobilier sur le Pays de Saint-Malo, je connais de l’intérieur le quotidien des indépendants : les demandes qui arrivent de partout, les notes prises entre deux rendez-vous, les relances à ne pas oublier.
+                Entrepreneure indépendante sur le Pays de Saint-Malo, je connais de l’intérieur le quotidien des indépendants : les demandes qui arrivent de partout, les notes prises entre deux rendez-vous, les relances à ne pas oublier.
               </p>
               <p>
                 J’ai créé {IDENTITY.brand} pour aider les indépendants et les petites entreprises à gagner en visibilité et en temps : des sites web sur mesure qui transforment les visiteurs en clients, et des automatisations conçues à partir de leurs habitudes de travail.

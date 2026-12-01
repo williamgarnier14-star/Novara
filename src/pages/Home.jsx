@@ -73,7 +73,7 @@ function About() {
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-blue-soft">Derrière Agence Novara</p>
           <h2 id="qui-titre" className="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">{IDENTITY.owner}, fondatrice</h2>
           <p className="mt-4 text-[15.5px] leading-relaxed text-slate-body">
-            Indépendante dans l’immobilier sur le Pays de Saint-Malo, je connais le quotidien de ceux qui font tout eux-mêmes : se faire connaître, répondre vite, ne rien oublier. J’ai créé {IDENTITY.brand} pour donner aux indépendants et aux petites entreprises un site qui leur ressemble et qui leur amène des clients.
+            Entrepreneure indépendante dans le Pays de Saint-Malo, je connais le quotidien de ceux qui font tout eux-mêmes : se faire connaître, répondre vite, ne rien oublier. J’ai créé {IDENTITY.brand} pour donner aux indépendants et aux petites entreprises un site qui leur ressemble et qui leur amène des clients.
           </p>
           <a href="/a-propos" className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-white transition-colors duration-200 hover:text-blue-soft">
             Découvrir l’histoire de Novara <ArrowUpRight size={16} />

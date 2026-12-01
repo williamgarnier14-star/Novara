@@ -20,12 +20,6 @@ export const SECTORS = [
     simplify: 'Transformer vos notes en brouillons de comptes rendus, faire ressortir les relances du jour et préparer une synthèse avant un rendez-vous ou une proposition à valider.',
   },
   {
-    icon: 'home',
-    name: 'Immobilier',
-    situation: 'Les demandes arrivent par plusieurs canaux et les notes de visite s’accumulent entre deux déplacements.',
-    simplify: 'Regrouper les demandes, retrouver les critères du prospect et préparer les prochaines actions à partir des notes de visite.',
-  },
-  {
     icon: 'store',
     name: 'Commerce et création',
     situation: 'Vous répondez souvent aux mêmes questions sur les commandes, la disponibilité ou les délais.',
@@ -43,15 +37,21 @@ export const SECTORS = [
     situation: 'Trouver un créneau demande plusieurs messages, puis il faut gérer confirmations et reports.',
     simplify: 'Faciliter la prise de rendez-vous selon vos disponibilités, envoyer les confirmations et tenir votre agenda à jour.',
   },
+  {
+    icon: 'home',
+    name: 'Immobilier',
+    situation: 'Les demandes arrivent par plusieurs canaux et les notes de visite s’accumulent entre deux déplacements.',
+    simplify: 'Regrouper les demandes, retrouver les critères du prospect et préparer les prochaines actions à partir des notes de visite.',
+  },
 ]
 
 // Le prénom « Fanny » n'est pas affiché : son usage public n'a pas été confirmé.
 export const CASE_STUDY = {
-  persona: 'Une agente commerciale indépendante en immobilier',
+  persona: 'Une commerciale indépendante, toujours entre deux rendez-vous',
   blocks: [
     {
       title: 'Son quotidien',
-      text: 'Elle enchaîne les visites et les rendez-vous. Elle prend des notes entre deux déplacements. En fin de journée, il lui reste à rédiger ses comptes rendus, à mettre à jour son suivi et à identifier les clients à rappeler.',
+      text: 'Elle enchaîne les rendez-vous chez ses clients. Elle prend des notes entre deux déplacements. En fin de journée, il lui reste à rédiger ses comptes rendus, à mettre à jour son suivi et à identifier les clients à rappeler.',
     },
     {
       title: 'Ce qu’on peut mettre en place',
@@ -59,7 +59,7 @@ export const CASE_STUDY = {
     },
     {
       title: 'Par quoi commencer',
-      text: 'Le premier module peut se limiter au compte rendu et à la prochaine relance après chaque visite. La préparation des rendez-vous ou la centralisation des demandes peut venir ensuite.',
+      text: 'Le premier module peut se limiter au compte rendu et à la prochaine relance après chaque rendez-vous. La préparation des rendez-vous ou la centralisation des demandes peut venir ensuite.',
     },
   ],
 }
