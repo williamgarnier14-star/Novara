@@ -65,7 +65,7 @@ export default function Hero3D({ intro, projects, cta }) {
     // Intro et bloc du bas en phase avec le scroll
     let lastIntro = -1, lastOutro = -1
     function syncPhase(p) {
-      const i = 1 - smooth(0.02, 0.1, p)
+      const i = 1 - smooth(0.02, 0.09, p)
       const o = smooth(0.14, 0.24, p)
       if (Math.abs(i - lastIntro) > 0.002 && introRef.current) {
         const el = introRef.current
@@ -178,6 +178,22 @@ export default function Hero3D({ intro, projects, cta }) {
         wheelTimer = setTimeout(() => { wheelTimer = 0; api.dragEnd(0) }, 120)
       }, { passive: false })
       cleanups.push(() => clearTimeout(wheelTimer))
+
+      // Survol à la souris : le tourniquet s'arrête pour laisser choisir
+      if (window.matchMedia('(hover: hover)').matches) {
+        let overCard = false, overText = false
+        let lastPick = 0
+        on(wrap, 'pointermove', (e) => {
+          const now = performance.now()
+          if (now - lastPick < 80) return // un test toutes les 80 ms suffit
+          lastPick = now
+          overCard = api.pick(e.clientX, e.clientY) >= 0
+          api.setHold(overCard || overText)
+        })
+        on(wrap, 'pointerleave', () => { overCard = false; api.setHold(overText) })
+        on(outroRef.current, 'pointerenter', () => { overText = true; api.setHold(true) })
+        on(outroRef.current, 'pointerleave', () => { overText = false; api.setHold(overCard) })
+      }
 
       // Flèches
       on(prevRef.current, 'click', () => { api.step(-1); refresh() })

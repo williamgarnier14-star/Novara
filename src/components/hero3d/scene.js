@@ -19,8 +19,10 @@ export const SETTINGS = {
   maxPixelRatio: { mobile: 1.5, desktop: 1.75 },
   damping: 0.09,          // 0.05 = très amorti, 0.15 = plus nerveux
   // Plages du scroll (0 → 1 sur toute la section)
-  firstBuild: [0.11, 0.3],  // le site de face se construit, ses voisins suivent
-  buildStagger: 0.1,        // décalage de construction entre deux sites
+  firstBuild: [0.1, 0.46],  // le site de face se construit, ses voisins suivent
+  buildStagger: 0.12,       // décalage de construction entre deux sites
+  autoSpin: 0.12,           // rotation automatique (sites par seconde) ; 0 pour la couper
+  autoResume: 4000,         // reprise après une action du visiteur (ms)
   // Tourniquet
   ringStep: { mobile: 0.42, desktop: 0.5 }, // angle entre deux sites (radians)
   ringGap: { mobile: 1.06, desktop: 1.16 }, // distance entre deux sites (× largeur)
@@ -302,6 +304,11 @@ export function createHeroScene(container, { mobile, images }) {
   let snap = 0       // site sur lequel il revient se poser
   let dragging = false
   let lastTime = 0
+  let lastAction = -Infinity
+  let hold = false
+  let autoVel = 0
+  const buildDone = SETTINGS.firstBuild[1] + 2 * SETTINGS.buildStagger
+  const touch = () => { lastAction = performance.now() }
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
   const info = { p: 0, index: 0, built: 0 }
   const mod = (a, n) => ((a % n) + n) % n
@@ -365,6 +372,11 @@ export function createHeroScene(container, { mobile, images }) {
       if (Math.abs(target - progress) < 0.0005) progress = target
       pointer.x += (pointer.tx - pointer.x) * k(0.06)
       pointer.y += (pointer.ty - pointer.y) * k(0.06)
+      // Rotation lente automatique, une fois tous les sites construits
+      const wantsSpin = !dragging && !hold && progress >= buildDone && time - lastAction > SETTINGS.autoResume
+      autoVel += ((wantsSpin ? SETTINGS.autoSpin : 0) - autoVel) * k(0.025)
+      if (autoVel > 0.0005) snap += autoVel * dt * 0.0167
+      else if (!dragging && snap !== Math.round(snap)) snap = Math.round(snap)
       if (!dragging) {
         rot += (snap - rot) * k(SETTINGS.snap)
         if (Math.abs(snap - rot) < 0.0005) rot = snap
@@ -375,16 +387,19 @@ export function createHeroScene(container, { mobile, images }) {
     // ---- Interaction ----
     get cardPx() { return view.cardPx },
     get front() { return mod(Math.round(snap), count) },
-    dragStart() { dragging = true },
-    dragBy(deltaSites) { rot += deltaSites; if (stillMode) draw(0, true) },
+    dragStart() { dragging = true; touch(); autoVel = 0 },
+    setHold(v) { hold = v },
+    dragBy(deltaSites) { rot += deltaSites; touch(); if (stillMode) draw(0, true) },
     dragEnd(velocity) {
       dragging = false
+      touch()
       // l'élan projette le tourniquet, puis il se pose sur le site le plus proche
       snap = Math.round(rot + THREE.MathUtils.clamp(velocity * 9, -2, 2))
       redrawIfStill()
     },
-    step(delta) { snap = Math.round(snap) + delta; redrawIfStill() },
+    step(delta) { touch(); autoVel = 0; snap = Math.round(snap) + delta; redrawIfStill() },
     goTo(index) {
+      touch(); autoVel = 0
       const cur = mod(Math.round(snap), count)
       let delta = mod(index - cur, count)
       if (delta > count / 2) delta -= count
