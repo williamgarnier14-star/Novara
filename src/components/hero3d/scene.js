@@ -1,6 +1,6 @@
-// Hero 3D « Galerie en construction » : au fil du scroll, les sites d'exemple
-// se construisent tuile par tuile dans un cadre en aluminium, puis la rangée
-// glisse vers la droite pour amener le suivant.
+// Hero 3D « Tourniquet en construction » : au fil du scroll, les sites d'exemple
+// se construisent tuile par tuile dans des cadres en aluminium posés sur un
+// tourniquet ; on le fait tourner (glisser, flèches, clic) pour choisir un site.
 //
 // Ce module ne touche pas au DOM en dehors du conteneur reçu. Le composant
 // Hero3D lit la progression du scroll et pilote le texte HTML.
@@ -19,9 +19,12 @@ export const SETTINGS = {
   maxPixelRatio: { mobile: 1.5, desktop: 1.75 },
   damping: 0.09,          // 0.05 = très amorti, 0.15 = plus nerveux
   // Plages du scroll (0 → 1 sur toute la section)
-  firstBuild: [0.11, 0.3],  // le premier site se construit
-  slide: [0.34, 0.95],      // la rangée glisse d'un site à l'autre
-  stillFrame: 1,            // mouvement réduit : tout est construit
+  firstBuild: [0.11, 0.3],  // le site de face se construit, ses voisins suivent
+  buildStagger: 0.1,        // décalage de construction entre deux sites
+  // Tourniquet
+  ringStep: { mobile: 0.42, desktop: 0.5 }, // angle entre deux sites (radians)
+  ringGap: { mobile: 1.08, desktop: 1.2 },  // distance entre deux sites (× largeur)
+  snap: 0.1,                // vitesse de retour sur un site après un glisser
 }
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v))
@@ -164,7 +167,8 @@ export function createHeroScene(container, { mobile, images }) {
   const C = SETTINGS.colors
   const [cols, rows] = mobile ? SETTINGS.tiles.mobile : SETTINGS.tiles.desktop
   const W = 4, H = 2.5, bar = 0.24, bezel = 0.08
-  const S = W * (mobile ? 1.16 : 1.32) // écart entre deux sites
+  const step = mobile ? SETTINGS.ringStep.mobile : SETTINGS.ringStep.desktop
+  const R = (W * (mobile ? SETTINGS.ringGap.mobile : SETTINGS.ringGap.desktop)) / Math.sin(step)
   const count = images.length
 
   // ---------- Renderer (canvas créé ici, supprimé au nettoyage) ----------
@@ -264,8 +268,11 @@ export function createHeroScene(container, { mobile, images }) {
     group.add(scan)
 
     world.add(group)
-    return { group, metal, barMat, dotMat, screenMat, uniforms, gridMat, scan, scanMat, tiles }
+    frame.userData.card = i
+    return { group, frame, metal, barMat, dotMat, screenMat, uniforms, gridMat, scan, scanMat, tiles }
   })
+
+  const view = { cardPx: 300 }
 
   // ---------- Placement selon la taille de l'écran ----------
   function resize(layoutPx) {
@@ -284,42 +291,42 @@ export function createHeroScene(container, { mobile, images }) {
     const s = Math.min(avail * 0.9 / (H + bar + bezel * 2), visW * (mobile ? 0.84 : 0.56) / (W + bezel * 2), 1.5)
     world.scale.setScalar(s)
     world.position.y = (h / 2 - (top + bottom) / 2) * perPx
+    view.cardPx = (W * s) / perPx
   }
 
-  // ---------- Image pour une progression donnée ----------
+  // ---------- Tourniquet : état et image ----------
   let target = 0
   let progress = 0
+  let rot = 0        // position du tourniquet, en nombre de sites
+  let snap = 0       // site sur lequel il revient se poser
+  let dragging = false
+  let lastTime = 0
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
   const info = { p: 0, index: 0, built: 0 }
-
-  function rowOffset(p) {
-    // d'un site à l'autre avec un temps de pause sur chacun
-    const u = clamp01((p - SETTINGS.slide[0]) / (SETTINGS.slide[1] - SETTINGS.slide[0])) * (count - 1)
-    const k = Math.min(count - 2, Math.floor(u))
-    const f = u - k
-    return (k + smooth(0.18, 0.82, f)) * S
-  }
+  const mod = (a, n) => ((a % n) + n) % n
+  // ordre de construction : le site de face, puis ses voisins
+  const rank = cards.map((_, i) => Math.min(i, count - i))
+  const raycaster = new THREE.Raycaster()
+  const ndc = new THREE.Vector2()
 
   function draw(time, still) {
     const p = progress
     const t = still ? 0 : time * 0.001
-    const row = still ? 0 : rowOffset(p)
-    let best = 0, bestDist = Infinity, bestBuilt = 0
+    const front = mod(Math.round(rot), count)
+    let frontBuilt = 0
     cards.forEach((c, i) => {
-      // la rangée glisse vers la droite : le site suivant arrive par la gauche
-      const dx = -i * S + row
-      const n = dx / S
-      let b
-      if (still) b = 1
-      else if (i === 0) b = smooth(SETTINGS.firstBuild[0], SETTINGS.firstBuild[1], p)
-      else b = n >= 0 ? 1 : clamp01(1 + n * 1.05)
-      const far = smooth(1.15, 1.7, Math.abs(n))   // trop loin : s'efface
+      // position sur l'anneau, en boucle : -n/2 ≤ d < n/2
+      const d = mod(i - rot + count / 2, count) - count / 2
+      const a = d * step
+      const delay = rank[i] * SETTINGS.buildStagger
+      const b = still ? 1 : smooth(SETTINGS.firstBuild[0] + delay, SETTINGS.firstBuild[1] + delay, p)
+      const far = smooth(1.45, 1.95, Math.abs(d))   // derrière le tourniquet : s'efface
       const shell = easeOut(smooth(0, 0.25, b)) * (1 - far)
 
-      c.group.visible = shell > 0.002 || b > 0.002
-      c.group.position.set(dx, 0, -Math.min(1.6, Math.abs(n)) * 1.4)
-      c.group.rotation.y = -THREE.MathUtils.clamp(n, -1.2, 1.2) * 0.42
-      c.group.scale.setScalar(0.9 + 0.1 * shell)
+      c.group.visible = (shell > 0.002 || b > 0.002) && far < 0.999
+      c.group.position.set(R * Math.sin(a), still ? 0 : Math.sin(t * 0.8 + i * 1.7) * 0.03, R * (Math.cos(a) - 1))
+      c.group.rotation.y = a
+      c.group.scale.setScalar((0.9 + 0.1 * shell) * (1 - 0.06 * Math.min(1, Math.abs(d))))
       c.metal.opacity = shell
       c.barMat.opacity = shell
       c.dotMat.opacity = shell * 0.9
@@ -327,36 +334,70 @@ export function createHeroScene(container, { mobile, images }) {
       c.uniforms.uBuild.value = b
       c.uniforms.uOpacity.value = 1 - far
       c.gridMat.opacity = smooth(0.02, 0.2, b) * (1 - smooth(0.7, 0.95, b)) * 0.45 * (1 - far)
-      // trait de balayage qui descend pendant la construction
       const sweep = smooth(0.1, 0.9, b)
       c.scan.position.y = H / 2 - sweep * H
       c.scanMat.opacity = Math.sin(Math.PI * sweep) * 0.85 * (1 - far)
-      if (Math.abs(dx) < bestDist) { bestDist = Math.abs(dx); best = i; bestBuilt = b }
+      if (i === front) frontBuilt = b
     })
 
     halo.material.opacity = 0.2 * smooth(0.1, 0.3, p) + (still ? 0.2 : 0)
-    // légère parallaxe au pointeur et respiration
-    world.rotation.y = pointer.x * 0.06
+    world.rotation.y = pointer.x * 0.05
     world.rotation.x = pointer.y * 0.04
-    if (!still) cards.forEach((c) => { c.group.position.y = Math.sin(t * 0.8 + c.group.position.x) * 0.03 })
     camera.position.z = 10 - smooth(0.05, 0.3, p) * 0.6
     renderer.render(scene, camera)
-    info.p = p; info.index = best; info.built = bestBuilt
+    info.p = p; info.index = front; info.built = frontBuilt
     return info
   }
+
+  const redrawIfStill = () => { if (stillMode) { rot = snap; draw(0, true) } }
 
   return {
     setTarget(v) { target = v },
     setPointer(x, y) { pointer.tx = x; pointer.ty = y },
     jump(v) { target = progress = v },
     tick(time) {
-      progress += (target - progress) * SETTINGS.damping
+      // amortis calés sur le temps : même vitesse à 30, 60 ou 120 images/s
+      const dt = Math.min(100, lastTime ? time - lastTime : 16.7) / 16.7
+      lastTime = time
+      const k = (base) => 1 - Math.pow(1 - base, dt)
+      progress += (target - progress) * k(SETTINGS.damping)
       if (Math.abs(target - progress) < 0.0005) progress = target
-      pointer.x += (pointer.tx - pointer.x) * 0.06
-      pointer.y += (pointer.ty - pointer.y) * 0.06
+      pointer.x += (pointer.tx - pointer.x) * k(0.06)
+      pointer.y += (pointer.ty - pointer.y) * k(0.06)
+      if (!dragging) {
+        rot += (snap - rot) * k(SETTINGS.snap)
+        if (Math.abs(snap - rot) < 0.0005) rot = snap
+      }
       return draw(time, false)
     },
-    renderStill() { stillMode = true; return draw(0, true) },
+    renderStill() { stillMode = true; rot = snap; return draw(0, true) },
+    // ---- Interaction ----
+    get cardPx() { return view.cardPx },
+    get front() { return mod(Math.round(snap), count) },
+    dragStart() { dragging = true },
+    dragBy(deltaSites) { rot += deltaSites; if (stillMode) draw(0, true) },
+    dragEnd(velocity) {
+      dragging = false
+      // l'élan projette le tourniquet, puis il se pose sur le site le plus proche
+      snap = Math.round(rot + THREE.MathUtils.clamp(velocity * 9, -2, 2))
+      redrawIfStill()
+    },
+    step(delta) { snap = Math.round(snap) + delta; redrawIfStill() },
+    goTo(index) {
+      const cur = mod(Math.round(snap), count)
+      let delta = mod(index - cur, count)
+      if (delta > count / 2) delta -= count
+      snap = Math.round(snap) + delta
+      redrawIfStill()
+    },
+    /** Site sous le pointeur (coordonnées écran), ou -1 */
+    pick(clientX, clientY) {
+      const r = canvas.getBoundingClientRect()
+      ndc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1)
+      raycaster.setFromCamera(ndc, camera)
+      const hit = raycaster.intersectObjects(cards.filter((c) => c.group.visible).map((c) => c.frame), false)[0]
+      return hit ? hit.object.userData.card : -1
+    },
     resize,
     dispose() {
       owned.geos.forEach((g) => g.dispose())

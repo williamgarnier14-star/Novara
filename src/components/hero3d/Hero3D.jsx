@@ -1,14 +1,15 @@
 import { useEffect, useRef } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 
-// Hero 3D piloté par le scroll : les sites d'exemple se construisent et défilent.
-// Le texte (intro, nom du site, liens) reste en HTML ; la scène three.js est
-// chargée à part, seulement si WebGL est disponible.
+// Hero 3D : les sites d'exemple se construisent au scroll sur un tourniquet,
+// qu'on fait tourner (glisser au doigt ou à la souris, flèches, clic) pour
+// choisir le site à consulter. Le texte (intro, nom du site, liens) reste en
+// HTML ; la scène three.js est chargée à part, seulement si WebGL est disponible.
 //
 // États de la section (classes sur <section>) :
 //   aucune      : hero classique (sans JS, sans WebGL, ou avant chargement)
 //   is-3d       : piste haute + bloc sticky + canevas animé
-//   is-3d-still : mouvement réduit, une image fixe sous le texte
+//   is-3d-still : mouvement réduit, image fixe sous le texte (flèches actives)
 const clamp01 = (v) => Math.min(1, Math.max(0, v))
 const smooth = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t) }
 const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' }
@@ -29,9 +30,12 @@ export default function Hero3D({ intro, projects, cta }) {
   const outroRef = useRef(null)
   const labelsRef = useRef(null)
   const siteRef = useRef(null)
+  const prevRef = useRef(null)
+  const nextRef = useRef(null)
 
   useEffect(() => {
     const stage = stageRef.current
+    const wrap = canvasRef.current
     if (!stage || !hasWebGL()) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const mobile = window.matchMedia('(max-width: 767px)').matches
@@ -39,7 +43,9 @@ export default function Hero3D({ intro, projects, cta }) {
     let disposed = false
     let rafId = 0
     let visible = true
+    let frontBuilt = 0
     const cleanups = []
+    const on = (el, type, fn, opts) => { el.addEventListener(type, fn, opts); cleanups.push(() => el.removeEventListener(type, fn, opts)) }
 
     function measure() {
       const header = document.querySelector('header')
@@ -56,15 +62,17 @@ export default function Hero3D({ intro, projects, cta }) {
       return track > 0 ? clamp01(-rect.top / track) : 0
     }
 
-    // Texte HTML en phase avec la scène
-    let lastIntro = -1, lastOutro = -1, lastIndex = -1
-    function syncText({ p, index, built }) {
+    // Intro et bloc du bas en phase avec le scroll
+    let lastIntro = -1, lastOutro = -1
+    function syncPhase(p) {
       const i = 1 - smooth(0.02, 0.1, p)
       const o = smooth(0.14, 0.24, p)
       if (Math.abs(i - lastIntro) > 0.002 && introRef.current) {
-        introRef.current.style.opacity = i.toFixed(3)
-        introRef.current.style.transform = i < 1 ? `translate3d(0, ${(-28 * (1 - i)).toFixed(1)}px, 0)` : ''
-        introRef.current.inert = i < 0.05
+        const el = introRef.current
+        el.style.opacity = i.toFixed(3)
+        el.style.transform = i < 1 ? `translate3d(0, ${(-28 * (1 - i)).toFixed(1)}px, 0)` : ''
+        el.style.pointerEvents = i < 0.05 ? 'none' : ''
+        el.inert = i < 0.05
         lastIntro = i
       }
       if (Math.abs(o - lastOutro) > 0.002 && outroRef.current) {
@@ -72,55 +80,134 @@ export default function Hero3D({ intro, projects, cta }) {
         outroRef.current.inert = o < 0.5
         lastOutro = o
       }
-      // Nom du site au centre, affiché une fois qu'il est presque construit
+    }
+
+    // Nom du site de face, affiché une fois qu'il est presque construit
+    let lastIndex = -2
+    function syncLabel({ index, built }) {
+      frontBuilt = built
       const shown = built > 0.7 ? index : -1
-      if (shown !== lastIndex && labelsRef.current) {
-        labelsRef.current.querySelectorAll('[data-label]').forEach((el) => {
-          el.classList.toggle('is-active', Number(el.dataset.label) === shown)
-        })
-        const pr = projects[shown]
-        if (siteRef.current) {
-          siteRef.current.classList.toggle('is-ready', !!pr)
-          if (pr) {
-            siteRef.current.href = pr.url
-            siteRef.current.setAttribute('aria-label', `Voir le site ${pr.name} (nouvel onglet)`)
-          }
+      if (shown === lastIndex) return
+      labelsRef.current?.querySelectorAll('[data-label]').forEach((el) => {
+        el.classList.toggle('is-active', Number(el.dataset.label) === shown)
+      })
+      const pr = projects[shown]
+      if (siteRef.current) {
+        siteRef.current.classList.toggle('is-ready', !!pr)
+        if (pr) {
+          siteRef.current.href = pr.url
+          siteRef.current.setAttribute('aria-label', `Voir le site ${pr.name} (nouvel onglet)`)
         }
-        lastIndex = shown
       }
+      lastIndex = shown
     }
 
     function loop(time) {
       rafId = 0
       if (!visible || disposed) return
       api.setTarget(readScroll())
-      syncText(api.tick(time))
+      const info = api.tick(time)
+      syncPhase(info.p)
+      syncLabel(info)
       rafId = requestAnimationFrame(loop)
     }
     const start = () => { if (!rafId && visible && !reduce && api) rafId = requestAnimationFrame(loop) }
+    // Mouvement réduit : on redessine seulement après une action
+    const refresh = () => { if (reduce && api) syncLabel(api.renderStill()) }
+
+    function bindInteraction() {
+      // Glisser (souris ou doigt) : le défilement vertical reste au navigateur
+      let down = null
+      on(wrap, 'pointerdown', (e) => {
+        if (e.button > 0) return
+        down = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastT: performance.now(), vel: 0, moved: false }
+      })
+      on(wrap, 'pointermove', (e) => {
+        if (!down) return
+        if (!down.moved) {
+          const ax = Math.abs(e.clientX - down.x), ay = Math.abs(e.clientY - down.y)
+          if (ax < 6 || ax < ay) return
+          down.moved = true
+          down.lastX = e.clientX
+          if (!reduce) api.dragStart()
+          wrap.setPointerCapture?.(e.pointerId)
+          wrap.classList.add('is-dragging')
+          return
+        }
+        if (reduce) return
+        const now = performance.now()
+        const delta = -(e.clientX - down.lastX) / api.cardPx
+        api.dragBy(delta)
+        const frames = Math.max(1, (now - down.lastT) / 16.7)
+        down.vel = down.vel * 0.7 + (delta / frames) * 0.3
+        down.lastX = e.clientX
+        down.lastT = now
+      })
+      const end = (e, cancelled) => {
+        if (!down) return
+        wrap.classList.remove('is-dragging')
+        if (down.moved) {
+          if (reduce) { if (!cancelled) api.step(e.clientX < down.x ? 1 : -1) }
+          else api.dragEnd(performance.now() - down.lastT > 90 ? 0 : down.vel)
+        } else if (!cancelled) {
+          // Clic : un site sur le côté vient de face ; le site de face s'ouvre
+          const i = api.pick(e.clientX, e.clientY)
+          if (i >= 0 && i === api.front && frontBuilt > 0.7) window.open(projects[i].url, '_blank', 'noopener')
+          else if (i >= 0) api.goTo(i)
+        }
+        down = null
+        refresh()
+      }
+      on(wrap, 'pointerup', (e) => end(e, false))
+      on(wrap, 'pointercancel', (e) => end(e, true))
+
+      // Pavé tactile : balayage horizontal à deux doigts
+      let wheelTimer = 0
+      on(wrap, 'wheel', (e) => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+        e.preventDefault()
+        if (reduce) {
+          if (!wheelTimer) { api.step(e.deltaX > 0 ? 1 : -1); refresh() }
+          clearTimeout(wheelTimer)
+          wheelTimer = setTimeout(() => { wheelTimer = 0 }, 250)
+          return
+        }
+        api.dragStart()
+        api.dragBy(e.deltaX / api.cardPx)
+        clearTimeout(wheelTimer)
+        wheelTimer = setTimeout(() => { wheelTimer = 0; api.dragEnd(0) }, 120)
+      }, { passive: false })
+      cleanups.push(() => clearTimeout(wheelTimer))
+
+      // Flèches
+      on(prevRef.current, 'click', () => { api.step(-1); refresh() })
+      on(nextRef.current, 'click', () => { api.step(1); refresh() })
+    }
 
     import('./scene.js').then(({ createHeroScene }) => {
       if (disposed) return
       stage.classList.add(reduce ? 'is-3d-still' : 'is-3d')
       try {
-        api = createHeroScene(canvasRef.current, { mobile, images: projects.map((p) => p.image) })
+        api = createHeroScene(wrap, { mobile, images: projects.map((p) => p.image) })
       } catch {
         stage.classList.remove('is-3d', 'is-3d-still')
         return
       }
       api.resize(measure())
+      bindInteraction()
 
       if (reduce) {
-        api.renderStill()
-        const ro = new ResizeObserver(() => { api.resize(measure()); api.renderStill() })
-        ro.observe(canvasRef.current)
+        outroRef.current.inert = false
+        syncLabel(api.renderStill())
+        const ro = new ResizeObserver(() => { api.resize(measure()); refresh() })
+        ro.observe(wrap)
         cleanups.push(() => ro.disconnect())
         return
       }
 
       api.jump(readScroll())
       const ro = new ResizeObserver(() => api.resize(measure()))
-      ro.observe(canvasRef.current)
+      ro.observe(wrap)
       cleanups.push(() => ro.disconnect())
 
       // Boucle arrêtée hors écran
@@ -129,9 +216,7 @@ export default function Hero3D({ intro, projects, cta }) {
       cleanups.push(() => io.disconnect())
 
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        const onMove = (e) => api.setPointer((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1)
-        window.addEventListener('pointermove', onMove, { passive: true })
-        cleanups.push(() => window.removeEventListener('pointermove', onMove))
+        on(window, 'pointermove', (e) => api.setPointer((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1), { passive: true })
       }
       start()
     })
@@ -143,25 +228,35 @@ export default function Hero3D({ intro, projects, cta }) {
       api?.dispose()
       stage.classList.remove('is-3d', 'is-3d-still')
       for (const el of [introRef.current, outroRef.current]) {
-        if (el) { el.style.opacity = ''; el.style.transform = ''; el.inert = false }
+        if (el) { el.style.opacity = ''; el.style.transform = ''; el.style.pointerEvents = ''; el.inert = false }
       }
     }
   }, [projects])
 
+  const arrow = 'hero3d-arrow flex h-11 w-11 flex-none items-center justify-center rounded-full border border-white/15 text-white transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.05] active:scale-[0.96]'
   return (
     <section ref={stageRef} className="hero3d-stage relative" aria-label="Agence Novara, création de sites web">
       <div className="hero3d-sticky">
         <div ref={canvasRef} className="hero3d-canvas-wrap" aria-hidden="true" />
         <div ref={introRef} className="hero3d-intro relative z-10">{intro}</div>
         <div ref={outroRef} className="hero3d-outro z-10 px-6 text-center" inert>
-          <div ref={labelsRef} className="relative mx-auto h-[52px] max-w-[520px]" aria-live="polite">
-            {projects.map((p, i) => (
-              <div key={p.url} data-label={i} className="hero3d-label absolute inset-0">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-blue-soft">{p.category}</p>
-                <p className="mt-1 font-display text-xl font-semibold text-white">{p.name}</p>
-              </div>
-            ))}
+          <div className="mx-auto flex max-w-[560px] items-center justify-center gap-3 md:gap-5">
+            <button ref={prevRef} type="button" className={arrow} aria-label="Site précédent">
+              <ChevronLeft size={20} />
+            </button>
+            <div ref={labelsRef} className="relative h-[52px] min-w-0 flex-1" aria-live="polite">
+              {projects.map((p, i) => (
+                <div key={p.url} data-label={i} className="hero3d-label absolute inset-0">
+                  <p className="truncate text-[12px] font-semibold uppercase tracking-[0.14em] text-blue-soft">{p.category}</p>
+                  <p className="mt-1 truncate font-display text-xl font-semibold text-white">{p.name}</p>
+                </div>
+              ))}
+            </div>
+            <button ref={nextRef} type="button" className={arrow} aria-label="Site suivant">
+              <ChevronRight size={20} />
+            </button>
           </div>
+          <p className="mt-2 text-[12px] text-slate-body">Faites tourner pour choisir un site</p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <a
               ref={siteRef}
