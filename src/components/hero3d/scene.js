@@ -1,114 +1,103 @@
-// Hero 3D « L'atelier de verre » : des fragments d'interface en verre et en laque
-// flottent, s'assemblent dans un écran en aluminium au fil du scroll, puis
-// l'écran pivote face caméra et révèle NOVARA.
+// Hero 3D « Galerie en construction » : au fil du scroll, les sites d'exemple
+// se construisent tuile par tuile dans un cadre en aluminium, puis la rangée
+// glisse vers la droite pour amener le suivant.
 //
-// Ce module ne touche pas au DOM en dehors du conteneur reçu. Il renvoie
-// { setTarget, render, resize, dispose } ; le composant Hero3D pilote le reste.
+// Ce module ne touche pas au DOM en dehors du conteneur reçu. Le composant
+// Hero3D lit la progression du scroll et pilote le texte HTML.
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 // ---------- Réglages faciles à ajuster ----------
 export const SETTINGS = {
   colors: {
-    navy: '#0B111F',      // fond de l'écran (navy-900)
-    blue: '#3B6CE0',      // bouton, accents (blue-glow)
-    soft: '#6E8FE8',      // verre, NOVARA (blue-soft)
-    deep: '#2D57C2',      // profondeur du lettrage (blue-deep)
-    ink: '#E8ECF4',       // lignes de titre (blanc cassé)
-    muted: '#9AA5B8',     // lignes de texte (slate-body)
+    navy: '#0B111F',      // barre du navigateur (navy-900)
+    blue: '#3B6CE0',      // lignes de construction (blue-glow)
+    soft: '#6E8FE8',      // tuiles en vol, halo (blue-soft)
     metal: '#C9D2E3',     // cadre aluminium
   },
+  tiles: { mobile: [10, 6], desktop: [16, 10] }, // colonnes × lignes par site
   maxPixelRatio: { mobile: 1.5, desktop: 1.75 },
   damping: 0.09,          // 0.05 = très amorti, 0.15 = plus nerveux
   // Plages du scroll (0 → 1 sur toute la section)
-  phases: {
-    assemble: [0.1, 0.58],  // les fragments rejoignent l'écran
-    pivot: [0.56, 0.76],    // l'écran se tourne face caméra
-    reveal: [0.7, 0.86],    // le contenu s'efface, NOVARA apparaît
-  },
-  stillFrame: 0.62,       // image fixe (mouvement réduit) : écran assemblé, de trois quarts
+  firstBuild: [0.11, 0.3],  // le premier site se construit
+  slide: [0.34, 0.95],      // la rangée glisse d'un site à l'autre
+  stillFrame: 1,            // mouvement réduit : tout est construit
 }
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v))
 const smooth = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t) }
 const easeOut = (t) => 1 - Math.pow(1 - t, 3)
-const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
-// Maquettes de page, en unités « écran » (origine au centre, y vers le haut).
-// kind : bar (verre clair), img (verre bleu), title (laque blanche),
-//        text (laque grise), btn (laque bleue)
-const DESKTOP = {
-  w: 4.8, h: 3.0,
-  parts: [
-    ['bar', 0, 1.22, 4.4, 0.2],
-    ['btn', 1.86, 1.22, 0.5, 0.12],
-    ['title', -1.05, 0.62, 2.1, 0.22],
-    ['title', -1.3, 0.3, 1.6, 0.22],
-    ['text', -1.15, -0.02, 1.9, 0.07],
-    ['text', -1.3, -0.16, 1.6, 0.07],
-    ['text', -1.45, -0.3, 1.3, 0.07],
-    ['btn', -1.62, -0.6, 0.86, 0.24],
-    ['img', 1.12, 0.12, 1.86, 1.42],
-    ['img', -1.52, -1.12, 1.26, 0.56],
-    ['img', 0, -1.12, 1.26, 0.56],
-    ['img', 1.52, -1.12, 1.26, 0.56],
-    ['text', -1.66, -1.02, 0.7, 0.06],
-    ['text', -0.14, -1.02, 0.7, 0.06],
-    ['text', 1.38, -1.02, 0.7, 0.06],
-    ['text', -1.76, -1.18, 0.5, 0.05],
-    ['text', -0.24, -1.18, 0.5, 0.05],
-    ['text', 1.28, -1.18, 0.5, 0.05],
-  ],
-  word: 3.5,
-}
-const MOBILE = {
-  w: 2.3, h: 4.2,
-  parts: [
-    ['bar', 0, 1.82, 2.0, 0.2],
-    ['title', -0.1, 1.28, 1.7, 0.2],
-    ['title', -0.3, 1.0, 1.3, 0.2],
-    ['text', -0.12, 0.72, 1.66, 0.07],
-    ['text', -0.3, 0.58, 1.3, 0.07],
-    ['btn', -0.42, 0.22, 1.06, 0.26],
-    ['img', 0, -0.7, 1.9, 1.3],
-    ['text', -0.3, -1.52, 1.3, 0.07],
-    ['text', -0.48, -1.66, 0.94, 0.07],
-    ['img', 0, -1.92, 1.9, 0.12],
-  ],
-  word: 1.8,
-}
+const tileVertex = /* glsl */ `
+  attribute vec3 aCenter;
+  attribute vec4 aRand;
+  uniform float uBuild;
+  uniform vec2 uTile;
+  varying vec2 vUv;
+  varying vec2 vEdge;
+  varying float vLocal;
+
+  vec3 rotateAxis(vec3 v, vec3 k, float a) {
+    float c = cos(a), s = sin(a);
+    return v * c + cross(k, v) * s + k * dot(k, v) * (1.0 - c);
+  }
+
+  void main() {
+    // Chaque tuile a son propre départ : la vague part du coin haut gauche
+    float local = clamp((uBuild - 0.12 - aRand.x * 0.5) / 0.36, 0.0, 1.0);
+    float e = 1.0 - pow(1.0 - local, 3.0);
+    vec3 rel = position - aCenter;
+    vEdge = rel.xy / uTile;
+    vec3 axis = normalize(aRand.yzw * 2.0 - 1.0 + 0.001);
+    rel = rotateAxis(rel * mix(0.35, 1.0, e), axis, (1.0 - e) * 2.6);
+    vec3 start = aCenter + vec3((aRand.y - 0.5) * 3.2, (aRand.z - 0.5) * 2.4, 1.6 + aRand.w * 2.6);
+    vec3 p = mix(start, aCenter, e) + rel;
+    vUv = uv;
+    vLocal = local;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+  }
+`
+
+const tileFragment = /* glsl */ `
+  uniform sampler2D uMap;
+  uniform vec4 uCrop;
+  uniform vec3 uTint;
+  uniform vec3 uLine;
+  uniform float uOpacity;
+  varying vec2 vUv;
+  varying vec2 vEdge;
+  varying float vLocal;
+
+  void main() {
+    vec3 img = texture2D(uMap, vUv * uCrop.xy + uCrop.zw).rgb;
+    float reveal = smoothstep(0.55, 1.0, vLocal);
+    // En vol : verre bleu ; en place : l'image du site
+    vec3 col = mix(uTint * 0.6 + 0.02, img, reveal);
+    float edge = step(0.46, max(abs(vEdge.x), abs(vEdge.y)));
+    col = mix(col, uLine, edge * (1.0 - reveal) * 0.9);
+    float alpha = smoothstep(0.0, 0.22, vLocal) * uOpacity;
+    if (alpha < 0.003) discard;
+    gl_FragColor = vec4(col, alpha);
+    #include <colorspace_fragment>
+  }
+`
 
 function studioEnvironment(renderer) {
-  // Studio généré en code : pièce bleu nuit, quatre panneaux lumineux.
   const env = new THREE.Scene()
   env.add(new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0x1b2236, side: THREE.BackSide })))
   const panel = (w, h, k, pos, ry = 0, rx = 0, tint = 0xffffff) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(k), side: THREE.DoubleSide }))
     m.position.set(...pos); m.rotation.set(rx, ry, 0); env.add(m)
   }
-  panel(10, 3, 5, [0, 9, 0], 0, Math.PI / 2)          // plafonnier
-  panel(3, 8, 3.2, [-9, 1, 3], Math.PI / 2)           // boîte à lumière gauche
-  panel(2.5, 8, 2.2, [9, 0, -1], -Math.PI / 2, 0, 0x9db4ff) // contre-jour bleuté
-  panel(8, 1.2, 2.4, [0, -3, 9], Math.PI)             // bande frontale
+  panel(10, 3, 5, [0, 9, 0], 0, Math.PI / 2)
+  panel(3, 8, 3.2, [-9, 1, 3], Math.PI / 2)
+  panel(2.5, 8, 2.2, [9, 0, -1], -Math.PI / 2, 0, 0x9db4ff)
+  panel(8, 1.2, 2.4, [0, -3, 9], Math.PI)
   const pmrem = new THREE.PMREMGenerator(renderer)
   const tex = pmrem.fromScene(env, 0.04).texture
   pmrem.dispose()
   env.traverse((o) => { o.geometry?.dispose(); o.material?.dispose() })
   return tex
-}
-
-function wordTexture(fontFamily) {
-  const c = document.createElement('canvas')
-  c.width = 2048; c.height = 512
-  const g = c.getContext('2d')
-  g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height)
-  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'
-  g.font = `700 340px ${fontFamily}`
-  if ('letterSpacing' in g) g.letterSpacing = '24px'
-  g.fillText('NOVARA', c.width / 2, c.height / 2 + 14)
-  const t = new THREE.CanvasTexture(c)
-  t.anisotropy = 4
-  return t
 }
 
 function haloTexture() {
@@ -117,15 +106,66 @@ function haloTexture() {
   const g = c.getContext('2d')
   const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128)
   grd.addColorStop(0, 'rgba(255,255,255,1)')
-  grd.addColorStop(0.45, 'rgba(255,255,255,0.35)')
+  grd.addColorStop(0.45, 'rgba(255,255,255,0.3)')
   grd.addColorStop(1, 'rgba(255,255,255,0)')
   g.fillStyle = grd; g.fillRect(0, 0, 256, 256)
   return new THREE.CanvasTexture(c)
 }
 
-export function createHeroScene(container, { mobile, fontFamily = '"Space Grotesk", sans-serif' }) {
+// Une image découpée en tuiles : une seule géométrie, un seul appel de dessin
+function tileGeometry(W, H, cols, rows, seed) {
+  let s = seed
+  const rand = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646 }
+  const n = cols * rows
+  const pos = new Float32Array(n * 12), uv = new Float32Array(n * 8)
+  const center = new Float32Array(n * 12), rnd = new Float32Array(n * 16)
+  const idx = []
+  const tw = W / cols, th = H / rows
+  let k = 0
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++, k++) {
+      const x0 = -W / 2 + c * tw, y1 = H / 2 - r * th
+      const cx = x0 + tw / 2, cy = y1 - th / 2
+      const quad = [[x0, y1 - th], [x0 + tw, y1 - th], [x0 + tw, y1], [x0, y1]]
+      // ordre de la vague : diagonale haut gauche → bas droite, un peu de hasard
+      const order = Math.min(1, ((c / cols) * 0.55 + (r / rows) * 0.45) * 0.85 + rand() * 0.15)
+      const rr = [order, rand(), rand(), rand()]
+      quad.forEach(([x, y], v) => {
+        const i = k * 4 + v
+        pos.set([x, y, 0], i * 3)
+        uv.set([(x + W / 2) / W, (y + H / 2) / H], i * 2)
+        center.set([cx, cy, 0], i * 3)
+        rnd.set(rr, i * 4)
+      })
+      const b = k * 4
+      idx.push(b, b + 1, b + 2, b, b + 2, b + 3)
+    }
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
+  g.setAttribute('aCenter', new THREE.BufferAttribute(center, 3))
+  g.setAttribute('aRand', new THREE.BufferAttribute(rnd, 4))
+  g.setIndex(idx)
+  return g
+}
+
+// Lignes de construction : la grille des tuiles et le contour
+function gridGeometry(W, H, cols, rows) {
+  const pts = []
+  for (let c = 0; c <= cols; c++) { const x = -W / 2 + (c * W) / cols; pts.push(x, -H / 2, 0, x, H / 2, 0) }
+  for (let r = 0; r <= rows; r++) { const y = -H / 2 + (r * H) / rows; pts.push(-W / 2, y, 0, W / 2, y, 0) }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3))
+  return g
+}
+
+export function createHeroScene(container, { mobile, images }) {
   const C = SETTINGS.colors
-  const layout = mobile ? MOBILE : DESKTOP
+  const [cols, rows] = mobile ? SETTINGS.tiles.mobile : SETTINGS.tiles.desktop
+  const W = 4, H = 2.5, bar = 0.24, bezel = 0.08
+  const S = W * (mobile ? 1.16 : 1.32) // écart entre deux sites
+  const count = images.length
 
   // ---------- Renderer (canvas créé ici, supprimé au nettoyage) ----------
   const canvas = document.createElement('canvas')
@@ -136,120 +176,98 @@ export function createHeroScene(container, { mobile, fontFamily = '"Space Grotes
   renderer.setClearColor(0x000000, 0)
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.0
 
   const scene = new THREE.Scene()
   scene.environment = studioEnvironment(renderer)
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100)
   camera.position.set(0, 0, 10)
-  const key = new THREE.DirectionalLight(0xffffff, 1.3)
+  const key = new THREE.DirectionalLight(0xffffff, 1.2)
   key.position.set(3, 5, 6)
-  const rim = new THREE.DirectionalLight(C.soft, 1.1)
+  const rim = new THREE.DirectionalLight(C.soft, 1)
   rim.position.set(-5, 2, -4)
   scene.add(key, rim)
 
-  const world = new THREE.Group()       // placement et échelle selon l'écran
-  const device = new THREE.Group()      // l'écran qui pivote
+  const world = new THREE.Group()
   scene.add(world)
-  world.add(device)
 
-  // ---------- Matières ----------
   const owned = { geos: [], mats: [], texs: [] }
-  const mat = (m) => { owned.mats.push(m); return m }
-  const geo = (g) => { owned.geos.push(g); return g }
+  const keep = (list, x) => { owned[list].push(x); return x }
 
-  const aluminium = mat(new THREE.MeshPhysicalMaterial({ color: C.metal, metalness: 1, roughness: 0.3, clearcoat: 0.4, clearcoatRoughness: 0.2, transparent: true }))
-  const blackGlass = mat(new THREE.MeshPhysicalMaterial({ color: C.navy, metalness: 0.1, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.2, transparent: true }))
-  const fragMats = {
-    bar: mat(new THREE.MeshPhysicalMaterial({ color: C.ink, metalness: 0.1, roughness: 0.2, clearcoat: 1, transparent: true, opacity: 0.16 })),
-    img: mat(new THREE.MeshPhysicalMaterial({ color: C.soft, metalness: 0.2, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, emissive: C.blue, emissiveIntensity: 0.12, transparent: true, opacity: 0.5 })),
-    title: mat(new THREE.MeshPhysicalMaterial({ color: C.ink, metalness: 0.05, roughness: 0.28, clearcoat: 1, transparent: true })),
-    text: mat(new THREE.MeshPhysicalMaterial({ color: C.muted, metalness: 0.05, roughness: 0.4, clearcoat: 0.6, transparent: true })),
-    btn: mat(new THREE.MeshPhysicalMaterial({ color: C.blue, metalness: 0.25, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.04, transparent: true })),
-  }
-  const baseOpacity = Object.fromEntries(Object.entries(fragMats).map(([k, m]) => [k, m.opacity]))
+  // Pièces partagées par tous les cadres
+  const frameGeo = keep('geos', new RoundedBoxGeometry(W + bezel * 2, H + bar + bezel * 2, 0.1, 4, 0.08))
+  const barGeo = keep('geos', new RoundedBoxGeometry(W, bar, 0.02, 2, 0.04))
+  const dotGeo = keep('geos', new THREE.CircleGeometry(0.035, 16))
+  const scanGeo = keep('geos', new THREE.PlaneGeometry(W * 1.04, 0.025))
+  const gridGeo = keep('geos', gridGeometry(W, H, cols, rows))
+  const haloTex = keep('texs', haloTexture())
+  const halo = new THREE.Mesh(keep('geos', new THREE.PlaneGeometry(1, 1)), keep('mats', new THREE.MeshBasicMaterial({ map: haloTex, color: C.blue, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })))
+  halo.scale.set(W * 2.6, H * 2.6, 1)
+  halo.position.z = -1
+  world.add(halo)
 
-  // ---------- L'écran : cadre aluminium + dalle de verre noir ----------
-  const frameDepth = 0.16, bezel = 0.12
-  const frame = new THREE.Mesh(geo(new RoundedBoxGeometry(layout.w + bezel * 2, layout.h + bezel * 2, frameDepth, 4, 0.12)), aluminium)
-  const glass = new THREE.Mesh(geo(new RoundedBoxGeometry(layout.w, layout.h, 0.02, 2, 0.05)), blackGlass)
-  glass.position.z = frameDepth / 2 + 0.002
-  const shell = new THREE.Group()
-  shell.add(frame, glass)
-  device.add(shell)
-
-  // Halo bleu derrière l'écran
-  const haloTex = haloTexture(); owned.texs.push(haloTex)
-  const halo = new THREE.Mesh(geo(new THREE.PlaneGeometry(1, 1)), mat(new THREE.MeshBasicMaterial({ map: haloTex, color: C.blue, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })))
-  halo.scale.set(layout.w * 2.2, layout.h * 2.2, 1)
-  halo.position.z = -0.6
-  device.add(halo)
-
-  // ---------- Les fragments ----------
-  const faceZ = frameDepth / 2 + 0.035
-  let seed = 11
-  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646 }
-  // Ordre d'assemblage : du haut de la page vers le bas, comme une page qui se construit
-  const sorted = [...layout.parts].sort((a, b) => b[2] - a[2])
-  const n = sorted.length
-  const frags = sorted.map(([kind, x, y, w, h], i) => {
-    const d = kind === 'img' ? 0.05 : 0.035
-    const mesh = new THREE.Mesh(geo(new RoundedBoxGeometry(w, h, d, 2, Math.min(0.04, h / 2.2, w / 2.2))), fragMats[kind])
-    device.add(mesh)
-    // Délais qui se resserrent : vague, pas métronome
-    const order = i / (n - 1)
-    const start = Math.pow(order, 0.8) * 0.55
-    return {
-      mesh,
-      target: new THREE.Vector3(x, y, faceZ + d / 2),
-      // positions de départ en unités normalisées (-1..1), mises à l'échelle au resize
-      seedPos: new THREE.Vector3(rand() * 2 - 1, rand() * 2 - 1, -0.6 + rand() * 1.1),
-      start: new THREE.Vector3(),
-      startQ: new THREE.Quaternion().setFromEuler(new THREE.Euler((rand() - 0.5) * 1.6, (rand() - 0.5) * 2.2, (rand() - 0.5) * 1.2)),
-      delay: start,
-      phase: rand() * Math.PI * 2,
+  const loader = new THREE.TextureLoader()
+  let stillMode = false
+  const frameTop = (H + bar) / 2 + bezel
+  const cards = images.map((src, i) => {
+    const group = new THREE.Group()
+    const metal = keep('mats', new THREE.MeshPhysicalMaterial({ color: C.metal, metalness: 1, roughness: 0.3, clearcoat: 0.4, transparent: true, opacity: 0 }))
+    const barMat = keep('mats', new THREE.MeshPhysicalMaterial({ color: C.navy, roughness: 0.2, clearcoat: 1, envMapIntensity: 0.4, transparent: true, opacity: 0 }))
+    const dotMat = keep('mats', new THREE.MeshBasicMaterial({ color: C.soft, transparent: true, opacity: 0 }))
+    const frame = new THREE.Mesh(frameGeo, metal)
+    frame.position.y = bar / 2
+    const barMesh = new THREE.Mesh(barGeo, barMat)
+    barMesh.position.set(0, H / 2 + bar / 2, 0.06)
+    group.add(frame, barMesh)
+    for (let d = 0; d < 3; d++) {
+      const dot = new THREE.Mesh(dotGeo, dotMat)
+      dot.position.set(-W / 2 + 0.16 + d * 0.11, H / 2 + bar / 2, 0.075)
+      group.add(dot)
     }
-  })
-  // Pas de fragment en plein centre au départ : ils encadrent le titre HTML
-  frags.forEach((f) => {
-    const p = f.seedPos
-    const lane = mobile ? 0.62 : 0.45
-    if (Math.abs(p.x) < lane) p.x = (p.x < 0 ? -1 : 1) * (lane + Math.abs(p.x) * (1 - lane))
-    p.z -= 0.35 // plus loin au départ : plus petits, plus discrets derrière le texte
-  })
+    // Fond de l'écran : verre sombre sous les tuiles
+    const screenMat = keep('mats', new THREE.MeshBasicMaterial({ color: C.navy, transparent: true, opacity: 0 }))
+    const screen = new THREE.Mesh(keep('geos', new THREE.PlaneGeometry(W, H)), screenMat)
+    screen.position.z = 0.052
+    group.add(screen)
 
-  // ---------- NOVARA : lettrage métal, profondeur par couches ----------
-  const wordTex = wordTexture(fontFamily); owned.texs.push(wordTex)
-  const word = new THREE.Group()
-  const wordGeo = geo(new THREE.PlaneGeometry(layout.word, layout.word / 4))
-  const layers = 9
-  const wordMats = []
-  for (let i = 0; i < layers; i++) {
-    const front = i === layers - 1
-    const m = mat(new THREE.MeshPhysicalMaterial({
-      color: front ? '#C3D1F8' : C.deep,
-      metalness: front ? 0.7 : 0.9,
-      roughness: front ? 0.2 : 0.35,
-      emissive: front ? C.soft : C.blue,
-      emissiveIntensity: front ? 0.55 : 0.18,
-      clearcoat: front ? 1 : 0,
-      alphaMap: wordTex,
-      transparent: true,
-      opacity: 0,
-      depthWrite: front,
+    const tex = keep('texs', loader.load(src, (t) => {
+      // recadrage « cover » : on garde le haut de la page
+      const ar = t.image.width / t.image.height, target = W / H
+      if (ar < target) { const sy = ar / target; uniforms.uCrop.value.set(1, sy, 0, 1 - sy) }
+      else { const sx = target / ar; uniforms.uCrop.value.set(sx, 1, (1 - sx) / 2, 0) }
+      if (stillMode) draw(0, true) // image fixe : on redessine quand la photo arrive
     }))
-    wordMats.push(m)
-    const plane = new THREE.Mesh(wordGeo, m)
-    plane.position.z = i * 0.012
-    word.add(plane)
-  }
-  word.position.z = faceZ
-  device.add(word)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 4
+    const uniforms = {
+      uMap: { value: tex },
+      uCrop: { value: new THREE.Vector4(1, 1, 0, 0) },
+      uBuild: { value: 0 },
+      uOpacity: { value: 1 },
+      uTile: { value: new THREE.Vector2(W / cols, H / rows) },
+      uTint: { value: new THREE.Color(C.soft) },
+      uLine: { value: new THREE.Color(C.soft).multiplyScalar(1.4) },
+    }
+    const tileMat = keep('mats', new THREE.ShaderMaterial({ uniforms, vertexShader: tileVertex, fragmentShader: tileFragment, transparent: true, toneMapped: false }))
+    const tiles = new THREE.Mesh(keep('geos', tileGeometry(W, H, cols, rows, 17 + i * 101)), tileMat)
+    tiles.position.z = 0.056
+    tiles.frustumCulled = false // les tuiles volent hors de la boîte englobante
+    group.add(tiles)
+
+    const gridMat = keep('mats', new THREE.LineBasicMaterial({ color: C.soft, transparent: true, opacity: 0 }))
+    const grid = new THREE.LineSegments(gridGeo, gridMat)
+    grid.position.z = 0.054
+    group.add(grid)
+
+    const scanMat = keep('mats', new THREE.MeshBasicMaterial({ color: C.soft, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }))
+    const scan = new THREE.Mesh(scanGeo, scanMat)
+    scan.position.z = 0.09
+    group.add(scan)
+
+    world.add(group)
+    return { group, metal, barMat, dotMat, screenMat, uniforms, gridMat, scan, scanMat, tiles }
+  })
 
   // ---------- Placement selon la taille de l'écran ----------
-  const view = { w: 1, h: 1, scale: 1 }
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
-
   function resize(layoutPx) {
     const w = container.clientWidth || 1
     const h = container.clientHeight || 1
@@ -257,108 +275,88 @@ export function createHeroScene(container, { mobile, fontFamily = '"Space Grotes
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
-    // Taille du monde visible au plan z = 0
     const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     const visW = visH * camera.aspect
     const perPx = visH / h
-    // Zone libre entre l'en-tête et le bouton final
-    const top = (layoutPx?.top ?? 90) + 12
-    const bottom = h - (layoutPx?.bottom ?? 150) - 12
+    const top = (layoutPx?.top ?? 90) + 16
+    const bottom = h - (layoutPx?.bottom ?? 160) - 16
     const avail = Math.max(120, bottom - top) * perPx
-    const s = Math.min(avail * 0.9 / (layout.h + bezel * 2), visW * (mobile ? 0.8 : 0.62) / (layout.w + bezel * 2), 1.3)
+    const s = Math.min(avail * 0.9 / (H + bar + bezel * 2), visW * (mobile ? 0.84 : 0.56) / (W + bezel * 2), 1.5)
     world.scale.setScalar(s)
     world.position.y = (h / 2 - (top + bottom) / 2) * perPx
-    view.w = visW; view.h = visH; view.scale = s
-    // Départs éparpillés sur toute la largeur visible
-    frags.forEach((f) => {
-      f.start.set(
-        f.seedPos.x * (visW / 2) * 0.92 / s,
-        f.seedPos.y * (visH / 2) * 0.8 / s - world.position.y / s,
-        f.seedPos.z * 4,
-      )
-    })
   }
 
   // ---------- Image pour une progression donnée ----------
   let target = 0
   let progress = 0
-  const P = SETTINGS.phases
-  const tmpQ = new THREE.Quaternion()
-  const restQ = new THREE.Quaternion()
-  const tiltQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.2, -0.55, 0.04))
-  const faceQ = new THREE.Quaternion()
-  const eul = new THREE.Euler()
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
+  const info = { p: 0, index: 0, built: 0 }
 
-  function frame_(time, still) {
+  function rowOffset(p) {
+    // d'un site à l'autre avec un temps de pause sur chacun
+    const u = clamp01((p - SETTINGS.slide[0]) / (SETTINGS.slide[1] - SETTINGS.slide[0])) * (count - 1)
+    const k = Math.min(count - 2, Math.floor(u))
+    const f = u - k
+    return (k + smooth(0.18, 0.82, f)) * S
+  }
+
+  function draw(time, still) {
     const p = progress
-    const assemble = clamp01((p - P.assemble[0]) / (P.assemble[1] - P.assemble[0]))
-    const pivot = easeInOut(smooth(P.pivot[0], P.pivot[1], p))
-    const reveal = smooth(P.reveal[0], P.reveal[1], p)
     const t = still ? 0 : time * 0.001
+    const row = still ? 0 : rowOffset(p)
+    let best = 0, bestDist = Infinity, bestBuilt = 0
+    cards.forEach((c, i) => {
+      // la rangée glisse vers la droite : le site suivant arrive par la gauche
+      const dx = -i * S + row
+      const n = dx / S
+      let b
+      if (still) b = 1
+      else if (i === 0) b = smooth(SETTINGS.firstBuild[0], SETTINGS.firstBuild[1], p)
+      else b = n >= 0 ? 1 : clamp01(1 + n * 1.05)
+      const far = smooth(1.15, 1.7, Math.abs(n))   // trop loin : s'efface
+      const shell = easeOut(smooth(0, 0.25, b)) * (1 - far)
 
-    // Écran : apparaît de la profondeur, de trois quarts, puis pivote face caméra
-    const shellIn = easeOut(smooth(P.assemble[0] - 0.04, P.assemble[0] + 0.26, p))
-    shell.scale.setScalar(0.86 + 0.14 * shellIn)
-    shell.position.z = -1.6 * (1 - shellIn)
-    aluminium.opacity = shellIn
-    blackGlass.opacity = shellIn
-    halo.material.opacity = 0.16 * shellIn + 0.22 * reveal
+      c.group.visible = shell > 0.002 || b > 0.002
+      c.group.position.set(dx, 0, -Math.min(1.6, Math.abs(n)) * 1.4)
+      c.group.rotation.y = -THREE.MathUtils.clamp(n, -1.2, 1.2) * 0.42
+      c.group.scale.setScalar(0.9 + 0.1 * shell)
+      c.metal.opacity = shell
+      c.barMat.opacity = shell
+      c.dotMat.opacity = shell * 0.9
+      c.screenMat.opacity = shell * 0.95
+      c.uniforms.uBuild.value = b
+      c.uniforms.uOpacity.value = 1 - far
+      c.gridMat.opacity = smooth(0.02, 0.2, b) * (1 - smooth(0.7, 0.95, b)) * 0.45 * (1 - far)
+      // trait de balayage qui descend pendant la construction
+      const sweep = smooth(0.1, 0.9, b)
+      c.scan.position.y = H / 2 - sweep * H
+      c.scanMat.opacity = Math.sin(Math.PI * sweep) * 0.85 * (1 - far)
+      if (Math.abs(dx) < bestDist) { bestDist = Math.abs(dx); best = i; bestBuilt = b }
+    })
 
-    tmpQ.copy(tiltQ)
-    // le trois quarts « respire » légèrement pendant l'assemblage
-    eul.set(0, (assemble - 0.5) * 0.18, 0)
-    restQ.setFromEuler(eul)
-    tmpQ.multiply(restQ)
-    tmpQ.slerp(faceQ, pivot)
-    // parallaxe pointeur (desktop) une fois l'écran face caméra
-    eul.set(pointer.y * 0.08 * pivot, pointer.x * 0.14 * pivot, 0)
-    restQ.setFromEuler(eul)
-    tmpQ.multiply(restQ)
-    device.quaternion.copy(tmpQ)
-    device.position.y = still ? 0 : Math.sin(t * 0.8) * 0.03
-
-    // Fragments : flottent, puis rejoignent leur place, puis s'effacent dans la dalle
-    const fadeAll = 1 - smooth(0, 0.55, reveal)
-    const presence = 0.35 + 0.65 * smooth(0, 0.5, assemble)
-    for (const k in fragMats) fragMats[k].opacity = baseOpacity[k] * presence * fadeAll
-    for (const f of frags) {
-      const a = easeOut(clamp01((assemble - f.delay) / 0.45))
-      const float = (1 - a) * (still ? 0 : 1)
-      f.mesh.position.lerpVectors(f.start, f.target, a)
-      f.mesh.position.x += Math.sin(t * 0.6 + f.phase) * 0.12 * float
-      f.mesh.position.y += Math.cos(t * 0.5 + f.phase) * 0.1 * float
-      f.mesh.position.z -= reveal * 0.05
-      f.mesh.quaternion.slerpQuaternions(f.startQ, faceQ, a)
-      if (float > 0) f.mesh.rotateZ(Math.sin(t * 0.4 + f.phase) * 0.12 * float)
-      f.mesh.visible = fadeAll > 0.001
-    }
-
-    // NOVARA : monte de la dalle et prend la lumière
-    const w = easeOut(smooth(0.4, 1, reveal))
-    wordMats.forEach((m) => { m.opacity = w })
-    word.position.z = faceZ - 0.12 * (1 - w)
-    word.scale.setScalar(0.94 + 0.06 * w)
-    word.visible = w > 0.001
-
-    // Caméra : s'approche doucement pendant la séquence
-    camera.position.z = 10 - smooth(0.1, 0.8, p) * 0.8
+    halo.material.opacity = 0.2 * smooth(0.1, 0.3, p) + (still ? 0.2 : 0)
+    // légère parallaxe au pointeur et respiration
+    world.rotation.y = pointer.x * 0.06
+    world.rotation.x = pointer.y * 0.04
+    if (!still) cards.forEach((c) => { c.group.position.y = Math.sin(t * 0.8 + c.group.position.x) * 0.03 })
+    camera.position.z = 10 - smooth(0.05, 0.3, p) * 0.6
     renderer.render(scene, camera)
+    info.p = p; info.index = best; info.built = bestBuilt
+    return info
   }
 
   return {
     setTarget(v) { target = v },
     setPointer(x, y) { pointer.tx = x; pointer.ty = y },
     jump(v) { target = progress = v },
-    /** Avance d'une image ; renvoie la progression amortie */
     tick(time) {
       progress += (target - progress) * SETTINGS.damping
       if (Math.abs(target - progress) < 0.0005) progress = target
       pointer.x += (pointer.tx - pointer.x) * 0.06
       pointer.y += (pointer.ty - pointer.y) * 0.06
-      frame_(time, false)
-      return progress
+      return draw(time, false)
     },
-    renderStill(v) { progress = target = v; frame_(0, true) },
+    renderStill() { stillMode = true; return draw(0, true) },
     resize,
     dispose() {
       owned.geos.forEach((g) => g.dispose())

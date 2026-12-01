@@ -9,6 +9,11 @@ import valmontThumb from '../assets/valmont-project-thumb.jpg'
 import PresentationVideo from '../components/PresentationVideo.jsx'
 import Hero3D from '../components/hero3d/Hero3D.jsx'
 
+const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb }
+// Hero : les sites d'exemple qui se construisent au scroll (constantes stables pour Hero3D)
+const HERO_PROJECTS = PROJECTS.map((p) => ({ url: p.url, category: p.category, name: p.name, image: PROJECT_IMAGES[p.image] }))
+const HERO_CTA = { href: FORM_WEB, label: 'Démarrer un projet' }
+
 function Hero() {
   const intro = (
     <div className="px-6 pb-16 pt-32 text-center md:pb-20 md:pt-40">
@@ -53,20 +58,7 @@ function Hero() {
       </div>
     </div>
   )
-  const outro = (
-    <div className="px-6 text-center">
-      <p className="text-[15px] text-slate-body">Un site sur mesure, assemblé pièce par pièce.</p>
-      <a
-        href={FORM_WEB}
-        {...EXTERNAL}
-        className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:-translate-y-px hover:bg-blue-deep"
-        style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
-      >
-        Démarrer un projet <ArrowUpRight size={17} />
-      </a>
-    </div>
-  )
-  return <Hero3D intro={intro} outro={outro} />
+  return <Hero3D intro={intro} projects={HERO_PROJECTS} cta={HERO_CTA} />
 }
 
 function Contact() {
@@ -171,7 +163,6 @@ function FaqItem({ q, a, index }) {
   )
 }
 
-const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb }
 
 function Projects() {
   const [filter, setFilter] = useState('Tous')
