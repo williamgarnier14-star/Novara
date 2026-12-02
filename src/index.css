@@ -116,6 +116,33 @@ a:focus-visible, button:focus-visible { outline: 2px solid #6E8FE8; outline-offs
 .is-3d .hero3d-canvas-wrap, .is-3d-still .hero3d-canvas-wrap { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .hero3d-canvas-wrap.is-dragging { cursor: grabbing; }
 .hero3d-outro { pointer-events: none; }
+/* Grandes flèches (ordinateur) : collées aux bords du site de face */
+.hero3d-edges { display: none; }
+@media (min-width: 768px) {
+  .is-3d .hero3d-edges { display: block; position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+}
+.hero3d-edge {
+  position: absolute; top: var(--card-cy, 50%); transform: translateY(-50%);
+  display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 9999px;
+  color: #fff; background: rgba(11,17,31,0.72); border: 1px solid rgba(255,255,255,0.18);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: auto; cursor: pointer;
+  box-shadow: 0 14px 32px -14px rgba(2,6,23,0.9);
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease-soft);
+}
+.hero3d-edge:hover { background: #3B6CE0; border-color: #3B6CE0; }
+.hero3d-edge:active { transform: translateY(-50%) scale(0.94); }
+.hero3d-edge-left { left: max(16px, calc(50% - var(--card-half, 280px) - 76px)); }
+.hero3d-edge-right { right: max(16px, calc(50% - var(--card-half, 280px) - 76px)); }
+/* Noms des sites (ordinateur) */
+.hero3d-pill {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 16px; border-radius: 12px;
+  font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.75); line-height: 1.2; text-align: left;
+  border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03);
+  transition: color 0.2s, background-color 0.25s, border-color 0.25s;
+}
+.hero3d-pill:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+.hero3d-pill.is-active { color: #fff; background: rgba(59,108,224,0.18); border-color: rgba(110,143,232,0.7); }
+.hero3d-pill-cat { font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6E8FE8; }
 .hero3d-outro a, .hero3d-outro button { pointer-events: auto; }
 .hero3d-outro .hero3d-site:not(.is-ready) { pointer-events: none; }
 .is-3d .hero3d-intro { will-change: opacity, transform; }

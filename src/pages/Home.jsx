@@ -11,7 +11,7 @@ import Hero3D from '../components/hero3d/Hero3D.jsx'
 
 const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb }
 // Hero : les sites d'exemple qui se construisent au scroll (constantes stables pour Hero3D)
-const HERO_PROJECTS = PROJECTS.map((p) => ({ url: p.url, category: p.category, name: p.name, image: PROJECT_IMAGES[p.image] }))
+const HERO_PROJECTS = PROJECTS.map((p) => ({ url: p.url, category: p.category, activity: p.activity, name: p.name, image: PROJECT_IMAGES[p.image] }))
 const HERO_CTA = { href: FORM_WEB, label: 'Démarrer un projet' }
 
 function Hero() {
@@ -233,7 +233,7 @@ function Projects() {
           </button>
         ))}
       </div>
-      <div className={`mt-10 grid gap-6 ${shown.length === 1 ? 'mx-auto max-w-[720px]' : shown.length === 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2'}`}>
+      <div className={`mt-10 grid gap-6 ${shown.length === 1 ? 'mx-auto max-w-[720px]' : shown.length === 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4'}`}>
         {shown.map((p, i) => (
           <a
             key={`${filter}-${p.url}`}

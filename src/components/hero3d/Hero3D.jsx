@@ -30,8 +30,7 @@ export default function Hero3D({ intro, projects, cta }) {
   const outroRef = useRef(null)
   const labelsRef = useRef(null)
   const siteRef = useRef(null)
-  const prevRef = useRef(null)
-  const nextRef = useRef(null)
+  const edgesRef = useRef(null)
 
   useEffect(() => {
     const stage = stageRef.current
@@ -50,11 +49,16 @@ export default function Hero3D({ intro, projects, cta }) {
     function measure() {
       const header = document.querySelector('header')
       const out = outroRef.current
-      return {
+      const m = {
         top: reduce ? 0 : header ? header.offsetHeight : 90,
         bottom: out && !reduce ? out.offsetHeight + 28 : 24,
       }
+      // centre vertical du site de face, pour placer les grandes flèches
+      const h = wrap.clientHeight || window.innerHeight
+      stage.style.setProperty('--card-cy', `${Math.round((m.top + 16 + h - m.bottom - 16) / 2)}px`)
+      return m
     }
+    const placeEdges = () => { if (api) stage.style.setProperty('--card-half', `${Math.round(api.cardPx / 2)}px`) }
 
     function readScroll() {
       const rect = stage.getBoundingClientRect()
@@ -76,16 +80,27 @@ export default function Hero3D({ intro, projects, cta }) {
         lastIntro = i
       }
       if (Math.abs(o - lastOutro) > 0.002 && outroRef.current) {
-        outroRef.current.style.opacity = o.toFixed(3)
-        outroRef.current.inert = o < 0.5
+        for (const el of [outroRef.current, edgesRef.current]) {
+          if (!el) continue
+          el.style.opacity = o.toFixed(3)
+          el.inert = o < 0.5
+        }
         lastOutro = o
       }
     }
 
     // Nom du site de face, affiché une fois qu'il est presque construit
-    let lastIndex = -2
+    let lastIndex = -2, lastPill = -1
     function syncLabel({ index, built }) {
       frontBuilt = built
+      if (index !== lastPill) {
+        outroRef.current?.querySelectorAll('[data-go]').forEach((el) => {
+          const on = Number(el.dataset.go) === index
+          el.classList.toggle('is-active', on)
+          el.setAttribute('aria-pressed', on ? 'true' : 'false')
+        })
+        lastPill = index
+      }
       const shown = built > 0.7 ? index : -1
       if (shown === lastIndex) return
       labelsRef.current?.querySelectorAll('[data-label]').forEach((el) => {
@@ -196,8 +211,32 @@ export default function Hero3D({ intro, projects, cta }) {
       }
 
       // Flèches
-      on(prevRef.current, 'click', () => { api.step(-1); refresh() })
-      on(nextRef.current, 'click', () => { api.step(1); refresh() })
+      // Flèches et noms des sites (délégation sur les deux zones de commandes)
+      const onControl = (e) => {
+        const stepBtn = e.target.closest('[data-step]')
+        const goBtn = e.target.closest('[data-go]')
+        if (stepBtn) api.step(Number(stepBtn.dataset.step))
+        else if (goBtn) api.goTo(Number(goBtn.dataset.go))
+        else return
+        refresh()
+      }
+      for (const el of [outroRef.current, edgesRef.current]) on(el, 'click', onControl)
+      for (const el of [edgesRef.current]) {
+        on(el, 'pointerenter', () => api.setHold?.(true))
+        on(el, 'pointerleave', () => api.setHold?.(false))
+      }
+
+      // Clavier : flèches gauche et droite quand le tourniquet est à l'écran
+      on(window, 'keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+        if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return
+        if (!reduce && lastOutro < 0.5) return
+        const r = stage.getBoundingClientRect()
+        if (r.bottom < window.innerHeight * 0.5 || r.top > window.innerHeight * 0.5) return
+        e.preventDefault()
+        api.step(e.key === 'ArrowRight' ? 1 : -1)
+        refresh()
+      })
     }
 
     import('./scene.js').then(({ createHeroScene }) => {
@@ -210,19 +249,20 @@ export default function Hero3D({ intro, projects, cta }) {
         return
       }
       api.resize(measure())
+      placeEdges()
       bindInteraction()
 
       if (reduce) {
         outroRef.current.inert = false
         syncLabel(api.renderStill())
-        const ro = new ResizeObserver(() => { api.resize(measure()); refresh() })
+        const ro = new ResizeObserver(() => { api.resize(measure()); placeEdges(); refresh() })
         ro.observe(wrap)
         cleanups.push(() => ro.disconnect())
         return
       }
 
       api.jump(readScroll())
-      const ro = new ResizeObserver(() => api.resize(measure()))
+      const ro = new ResizeObserver(() => { api.resize(measure()); placeEdges() })
       ro.observe(wrap)
       cleanups.push(() => ro.disconnect())
 
@@ -243,7 +283,7 @@ export default function Hero3D({ intro, projects, cta }) {
       cleanups.forEach((fn) => fn())
       api?.dispose()
       stage.classList.remove('is-3d', 'is-3d-still')
-      for (const el of [introRef.current, outroRef.current]) {
+      for (const el of [introRef.current, outroRef.current, edgesRef.current]) {
         if (el) { el.style.opacity = ''; el.style.transform = ''; el.style.pointerEvents = ''; el.inert = false }
       }
     }
@@ -255,9 +295,19 @@ export default function Hero3D({ intro, projects, cta }) {
       <div className="hero3d-sticky">
         <div ref={canvasRef} className="hero3d-canvas-wrap" aria-hidden="true" />
         <div ref={introRef} className="hero3d-intro relative z-10">{intro}</div>
+        {/* Grandes flèches de part et d'autre du site de face (ordinateur) */}
+        <div ref={edgesRef} className="hero3d-edges z-10" inert>
+          <button type="button" data-step="-1" className="hero3d-edge hero3d-edge-left" aria-label="Site précédent">
+            <ChevronLeft size={26} />
+          </button>
+          <button type="button" data-step="1" className="hero3d-edge hero3d-edge-right" aria-label="Site suivant">
+            <ChevronRight size={26} />
+          </button>
+        </div>
         <div ref={outroRef} className="hero3d-outro z-10 px-6 text-center" inert>
-          <div className="mx-auto flex max-w-[560px] items-center justify-center gap-2 md:gap-5">
-            <button ref={prevRef} type="button" className={arrow} aria-label="Site précédent">
+          {/* Mobile : nom du site au centre, flèches de part et d'autre */}
+          <div className="mx-auto flex max-w-[560px] items-center justify-center gap-2 md:hidden">
+            <button type="button" data-step="-1" className={arrow} aria-label="Site précédent">
               <ChevronLeft size={20} />
             </button>
             <div ref={labelsRef} className="relative h-[52px] min-w-0 flex-1" aria-live="polite">
@@ -268,11 +318,20 @@ export default function Hero3D({ intro, projects, cta }) {
                 </div>
               ))}
             </div>
-            <button ref={nextRef} type="button" className={arrow} aria-label="Site suivant">
+            <button type="button" data-step="1" className={arrow} aria-label="Site suivant">
               <ChevronRight size={20} />
             </button>
           </div>
-          <p className="mt-2 text-[12px] text-slate-body">Faites tourner pour choisir un site</p>
+          <p className="mt-2 text-[12px] text-slate-body md:hidden">Faites glisser pour choisir un site</p>
+          {/* Ordinateur : un bouton par site, on clique pour l'afficher */}
+          <div className="hidden flex-wrap items-center justify-center gap-2 md:flex" role="group" aria-label="Choisir un site">
+            {projects.map((p, i) => (
+              <button key={p.url} type="button" data-go={i} aria-pressed={i === 0} className={`hero3d-pill ${i === 0 ? 'is-active' : ''}`}>
+                <span className="hero3d-pill-cat">{p.activity}</span>
+                {p.name}
+              </button>
+            ))}
+          </div>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <a
               ref={siteRef}

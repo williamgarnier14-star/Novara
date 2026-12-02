@@ -103,7 +103,7 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
     <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-navy-950/70 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-2.5 lg:gap-6 lg:px-6 lg:py-5">
         <a href="/" aria-label="Agence Novara, accueil"><Logo compact className="text-[15px] lg:text-lg" /></a>
-        <nav className="hidden gap-7 text-sm font-medium text-slate-body lg:flex" aria-label="Navigation principale">
+        <nav className="hidden gap-5 whitespace-nowrap text-sm font-medium text-slate-body lg:flex xl:gap-7" aria-label="Navigation principale">
           {links.map((l) => (
             <a
               key={l.label}
@@ -118,9 +118,10 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
         <a
           href={cta.href}
           {...ext}
-          className="hidden flex-none items-center gap-1.5 rounded-full bg-blue-glow px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 active:scale-[0.97] hover:bg-blue-deep lg:inline-flex"
+          className="hidden flex-none items-center gap-1.5 whitespace-nowrap rounded-full bg-blue-glow px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 active:scale-[0.97] hover:bg-blue-deep lg:inline-flex"
         >
-          {cta.label} <ArrowUpRight size={15} />
+          <span className="xl:hidden">{cta.short || cta.label}</span>
+          <span className="hidden xl:inline">{cta.label}</span> <ArrowUpRight size={15} />
         </a>
         <div className="flex items-center gap-2 lg:hidden">
           <a
