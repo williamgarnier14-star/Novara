@@ -1,8 +1,7 @@
 // Hero 3D « Tourniquet en construction » : au fil du scroll, tous les sites
 // d'exemple se construisent ensemble, tuile par tuile, sur un tourniquet ; on le
-// fait tourner (glisser, flèches, clic) pour choisir un site. Sur mobile, chaque
-// site est posé dans un cadre de navigateur ; sur ordinateur, il est affiché
-// sans cadre, en grand, avec des coins arrondis.
+// fait tourner (glisser, flèches, clic) pour choisir un site. Chaque site est
+// affiché sans cadre, en grand, avec des coins arrondis.
 //
 // Ce module ne touche pas au DOM en dehors du conteneur reçu. Le composant
 // Hero3D lit la progression du scroll et pilote le texte HTML.
@@ -17,7 +16,7 @@ export const SETTINGS = {
     soft: '#6E8FE8',      // tuiles en vol, halo (blue-soft)
     metal: '#C9D2E3',     // cadre aluminium
   },
-  tiles: { mobile: [10, 6], desktop: [16, 10] }, // colonnes × lignes par site
+  tiles: { mobile: [10, 8], desktop: [16, 10] }, // colonnes × lignes par site
   maxPixelRatio: { mobile: 1.5, desktop: 1.5 },
   damping: 0.09,          // 0.05 = très amorti, 0.15 = plus nerveux
   // Plages du scroll (0 → 1 sur toute la section)
@@ -26,8 +25,8 @@ export const SETTINGS = {
   autoResume: 4000,         // reprise après une action du visiteur (ms)
   // Tourniquet
   ringStep: { mobile: 0.42, desktop: 0.5 }, // angle entre deux sites (radians)
-  ringGap: { mobile: 1.06, desktop: 1.1 }, // distance entre deux sites (× largeur)
-  cardWidth: { mobile: 0.64, desktop: 0.58 }, // largeur du site de face (part de l'écran)
+  ringGap: { mobile: 1.08, desktop: 1.1 }, // distance entre deux sites (× largeur)
+  cardWidth: { mobile: 0.86, desktop: 0.58 }, // largeur du site de face (part de l'écran)
   snap: 0.1,                // vitesse de retour sur un site après un glisser
 }
 
@@ -180,11 +179,11 @@ function gridGeometry(W, H, cols, rows) {
 export function createHeroScene(container, { mobile, images }) {
   const C = SETTINGS.colors
   const [cols, rows] = mobile ? SETTINGS.tiles.mobile : SETTINGS.tiles.desktop
-  const W = 4, H = 2.5, bar = 0.24, bezel = 0.08
+  const W = 4, H = mobile ? 3.05 : 2.5, bar = 0.24, bezel = 0.08 // plus haut sur mobile
   const step = mobile ? SETTINGS.ringStep.mobile : SETTINGS.ringStep.desktop
   const R = (W * (mobile ? SETTINGS.ringGap.mobile : SETTINGS.ringGap.desktop)) / Math.sin(step)
   const count = images.length
-  const framed = mobile // cadre de navigateur sur mobile seulement
+  const framed = false // true : site posé dans un cadre de navigateur en aluminium
 
   // ---------- Renderer (canvas créé ici, supprimé au nettoyage) ----------
   const canvas = document.createElement('canvas')
@@ -197,7 +196,7 @@ export function createHeroScene(container, { mobile, images }) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping
 
   const scene = new THREE.Scene()
-  scene.environment = studioEnvironment(renderer)
+  if (framed) scene.environment = studioEnvironment(renderer) // reflets du cadre
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100)
   camera.position.set(0, 0, 10)
   const key = new THREE.DirectionalLight(0xffffff, 1.2)
