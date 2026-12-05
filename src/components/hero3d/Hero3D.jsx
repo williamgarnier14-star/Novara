@@ -239,7 +239,10 @@ export default function Hero3D({ intro, projects, cta }) {
       })
     }
 
-    import('./scene.js').then(({ createHeroScene }) => {
+    // La scène se prépare quand le navigateur a fini d'afficher la page
+    const idle = (fn) => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 200))
+    const whenIdle = new Promise((resolve) => idle(resolve))
+    Promise.all([import('./scene.js'), whenIdle]).then(([{ createHeroScene }]) => {
       if (disposed) return
       stage.classList.add(reduce ? 'is-3d-still' : 'is-3d')
       try {
@@ -274,7 +277,8 @@ export default function Hero3D({ intro, projects, cta }) {
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         on(window, 'pointermove', (e) => api.setPointer((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1), { passive: true })
       }
-      start()
+      // Première image seulement quand shaders et photos sont prêts
+      api.ready.then(() => { if (!disposed) { api.jump(readScroll()); start() } })
     })
 
     return () => {

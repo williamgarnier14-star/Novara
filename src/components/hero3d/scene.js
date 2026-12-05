@@ -1,6 +1,8 @@
-// Hero 3D « Tourniquet en construction » : au fil du scroll, les sites d'exemple
-// se construisent tuile par tuile dans des cadres en aluminium posés sur un
-// tourniquet ; on le fait tourner (glisser, flèches, clic) pour choisir un site.
+// Hero 3D « Tourniquet en construction » : au fil du scroll, tous les sites
+// d'exemple se construisent ensemble, tuile par tuile, sur un tourniquet ; on le
+// fait tourner (glisser, flèches, clic) pour choisir un site. Sur mobile, chaque
+// site est posé dans un cadre de navigateur ; sur ordinateur, il est affiché
+// sans cadre, en grand, avec des coins arrondis.
 //
 // Ce module ne touche pas au DOM en dehors du conteneur reçu. Le composant
 // Hero3D lit la progression du scroll et pilote le texte HTML.
@@ -16,17 +18,16 @@ export const SETTINGS = {
     metal: '#C9D2E3',     // cadre aluminium
   },
   tiles: { mobile: [10, 6], desktop: [16, 10] }, // colonnes × lignes par site
-  maxPixelRatio: { mobile: 1.5, desktop: 1.75 },
+  maxPixelRatio: { mobile: 1.5, desktop: 1.5 },
   damping: 0.09,          // 0.05 = très amorti, 0.15 = plus nerveux
   // Plages du scroll (0 → 1 sur toute la section)
-  firstBuild: [0.1, 0.52],  // le site de face se construit, ses voisins suivent
-  buildStagger: 0.13,       // décalage de construction entre deux sites
+  build: [0.1, 0.52],       // tous les sites se construisent ensemble
   autoSpin: 0.12,           // rotation automatique (sites par seconde) ; 0 pour la couper
   autoResume: 4000,         // reprise après une action du visiteur (ms)
   // Tourniquet
   ringStep: { mobile: 0.42, desktop: 0.5 }, // angle entre deux sites (radians)
-  ringGap: { mobile: 1.06, desktop: 1.16 }, // distance entre deux sites (× largeur)
-  cardWidth: { mobile: 0.64, desktop: 0.4 }, // largeur du site de face (part de l'écran)
+  ringGap: { mobile: 1.06, desktop: 1.1 }, // distance entre deux sites (× largeur)
+  cardWidth: { mobile: 0.64, desktop: 0.58 }, // largeur du site de face (part de l'écran)
   snap: 0.1,                // vitesse de retour sur un site après un glisser
 }
 
@@ -70,6 +71,8 @@ const tileFragment = /* glsl */ `
   uniform vec3 uTint;
   uniform vec3 uLine;
   uniform float uOpacity;
+  uniform vec2 uSize;
+  uniform float uRadius;
   varying vec2 vUv;
   varying vec2 vEdge;
   varying float vLocal;
@@ -82,6 +85,14 @@ const tileFragment = /* glsl */ `
     float edge = step(0.46, max(abs(vEdge.x), abs(vEdge.y)));
     col = mix(col, uLine, edge * (1.0 - reveal) * 0.9);
     float alpha = smoothstep(0.0, 0.22, vLocal) * uOpacity;
+    if (uRadius > 0.0) {
+      // coins arrondis et filet clair sur le bord (version sans cadre)
+      vec2 q = abs((vUv - 0.5) * uSize) - (uSize * 0.5 - uRadius);
+      float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
+      float aa = fwidth(d);
+      alpha *= 1.0 - smoothstep(-aa, aa, d);
+      col = mix(col, vec3(1.0), smoothstep(-aa * 3.0, -aa * 1.2, d) * 0.22 * reveal);
+    }
     if (alpha < 0.003) discard;
     gl_FragColor = vec4(col, alpha);
     #include <colorspace_fragment>
@@ -173,6 +184,7 @@ export function createHeroScene(container, { mobile, images }) {
   const step = mobile ? SETTINGS.ringStep.mobile : SETTINGS.ringStep.desktop
   const R = (W * (mobile ? SETTINGS.ringGap.mobile : SETTINGS.ringGap.desktop)) / Math.sin(step)
   const count = images.length
+  const framed = mobile // cadre de navigateur sur mobile seulement
 
   // ---------- Renderer (canvas créé ici, supprimé au nettoyage) ----------
   const canvas = document.createElement('canvas')
@@ -198,12 +210,13 @@ export function createHeroScene(container, { mobile, images }) {
   scene.add(world)
 
   const owned = { geos: [], mats: [], texs: [] }
+  let disposed = false
   const keep = (list, x) => { owned[list].push(x); return x }
 
   // Pièces partagées par tous les cadres
-  const frameGeo = keep('geos', new RoundedBoxGeometry(W + bezel * 2, H + bar + bezel * 2, 0.1, 4, 0.08))
-  const barGeo = keep('geos', new RoundedBoxGeometry(W, bar, 0.02, 2, 0.04))
-  const dotGeo = keep('geos', new THREE.CircleGeometry(0.035, 16))
+  const frameGeo = framed ? keep('geos', new RoundedBoxGeometry(W + bezel * 2, H + bar + bezel * 2, 0.1, 4, 0.08)) : null
+  const barGeo = framed ? keep('geos', new RoundedBoxGeometry(W, bar, 0.02, 2, 0.04)) : null
+  const dotGeo = framed ? keep('geos', new THREE.CircleGeometry(0.035, 16)) : null
   const scanGeo = keep('geos', new THREE.PlaneGeometry(W * 1.04, 0.025))
   const gridGeo = keep('geos', gridGeometry(W, H, cols, rows))
   const haloTex = keep('texs', haloTexture())
@@ -212,39 +225,52 @@ export function createHeroScene(container, { mobile, images }) {
   halo.position.z = -1
   world.add(halo)
 
-  const loader = new THREE.TextureLoader()
   let stillMode = false
-  const frameTop = (H + bar) / 2 + bezel
+  const imageLoads = []
   const cards = images.map((src, i) => {
     const group = new THREE.Group()
-    const metal = keep('mats', new THREE.MeshPhysicalMaterial({ color: C.metal, metalness: 1, roughness: 0.3, clearcoat: 0.4, transparent: true, opacity: 0 }))
-    const barMat = keep('mats', new THREE.MeshPhysicalMaterial({ color: C.navy, roughness: 0.2, clearcoat: 1, envMapIntensity: 0.4, transparent: true, opacity: 0 }))
-    const dotMat = keep('mats', new THREE.MeshBasicMaterial({ color: C.soft, transparent: true, opacity: 0 }))
-    const frame = new THREE.Mesh(frameGeo, metal)
-    frame.position.y = bar / 2
-    const barMesh = new THREE.Mesh(barGeo, barMat)
-    barMesh.position.set(0, H / 2 + bar / 2, 0.06)
-    group.add(frame, barMesh)
-    for (let d = 0; d < 3; d++) {
-      const dot = new THREE.Mesh(dotGeo, dotMat)
-      dot.position.set(-W / 2 + 0.16 + d * 0.11, H / 2 + bar / 2, 0.075)
-      group.add(dot)
+    let metal = null, barMat = null, dotMat = null, frame = null
+    if (framed) {
+      metal = keep('mats', new THREE.MeshPhysicalMaterial({ color: C.metal, metalness: 1, roughness: 0.3, clearcoat: 0.4, transparent: true, opacity: 0 }))
+      barMat = keep('mats', new THREE.MeshPhysicalMaterial({ color: C.navy, roughness: 0.2, clearcoat: 1, envMapIntensity: 0.4, transparent: true, opacity: 0 }))
+      dotMat = keep('mats', new THREE.MeshBasicMaterial({ color: C.soft, transparent: true, opacity: 0 }))
+      frame = new THREE.Mesh(frameGeo, metal)
+      frame.position.y = bar / 2
+      const barMesh = new THREE.Mesh(barGeo, barMat)
+      barMesh.position.set(0, H / 2 + bar / 2, 0.06)
+      group.add(frame, barMesh)
+      for (let d = 0; d < 3; d++) {
+        const dot = new THREE.Mesh(dotGeo, dotMat)
+        dot.position.set(-W / 2 + 0.16 + d * 0.11, H / 2 + bar / 2, 0.075)
+        group.add(dot)
+      }
     }
-    // Fond de l'écran : verre sombre sous les tuiles
-    const screenMat = keep('mats', new THREE.MeshBasicMaterial({ color: C.navy, transparent: true, opacity: 0 }))
+    // Fond de l'écran : verre sombre sous les tuiles (mobile). Sans cadre, ce
+    // plan reste invisible et sert seulement à détecter le clic.
+    const screenMat = keep('mats', new THREE.MeshBasicMaterial({ color: C.navy, transparent: true, opacity: 0, visible: framed }))
     const screen = new THREE.Mesh(keep('geos', new THREE.PlaneGeometry(W, H)), screenMat)
     screen.position.z = 0.052
     group.add(screen)
 
-    const tex = keep('texs', loader.load(src, (t) => {
+    // Image décodée hors du fil principal (img.decode), puis envoyée à la carte
+    // graphique avant l'apparition : pas d'à-coup pendant le défilement.
+    const tex = keep('texs', new THREE.Texture())
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 4
+    const img = new Image()
+    img.decoding = 'async'
+    img.src = src
+    imageLoads.push(img.decode().then(() => {
+      if (disposed) return
+      tex.image = img
+      tex.needsUpdate = true
+      renderer.initTexture(tex)
       // recadrage « cover » : on garde le haut de la page
-      const ar = t.image.width / t.image.height, target = W / H
+      const ar = img.naturalWidth / img.naturalHeight, target = W / H
       if (ar < target) { const sy = ar / target; uniforms.uCrop.value.set(1, sy, 0, 1 - sy) }
       else { const sx = target / ar; uniforms.uCrop.value.set(sx, 1, (1 - sx) / 2, 0) }
       if (stillMode) draw(0, true) // image fixe : on redessine quand la photo arrive
-    }))
-    tex.colorSpace = THREE.SRGBColorSpace
-    tex.anisotropy = 4
+    }).catch(() => {}))
     const uniforms = {
       uMap: { value: tex },
       uCrop: { value: new THREE.Vector4(1, 1, 0, 0) },
@@ -253,6 +279,8 @@ export function createHeroScene(container, { mobile, images }) {
       uTile: { value: new THREE.Vector2(W / cols, H / rows) },
       uTint: { value: new THREE.Color(C.soft) },
       uLine: { value: new THREE.Color(C.soft).multiplyScalar(1.4) },
+      uSize: { value: new THREE.Vector2(W, H) },
+      uRadius: { value: framed ? 0 : 0.09 },
     }
     const tileMat = keep('mats', new THREE.ShaderMaterial({ uniforms, vertexShader: tileVertex, fragmentShader: tileFragment, transparent: true, toneMapped: false }))
     const tiles = new THREE.Mesh(keep('geos', tileGeometry(W, H, cols, rows, 17 + i * 101)), tileMat)
@@ -271,8 +299,9 @@ export function createHeroScene(container, { mobile, images }) {
     group.add(scan)
 
     world.add(group)
-    frame.userData.card = i
-    return { group, frame, metal, barMat, dotMat, screenMat, uniforms, gridMat, scan, scanMat, tiles }
+    const hit = frame || screen
+    hit.userData.card = i
+    return { group, hit, metal, barMat, dotMat, screenMat, uniforms, gridMat, scan, scanMat, tiles }
   })
 
   const view = { cardPx: 300 }
@@ -291,7 +320,9 @@ export function createHeroScene(container, { mobile, images }) {
     const top = (layoutPx?.top ?? 90) + 16
     const bottom = h - (layoutPx?.bottom ?? 160) - 16
     const avail = Math.max(120, bottom - top) * perPx
-    const s = Math.min(avail * 0.9 / (H + bar + bezel * 2), visW * (mobile ? SETTINGS.cardWidth.mobile : SETTINGS.cardWidth.desktop) / (W + bezel * 2), 1.5)
+    const cardH = framed ? H + bar + bezel * 2 : H
+    const cardW = framed ? W + bezel * 2 : W
+    const s = Math.min(avail * 0.92 / cardH, visW * (mobile ? SETTINGS.cardWidth.mobile : SETTINGS.cardWidth.desktop) / cardW, 2.2)
     world.scale.setScalar(s)
     world.position.y = (h / 2 - (top + bottom) / 2) * perPx
     view.cardPx = (W * s) / perPx
@@ -307,13 +338,11 @@ export function createHeroScene(container, { mobile, images }) {
   let lastAction = -Infinity
   let hold = false
   let autoVel = 0
-  const buildDone = SETTINGS.firstBuild[1] + 2 * SETTINGS.buildStagger
+  const buildDone = SETTINGS.build[1]
   const touch = () => { lastAction = performance.now() }
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
   const info = { p: 0, index: 0, built: 0 }
   const mod = (a, n) => ((a % n) + n) % n
-  // ordre de construction : le site de face, puis ses voisins
-  const rank = cards.map((_, i) => Math.min(i, count - i))
   const raycaster = new THREE.Raycaster()
   const ndc = new THREE.Vector2()
 
@@ -321,31 +350,32 @@ export function createHeroScene(container, { mobile, images }) {
     const p = progress
     const t = still ? 0 : time * 0.001
     const front = mod(Math.round(rot), count)
-    let frontBuilt = 0
+    // une seule construction, la même pour tous les sites
+    const b = still ? 1 : smooth(SETTINGS.build[0], SETTINGS.build[1], p)
+    const shellIn = easeOut(smooth(0, 0.25, b))
     cards.forEach((c, i) => {
       // position sur l'anneau, en boucle : -n/2 ≤ d < n/2
       const d = mod(i - rot + count / 2, count) - count / 2
       const a = d * step
-      const delay = rank[i] * SETTINGS.buildStagger
-      const b = still ? 1 : smooth(SETTINGS.firstBuild[0] + delay, SETTINGS.firstBuild[1] + delay, p)
       const far = smooth(1.45, 1.95, Math.abs(d))   // derrière le tourniquet : s'efface
-      const shell = easeOut(smooth(0, 0.25, b)) * (1 - far)
+      const shell = shellIn * (1 - far)
 
       c.group.visible = (shell > 0.002 || b > 0.002) && far < 0.999
       c.group.position.set(R * Math.sin(a), still ? 0 : Math.sin(t * 0.8 + i * 1.7) * 0.03, R * (Math.cos(a) - 1))
       c.group.rotation.y = a
       c.group.scale.setScalar((0.9 + 0.1 * shell) * (1 - 0.06 * Math.min(1, Math.abs(d))))
-      c.metal.opacity = shell
-      c.barMat.opacity = shell
-      c.dotMat.opacity = shell * 0.9
-      c.screenMat.opacity = shell * 0.95
+      if (framed) {
+        c.metal.opacity = shell
+        c.barMat.opacity = shell
+        c.dotMat.opacity = shell * 0.9
+        c.screenMat.opacity = shell * 0.95
+      }
       c.uniforms.uBuild.value = b
       c.uniforms.uOpacity.value = 1 - far
       c.gridMat.opacity = smooth(0.02, 0.2, b) * (1 - smooth(0.7, 0.95, b)) * 0.45 * (1 - far)
       const sweep = smooth(0.1, 0.9, b)
       c.scan.position.y = H / 2 - sweep * H
       c.scanMat.opacity = Math.sin(Math.PI * sweep) * 0.85 * (1 - far)
-      if (i === front) frontBuilt = b
     })
 
     halo.material.opacity = 0.2 * smooth(0.1, 0.3, p) + (still ? 0.2 : 0)
@@ -353,13 +383,21 @@ export function createHeroScene(container, { mobile, images }) {
     world.rotation.x = pointer.y * 0.04
     camera.position.z = 10 - smooth(0.05, 0.3, p) * 0.6
     renderer.render(scene, camera)
-    info.p = p; info.index = front; info.built = frontBuilt
+    info.p = p; info.index = front; info.built = b
     return info
   }
+
+  // Préparation avant la première image : shaders compilés et images envoyées
+  // à la carte graphique, pour que l'arrivée sur la page ne fige pas l'écran.
+  const ready = (async () => {
+    try { await renderer.compileAsync(scene, camera) } catch { /* compilation à la volée */ }
+    await Promise.all(imageLoads)
+  })()
 
   const redrawIfStill = () => { if (stillMode) { rot = snap; draw(0, true) } }
 
   return {
+    ready,
     setTarget(v) { target = v },
     setPointer(x, y) { pointer.tx = x; pointer.ty = y },
     jump(v) { target = progress = v },
@@ -411,11 +449,12 @@ export function createHeroScene(container, { mobile, images }) {
       const r = canvas.getBoundingClientRect()
       ndc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1)
       raycaster.setFromCamera(ndc, camera)
-      const hit = raycaster.intersectObjects(cards.filter((c) => c.group.visible).map((c) => c.frame), false)[0]
+      const hit = raycaster.intersectObjects(cards.filter((c) => c.group.visible).map((c) => c.hit), false)[0]
       return hit ? hit.object.userData.card : -1
     },
     resize,
     dispose() {
+      disposed = true
       owned.geos.forEach((g) => g.dispose())
       owned.mats.forEach((m) => m.dispose())
       owned.texs.forEach((t) => t.dispose())
