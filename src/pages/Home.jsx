@@ -64,7 +64,7 @@ function Hero() {
 function About() {
   return (
     <section id="qui" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-16 md:py-24" aria-labelledby="qui-titre">
-      <div className={`fade-up grid items-center gap-8 rounded-3xl border border-white/10 bg-white/[0.04] p-8 md:grid-cols-[180px_1fr] md:gap-12 md:p-12`}>
+      <div className={`fade-up grid items-center gap-8 rounded-3xl glow-card p-8 md:grid-cols-[180px_1fr] md:gap-12 md:p-12`}>
         <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-navy-800 to-navy-900 md:h-[180px] md:w-[180px]" style={{ boxShadow: '0 14px 48px -14px rgba(2,6,23,0.85)' }}>
           {/* Remplacer par une photo d'Émilie : src/assets/emilie.jpg */}
           <span className="font-display text-4xl font-semibold text-blue-soft md:text-5xl" aria-hidden="true">ÉC</span>
@@ -97,7 +97,7 @@ function Terms() {
       <h2 id="conditions-titre" className="fade-up text-center text-2xl font-bold tracking-tight text-white md:text-3xl">Propriété, hébergement et maintenance</h2>
       <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
         {TERMS.map((t, i) => (
-          <li key={t.title} className={`fade-up fade-up-${i + 1} rounded-2xl border border-white/10 bg-white/[0.04] p-6`}>
+          <li key={t.title} className={`fade-up fade-up-${i + 1} rounded-2xl glow-card p-6`}>
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-glow/15 text-blue-soft"><t.icon size={18} /></span>
             <h3 className="mt-4 text-base font-semibold text-white">{t.title}</h3>
             <p className="mt-2 text-[14.5px] leading-relaxed text-slate-body">{t.text}</p>
@@ -112,7 +112,7 @@ function Terms() {
 function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-[720px] scroll-mt-24 px-6 py-24 text-center md:py-32">
-      <div className="fade-up rounded-3xl border border-white/10 bg-white/[0.04] p-12 md:p-16">
+      <div className="fade-up rounded-3xl glow-card p-12 md:p-16">
         <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">Prêt à avoir un site qui vous ressemble ?</h2>
         <p className="mx-auto mt-4 max-w-lg text-[15.5px] text-slate-body">
           Décrivez votre projet en quelques minutes. Nous vous recontactons pour un premier échange de 30 minutes, offert et sans engagement.
@@ -136,9 +136,8 @@ function Process() {
       <div className="mx-auto max-w-[1080px] px-6">
         <SectionHead eyebrow="Comment ça marche" title="Un process simple, en 4 étapes" />
         <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-          <div className="absolute inset-x-0 top-3 hidden h-px bg-gradient-to-r from-transparent via-white/10 to-transparent md:block" aria-hidden="true" />
-          {STEPS.map((s, i) => (
-            <li key={s.n} className={`fade-up fade-up-${i + 1} relative`}>
+                    {STEPS.map((s, i) => (
+            <li key={s.n} className={`fade-up fade-up-${i + 1} glow-card relative rounded-2xl p-6`}>
               <p className="text-2xl font-extrabold text-blue-soft">{s.n}</p>
               <h3 className="mt-3 text-base font-semibold text-white">{s.title}</h3>
               <p className="mt-2 text-[14px] leading-relaxed text-slate-body">{s.text}</p>
@@ -158,7 +157,7 @@ function Pricing() {
         {PLANS.map((p, i) => (
           <div
             key={p.name}
-            className={`fade-up fade-up-${i + 1} relative flex flex-col rounded-2xl border p-8 ${p.highlight ? 'border-blue-glow bg-white/[0.06]' : 'border-white/10 bg-white/[0.04]'}`}
+            className={`fade-up fade-up-${i + 1} relative flex flex-col rounded-2xl border p-8 glow-card ${p.highlight ? 'glow-card-strong' : ''}`}
           >
             {p.highlight && (
               <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-blue-glow px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
@@ -193,7 +192,7 @@ function Pricing() {
 function FaqItem({ q, a, index }) {
   const [open, setOpen] = useState(false)
   return (
-    <div className={`fade-up fade-up-${Math.min(index + 1, 4)} overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]`}>
+    <div className={`fade-up fade-up-${Math.min(index + 1, 4)} overflow-hidden rounded-2xl glow-card`}>
       <h3>
         <button
           type="button"
@@ -240,7 +239,7 @@ function Projects() {
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`card-swap group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-colors duration-200 hover:border-white/20`}
+            className={`card-swap group flex flex-col overflow-hidden rounded-2xl glow-card glow-card-hover`}
           >
             <div className="overflow-hidden">
               <img

@@ -158,7 +158,7 @@ function Audit() {
           </p>
         </div>
       </div>
-      <p className="fade-up mt-6 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-center text-[14px] leading-relaxed text-slate-body">
+      <p className="fade-up mt-6 rounded-xl glow-card px-5 py-4 text-center text-[14px] leading-relaxed text-slate-body">
         Avec votre accord préalable, l’entretien d’audit peut être enregistré pour préparer le rapport. Vous pouvez aussi choisir un entretien avec prise de notes.
       </p>
 
@@ -252,7 +252,7 @@ function Pricing() {
 function Questionnaire() {
   return (
     <section id="questionnaire" className="mx-auto max-w-[780px] scroll-mt-24 px-6 py-16 md:py-24" aria-labelledby="questionnaire-titre">
-      <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 md:p-12">
+      <div className="rounded-3xl glow-card p-7 md:p-12">
         <div className="text-center">
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-glow/15 text-blue-soft"><MessagesSquare size={22} /></span>
           <h2 id="questionnaire-titre" className="mt-5 text-3xl font-bold tracking-tight text-white md:text-4xl">Qu’aimeriez-vous simplifier dans votre quotidien ?</h2>

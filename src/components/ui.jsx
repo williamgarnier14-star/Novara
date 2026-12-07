@@ -6,10 +6,9 @@ export function Background() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
       <div className="absolute inset-0 bg-navy-950" />
-      <div
-        className="absolute inset-x-0 top-0 h-[80vh]"
-        style={{ background: 'radial-gradient(60% 70% at 50% -10%, rgba(59,108,224,0.20) 0%, rgba(59,108,224,0.06) 45%, transparent 75%)' }}
-      />
+      {/* Lumières douces : en haut au centre, à gauche, en bas à droite */}
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(55% 45% at 50% -5%, rgba(59,108,224,0.30) 0%, rgba(59,108,224,0.08) 50%, transparent 80%), radial-gradient(40% 40% at 0% 55%, rgba(59,108,224,0.14) 0%, transparent 70%), radial-gradient(45% 45% at 100% 100%, rgba(110,96,232,0.16) 0%, transparent 70%)' }} />
+      <div className="bg-grid absolute inset-0" />
       <div className="bg-grain absolute inset-0" />
     </div>
   )
@@ -217,7 +216,7 @@ export function Stars({ rating, size = 16 }) {
 
 export const inputCls =
   'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-body/70 focus:border-blue-glow focus:outline-none'
-export const card = 'rounded-2xl border border-white/10 bg-white/[0.04]'
+export const card = 'rounded-2xl glow-card'
 
 export function Shell({ current, cta, children }) {
   return (
