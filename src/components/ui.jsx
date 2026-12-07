@@ -7,11 +7,11 @@ export function Background() {
     <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
       <div className="absolute inset-0 bg-navy-950" />
       <div
-        className="animate-breathe absolute h-[900px] w-[900px] rounded-full blur-[120px]"
+        className="animate-breathe absolute h-[900px] w-[900px] rounded-full"
         style={{ top: '-200px', right: '-200px', background: 'radial-gradient(circle, rgba(59,108,224,0.18) 0%, transparent 70%)' }}
       />
       <div
-        className="animate-breathe absolute h-[600px] w-[600px] rounded-full blur-[100px]"
+        className="animate-breathe absolute h-[600px] w-[600px] rounded-full"
         style={{ bottom: '-150px', left: '-100px', background: 'radial-gradient(circle, rgba(110,143,232,0.10) 0%, transparent 70%)', animationDelay: '2s' }}
       />
       <svg className="n-motif absolute -right-24 top-24 h-[620px] w-[620px] opacity-[0.07] md:right-0" viewBox="0 0 24 24" fill="none" stroke="#6E8FE8" strokeWidth="0.35">

@@ -239,9 +239,17 @@ export default function Hero3D({ intro, projects, cta }) {
       })
     }
 
-    // La scène se prépare quand le navigateur a fini d'afficher la page
-    const idle = (fn) => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 200))
-    const whenIdle = new Promise((resolve) => idle(resolve))
+    // La scène 3D se prépare après l'arrivée : page chargée, animation d'entrée
+    // terminée (1,6 s), ou dès que le visiteur commence à défiler.
+    const whenIdle = new Promise((resolve) => {
+      let timer = 0
+      const go = () => { clearTimeout(timer); window.removeEventListener('scroll', go); resolve() }
+      const arm = () => { timer = setTimeout(go, 1600) }
+      if (document.readyState === 'complete') arm()
+      else window.addEventListener('load', arm, { once: true })
+      window.addEventListener('scroll', go, { passive: true, once: true })
+      cleanups.push(() => { clearTimeout(timer); window.removeEventListener('scroll', go); window.removeEventListener('load', arm) })
+    })
     Promise.all([import('./scene.js'), whenIdle]).then(([{ createHeroScene }]) => {
       if (disposed) return
       stage.classList.add(reduce ? 'is-3d-still' : 'is-3d')

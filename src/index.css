@@ -33,13 +33,11 @@ body {
 .fade-up {
   opacity: 0;
   transform: translateX(-56px);
-  filter: blur(6px);
-  transition: opacity 0.85s var(--ease-soft), transform 0.85s var(--ease-soft), filter 0.85s var(--ease-soft);
+  transition: opacity 0.85s var(--ease-soft), transform 0.85s var(--ease-soft);
 }
 .fade-up.in-view {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 .fade-up-1 { transition-delay: 0.07s; }
 .fade-up-2 { transition-delay: 0.13s; }
@@ -96,13 +94,13 @@ html { scrollbar-color: #2a3a63 #060912; }
 a:focus-visible, button:focus-visible { outline: 2px solid #6E8FE8; outline-offset: 3px; }
 
 /* ===== Entrée du haut de page : un seul geste ===== */
-@keyframes heroRise { from { opacity: 0; transform: translateY(var(--rise, 12px)); filter: blur(var(--blur, 0px)); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes heroRise { from { opacity: 0; transform: translateY(var(--rise, 12px)); } to { opacity: 1; transform: none; } }
 @keyframes heroFade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes accentReveal { from { clip-path: inset(0 100% 0 0); opacity: 0.4; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes accentReveal { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
 .hero-in { animation: heroRise 0.8s var(--ease-soft) both; }
 .hero-fade { animation: heroFade 0.6s ease-out both; }
-.hero-lead { --rise: 26px; --blur: 10px; animation-duration: 0.9s; }
-.hero-accent { display: inline-block; padding-right: 0.08em; animation: accentReveal 0.9s cubic-bezier(0.77, 0, 0.175, 1) 0.28s both; }
+.hero-lead { --rise: 26px; animation-duration: 0.9s; }
+.hero-accent { display: inline-block; padding-right: 0.08em; animation: accentReveal 0.8s var(--ease-soft) 0.25s both; }
 .hero-sub { --rise: 14px; animation-delay: 0.22s; }
 .hero-cta { --rise: 10px; animation-delay: 0.34s; }
 .hero-note { animation-name: heroFade; animation-duration: 0.6s; animation-delay: 0.5s; }

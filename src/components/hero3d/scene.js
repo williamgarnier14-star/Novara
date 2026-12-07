@@ -259,8 +259,12 @@ export function createHeroScene(container, { mobile, images }) {
     const img = new Image()
     img.decoding = 'async'
     img.src = src
-    imageLoads.push(img.decode().then(() => {
-      if (disposed) return
+    // chargée puis décodée hors du fil principal ; l'envoi à la carte graphique
+    // se fait plus tard, une image à la fois (voir « ready »)
+    const decoded = new Promise((res) => { img.onload = res; img.onerror = res })
+      .then(() => (img.decode ? img.decode().catch(() => {}) : null))
+    imageLoads.push({ decoded, apply() {
+      if (disposed || !img.naturalWidth) return
       tex.image = img
       tex.needsUpdate = true
       renderer.initTexture(tex)
@@ -269,7 +273,7 @@ export function createHeroScene(container, { mobile, images }) {
       if (ar < target) { const sy = ar / target; uniforms.uCrop.value.set(1, sy, 0, 1 - sy) }
       else { const sx = target / ar; uniforms.uCrop.value.set(sx, 1, (1 - sx) / 2, 0) }
       if (stillMode) draw(0, true) // image fixe : on redessine quand la photo arrive
-    }).catch(() => {}))
+    } })
     const uniforms = {
       uMap: { value: tex },
       uCrop: { value: new THREE.Vector4(1, 1, 0, 0) },
@@ -388,9 +392,18 @@ export function createHeroScene(container, { mobile, images }) {
 
   // Préparation avant la première image : shaders compilés et images envoyées
   // à la carte graphique, pour que l'arrivée sur la page ne fige pas l'écran.
+  // Chaque étape lourde a sa propre tâche : le navigateur garde la main entre
+  // deux étapes et la page ne se fige pas (important sur iPhone).
+  const pause = () => new Promise((r) => setTimeout(r, 32))
   const ready = (async () => {
+    await pause()
     try { await renderer.compileAsync(scene, camera) } catch { /* compilation à la volée */ }
-    await Promise.all(imageLoads)
+    for (const it of imageLoads) {
+      await Promise.race([it.decoded, new Promise((r) => setTimeout(r, 5000))])
+      if (disposed) return
+      await pause()
+      it.apply()
+    }
   })()
 
   const redrawIfStill = () => { if (stillMode) { rot = snap; draw(0, true) } }
