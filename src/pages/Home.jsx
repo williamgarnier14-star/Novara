@@ -7,12 +7,11 @@ import veloraThumb from '../assets/velora-project-thumb.webp'
 import arboisThumb from '../assets/arbois-project-thumb.webp'
 import valmontThumb from '../assets/valmont-project-thumb.webp'
 import PresentationVideo from '../components/PresentationVideo.jsx'
-import Hero3D from '../components/hero3d/Hero3D.jsx'
+import Showcase from '../components/Showcase.jsx'
 
 const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb }
-// Hero : les sites d'exemple qui se construisent au scroll (constantes stables pour Hero3D)
-const HERO_PROJECTS = PROJECTS.map((p) => ({ url: p.url, category: p.category, activity: p.activity, name: p.name, image: PROJECT_IMAGES[p.image] }))
-const HERO_CTA = { href: FORM_WEB, label: 'Démarrer un projet' }
+// Vitrine sous le hero : les sites d'exemple (constante stable pour Showcase)
+const SHOWCASE = PROJECTS.map((p) => ({ url: p.url, category: p.category, name: p.name, image: PROJECT_IMAGES[p.image] }))
 
 function Hero() {
   const intro = (
@@ -58,7 +57,12 @@ function Hero() {
       </div>
     </div>
   )
-  return <Hero3D intro={intro} projects={HERO_PROJECTS} cta={HERO_CTA} />
+  return (
+    <>
+      <section aria-label="Agence Novara, création de sites web">{intro}</section>
+      <Showcase projects={SHOWCASE} />
+    </>
+  )
 }
 
 function About() {
