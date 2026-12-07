@@ -318,7 +318,7 @@ export default function Hero3D({ intro, projects, cta }) {
               {projects.map((p, i) => (
                 <div key={p.url} data-label={i} className="hero3d-label absolute inset-0">
                   <p className="truncate text-[12px] font-semibold uppercase tracking-[0.14em] text-blue-soft">{p.category}</p>
-                  <p className="mt-1 truncate font-display text-[17px] font-semibold text-white md:text-xl">{p.name}</p>
+                  <p className="mt-1 truncate font-serif text-[22px] leading-tight text-white">{p.name}</p>
                 </div>
               ))}
             </div>
@@ -341,15 +341,14 @@ export default function Hero3D({ intro, projects, cta }) {
               ref={siteRef}
               href={projects[0]?.url}
               {...EXTERNAL}
-              className="hero3d-site inline-flex items-center gap-2 rounded-xl border-2 border-white/15 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/30 hover:bg-white/[0.03]"
+              className="hero3d-site btn-ghost !py-3 !text-sm"
             >
               Voir le site <ArrowUpRight size={16} />
             </a>
             <a
               href={cta.href}
               {...(cta.href.startsWith('http') ? EXTERNAL : {})}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-glow px-6 py-3 text-sm font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:bg-blue-deep"
-              style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
+              className="btn-primary !py-3 !text-sm"
             >
               {cta.label} <ArrowUpRight size={16} />
             </a>

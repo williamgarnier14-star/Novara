@@ -77,7 +77,7 @@ export function Logo({ className = 'text-lg', size = 46, compact = false }) {
         className={`flex-none rounded-full ${compact ? 'h-9 w-9 lg:h-[46px] lg:w-[46px]' : ''}`}
         style={{ ...(compact ? {} : { width: size, height: size }), boxShadow: '0 14px 26px -14px rgba(2,6,23,0.85)' }}
       />
-      <span className="font-display font-semibold tracking-[0.04em] text-white">
+      <span className="font-semibold tracking-[0.12em] text-white">
         <span className="whitespace-nowrap">AGENCE NOVARA</span>
       </span>
     </span>
@@ -172,7 +172,7 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
                 {l.label}
               </a>
             ))}
-            <a href={cta.href} {...ext} onClick={() => setOpen(false)} className="my-4 rounded-xl bg-blue-glow px-5 py-3 text-center text-sm font-semibold text-white">
+            <a href={cta.href} {...ext} onClick={() => setOpen(false)} className="btn-primary my-4">
               {cta.label}
             </a>
           </nav>
@@ -184,30 +184,54 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
 
 export function Footer({ current = '/' }) {
   const footerLinks = current === '/automatisations' ? FOOTER_LINKS.map((l) => (l.label === 'Contact' ? { ...l, href: '/automatisations#questionnaire' } : l)) : FOOTER_LINKS
+  const offers = [
+    { label: 'Création de sites web', href: '/' },
+    { label: 'Automatisation IA', href: '/automatisations' },
+    { label: 'À propos', href: '/a-propos' },
+  ]
+  const col = 'flex flex-col gap-2.5 text-[14px] text-slate-body'
   return (
-    <footer className="border-t border-white/[0.06] px-6 py-10">
-      <div className="mx-auto flex max-w-[1180px] flex-col items-center justify-between gap-5 md:flex-row">
-        <Logo className="text-sm" size={36} />
-        <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-slate-body" aria-label="Liens utiles">
-          {footerLinks.map((l) => (
-            <a key={l.href} href={l.href} className="transition-colors duration-200 hover:text-white">{l.label}</a>
-          ))}
+    <footer className="border-t border-white/[0.07] pb-10 pt-16 md:pt-20">
+      <div className="mx-auto grid max-w-[1180px] gap-10 px-6 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <Logo className="text-sm" size={40} />
+          <p className="mt-5 max-w-sm text-[14.5px] leading-relaxed text-slate-body">
+            Sites web et automatisations pour les indépendants et les petites entreprises, depuis le {IDENTITY.region}.
+          </p>
+        </div>
+        <nav className="md:col-span-3 md:col-start-7" aria-label="Nos offres">
+          <p className="eyebrow">Offres</p>
+          <ul className={`mt-5 ${col}`}>
+            {offers.map((l) => <li key={l.href}><a href={l.href} className="transition-colors duration-200 hover:text-white">{l.label}</a></li>)}
+          </ul>
         </nav>
-        <p className="text-[13px] text-slate-body">© 2026 {IDENTITY.brand}</p>
+        <nav className="md:col-span-3" aria-label="Liens utiles">
+          <p className="eyebrow">Informations</p>
+          <ul className={`mt-5 ${col}`}>
+            {footerLinks.map((l) => <li key={l.href}><a href={l.href} className="transition-colors duration-200 hover:text-white">{l.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+      <div className="mx-auto mt-14 max-w-[1180px] px-6">
+        <div className="flex flex-col justify-between gap-2 border-t border-white/[0.07] pt-6 text-[13px] text-slate-body sm:flex-row">
+          <p>© 2026 {IDENTITY.brand}</p>
+          <p>{IDENTITY.region}, Bretagne</p>
+        </div>
       </div>
     </footer>
   )
 }
 
-export function SectionHead({ eyebrow, title, className = '', id }) {
+// Titre de section éditorial : petite ligne + rubrique, grand titre en serif,
+// et un court texte d'introduction à droite sur ordinateur.
+export function SectionHead({ eyebrow, title, intro, id, className = '' }) {
   return (
-    <div className="text-center">
-      <span className="fade-up stripes mx-auto flex h-5 w-fit items-end gap-[3px]" aria-hidden="true">
-        <i className="block h-full w-[2px] rounded-full bg-blue-soft/70" />
-        <i className="block h-full w-[2px] rounded-full bg-blue-soft/70" />
-        <i className="block h-full w-[2px] rounded-full bg-blue-glow" />
-      </span>
-      <h2 id={id} className={`fade-up fade-up-1 mt-4 text-3xl font-bold tracking-tight text-white md:text-4xl ${className}`}>{title}</h2>
+    <div className={`grid gap-5 md:grid-cols-12 md:items-end md:gap-10 ${className}`}>
+      <div className="md:col-span-7">
+        <p className="fade-up eyebrow">{eyebrow}</p>
+        <h2 id={id} className="fade-up fade-up-1 title-xl mt-5">{title}</h2>
+      </div>
+      {intro && <p className="fade-up fade-up-2 text-[15.5px] leading-relaxed text-slate-body md:col-span-5 md:pb-2">{intro}</p>}
     </div>
   )
 }
