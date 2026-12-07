@@ -187,6 +187,11 @@ export function Footer({ current = '/' }) {
         </nav>
         <p className="text-[13px] text-slate-body">© 2026 {IDENTITY.brand}</p>
       </div>
+      <address className="mx-auto mt-6 flex max-w-[1180px] flex-col items-center gap-x-6 gap-y-2 border-t border-white/[0.06] pt-6 text-center text-[13px] not-italic text-slate-body md:flex-row md:justify-center">
+        <a href={`tel:${IDENTITY.phoneIntl}`} className="transition-colors duration-200 hover:text-white">{IDENTITY.phone}</a>
+        <a href={`mailto:${IDENTITY.email}`} className="transition-colors duration-200 hover:text-white">{IDENTITY.email}</a>
+        <span>{IDENTITY.street}, {IDENTITY.postalCode} {IDENTITY.city} · {IDENTITY.region}</span>
+      </address>
     </footer>
   )
 }
