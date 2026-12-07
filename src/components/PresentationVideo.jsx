@@ -4,7 +4,7 @@ import { Play } from 'lucide-react'
 export default function PresentationVideo({ src, poster, duration, label, className = "" }) {
   const [playing, setPlaying] = useState(false)
   return (
-    <div className={`relative mx-auto w-full max-w-[640px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] ${className}`}>
+    <div className={`relative mx-auto max-w-[640px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] ${className}`}>
       <div className="relative aspect-video bg-navy-900">
         {playing ? (
           <video

@@ -19,9 +19,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Inter', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['Figtree', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
       },
     },
   },

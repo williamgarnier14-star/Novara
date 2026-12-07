@@ -10,7 +10,7 @@ body {
   margin: 0;
   background-color: #060912;
   color: #e6eaf2;
-  font-family: Inter, sans-serif;
+  font-family: Figtree, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -60,34 +60,14 @@ body {
   }
 }
 
-/* ===== Système éditorial ===== */
-@layer components {
-  /* Rubrique : petit trait bleu + capitales espacées */
-  .eyebrow { display: flex; align-items: center; gap: 0.75rem; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #6E8FE8; }
-  .eyebrow::before { content: ''; width: 2rem; height: 1px; background: currentColor; opacity: 0.7; }
-  /* Grands titres en serif, mot clé en italique bleu */
-  .title-xl { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.01em; color: #fff; }
-  .title-xl em, .title-lg em, .display em { font-style: italic; color: #6E8FE8; }
-  .title-lg { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem); line-height: 1.05; color: #fff; }
-  .display { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; line-height: 0.98; letter-spacing: -0.015em; color: #fff; }
-  /* Boutons */
-  .btn-primary { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 9999px; background: #3B6CE0; padding: 0.95rem 1.75rem; font-size: 15px; font-weight: 600; color: #fff; box-shadow: 0 16px 34px -16px rgba(59,108,224,0.75); transition: background-color 0.2s, transform 0.2s var(--ease-soft); }
-  .btn-primary:hover { background: #2D57C2; transform: translateY(-1px); }
-  .btn-primary:active { transform: scale(0.97); }
-  .btn-ghost { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.2); padding: 0.95rem 1.75rem; font-size: 15px; font-weight: 600; color: #fff; transition: border-color 0.2s, background-color 0.2s, transform 0.2s var(--ease-soft); }
-  .btn-ghost:hover { border-color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.03); }
-  .btn-ghost:active { transform: scale(0.97); }
-  /* Lien souligné qui se trace au survol */
-  .link-line { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: #fff; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: background-size 0.35s var(--ease-soft), color 0.2s; }
-  .link-line:hover { color: #6E8FE8; background-size: 0% 1px; background-position: 100% 100%; }
-  .link-line svg { transition: transform 0.25s var(--ease-soft); }
-  .link-line:hover svg { transform: translate(2px, -2px); }
-  /* Filet de séparation */
-  .rule { border-color: rgba(255,255,255,0.09); }
-}
-
 /* Finitions typographiques et surfaces du navigateur */
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; font-family: "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; }
+
+/* Fond : bleu nuit, une lumière douce en haut et un grain fin (image fixe, sans animation) */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+}
 p, li, dd { text-wrap: pretty; }
 ::selection { background: rgba(59, 108, 224, 0.45); color: #fff; }
 html { scrollbar-color: #2a3a63 #060912; }
@@ -100,7 +80,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #6E8FE8; outline-offs
 .hero-in { animation: heroRise 0.8s var(--ease-soft) both; }
 .hero-fade { animation: heroFade 0.6s ease-out both; }
 .hero-lead { --rise: 26px; animation-duration: 0.9s; }
-.hero-accent { display: inline-block; padding-right: 0.08em; animation: accentReveal 0.8s var(--ease-soft) 0.25s both; }
+.hero-accent { display: inline-block; animation: accentReveal 0.8s var(--ease-soft) 0.25s both; }
 .hero-sub { --rise: 14px; animation-delay: 0.22s; }
 .hero-cta { --rise: 10px; animation-delay: 0.34s; }
 .hero-note { animation-name: heroFade; animation-duration: 0.6s; animation-delay: 0.5s; }
