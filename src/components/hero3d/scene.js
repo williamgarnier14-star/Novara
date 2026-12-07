@@ -20,8 +20,8 @@ export const SETTINGS = {
   maxPixelRatio: { mobile: 1.5, desktop: 1.5 },
   damping: 0.09,          // 0.05 = très amorti, 0.15 = plus nerveux
   // Plages du scroll (0 → 1 sur toute la section)
-  build: [0.1, 0.52],       // tous les sites se construisent ensemble
-  autoSpin: 0.12,           // rotation automatique (sites par seconde) ; 0 pour la couper
+  build: [0.02, 0.2],       // tous les sites se construisent ensemble, dès le début du défilement
+  autoSpin: 0.25,          // rotation automatique (sites par seconde) ; 0 pour la couper
   autoResume: 4000,         // reprise après une action du visiteur (ms)
   // Tourniquet
   ringStep: { mobile: 0.42, desktop: 0.5 }, // angle entre deux sites (radians)
@@ -341,7 +341,7 @@ export function createHeroScene(container, { mobile, images }) {
   let lastAction = -Infinity
   let hold = false
   let autoVel = 0
-  const buildDone = SETTINGS.build[1]
+  const buildDone = SETTINGS.build[0] + (SETTINGS.build[1] - SETTINGS.build[0]) * 0.8
   const touch = () => { lastAction = performance.now() }
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
   const info = { p: 0, index: 0, built: 0 }
@@ -381,10 +381,10 @@ export function createHeroScene(container, { mobile, images }) {
       c.scanMat.opacity = Math.sin(Math.PI * sweep) * 0.85 * (1 - far)
     })
 
-    halo.material.opacity = 0.2 * smooth(0.1, 0.3, p) + (still ? 0.2 : 0)
+    halo.material.opacity = 0.2 * smooth(0.02, 0.16, p) + (still ? 0.2 : 0)
     world.rotation.y = pointer.x * 0.05
     world.rotation.x = pointer.y * 0.04
-    camera.position.z = 10 - smooth(0.05, 0.3, p) * 0.6
+    camera.position.z = 10 - smooth(0.02, 0.2, p) * 0.6
     renderer.render(scene, camera)
     info.p = p; info.index = front; info.built = b
     return info

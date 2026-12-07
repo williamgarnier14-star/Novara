@@ -69,8 +69,8 @@ export default function Hero3D({ intro, projects, cta }) {
     // Intro et bloc du bas en phase avec le scroll
     let lastIntro = -1, lastOutro = -1
     function syncPhase(p) {
-      const i = 1 - smooth(0.02, 0.09, p)
-      const o = smooth(0.14, 0.24, p)
+      const i = 1 - smooth(0.005, 0.06, p)
+      const o = smooth(0.1, 0.18, p)
       if (Math.abs(i - lastIntro) > 0.002 && introRef.current) {
         const el = introRef.current
         el.style.opacity = i.toFixed(3)
