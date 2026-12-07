@@ -63,7 +63,7 @@ function Hero() {
 
 function About() {
   return (
-    <section id="qui" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-16 md:py-24" aria-labelledby="qui-titre">
+    <section id="qui" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 pb-4 pt-10 md:pt-12" aria-labelledby="qui-titre">
       <div className={`fade-up grid items-center gap-8 rounded-3xl glow-card p-8 md:grid-cols-[180px_1fr] md:gap-12 md:p-12`}>
         <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-navy-800 to-navy-900 md:h-[180px] md:w-[180px]" style={{ boxShadow: '0 14px 48px -14px rgba(2,6,23,0.85)' }}>
           {/* Remplacer par une photo d'Émilie : src/assets/emilie.jpg */}
@@ -294,11 +294,11 @@ export default function Home() {
       <Hero />
       <Projects />
       <Process />
-      <About />
       <Pricing />
       <Terms />
       <Faq />
       <Video />
+      <About />
       <Contact />
     </Shell>
   )
