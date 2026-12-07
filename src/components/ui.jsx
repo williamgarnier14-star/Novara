@@ -6,8 +6,8 @@ export function Background() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
       <div className="absolute inset-0 bg-navy-950" />
-      {/* Lumières douces : en haut au centre, à gauche, en bas à droite */}
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(55% 45% at 50% -5%, rgba(59,108,224,0.30) 0%, rgba(59,108,224,0.08) 50%, transparent 80%), radial-gradient(40% 40% at 0% 55%, rgba(59,108,224,0.14) 0%, transparent 70%), radial-gradient(45% 45% at 100% 100%, rgba(110,96,232,0.16) 0%, transparent 70%)' }} />
+      {/* Lumières douces : bleu en haut, bleu pétrole à gauche, violet profond en bas à droite */}
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(55% 45% at 50% -5%, rgba(59,108,224,0.30) 0%, rgba(59,108,224,0.08) 50%, transparent 80%), radial-gradient(50% 45% at 0% 50%, rgba(23,74,101,0.8) 0%, rgba(23,74,101,0.25) 45%, transparent 75%), radial-gradient(60% 55% at 100% 90%, rgba(73,52,119,0.85) 0%, rgba(73,52,119,0.28) 45%, transparent 75%)' }} />
       <div className="bg-grid absolute inset-0" />
       <div className="bg-grain absolute inset-0" />
     </div>
