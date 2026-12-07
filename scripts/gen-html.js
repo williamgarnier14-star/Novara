@@ -51,6 +51,7 @@ for (const p of pages) {
   <body>
     <div id="root" data-page="${p.key}"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>
 `

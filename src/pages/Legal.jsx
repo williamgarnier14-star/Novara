@@ -107,7 +107,8 @@ export function Confidentialite() {
         <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (cnil.fr).</p>
       </S>
       <S title="Cookies">
-        <p>Ce site n’utilise pas de cookies publicitaires ni de mesure d’audience. Seuls des éléments techniques nécessaires au fonctionnement du site sont utilisés.</p>
+        <p>Ce site n’utilise aucun cookie publicitaire ni traceur. Seuls des éléments techniques nécessaires au fonctionnement du site sont utilisés.</p>
+        <p>Une mesure d’audience anonyme est assurée par Vercel Web Analytics, l’hébergeur du site. Elle ne dépose aucun cookie et ne permet pas de vous identifier : elle compte les pages vues, la provenance des visites, le type d’appareil et le pays, de façon agrégée.</p>
       </S>
     </LegalPage>
   )
