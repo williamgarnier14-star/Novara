@@ -6,7 +6,7 @@ export function Background() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
       <div className="absolute inset-0 bg-navy-950" />
-      {/* Lumières douces : bleu en haut, puis la couleur de la page (pétrole pour les sites, violet pour l'automatisation) */}
+      {/* Lumières douces : bleu en haut, puis la couleur de la page (bleu pétrole) */}
       <div className="bg-lights absolute inset-0" />
       <div className="bg-grid absolute inset-0" />
       <div className="bg-grain absolute inset-0" />

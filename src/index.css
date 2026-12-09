@@ -63,10 +63,8 @@ body {
 /* Finitions typographiques et surfaces du navigateur */
 h1, h2, h3 { text-wrap: balance; font-family: "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; }
 
-/* Couleur de page, jamais mélangées : bleu pétrole (#174A65) pour les sites web,
-   violet profond (#493477) pour l'automatisation */
+/* Teinte des blocs et des lumières du fond : bleu pétrole (#174A65) */
 :root { --tint: 23, 74, 101; }
-[data-page="automatisations"] { --tint: 73, 52, 119; }
 .bg-lights { background: radial-gradient(55% 45% at 50% -5%, rgba(59,108,224,0.28) 0%, rgba(59,108,224,0.07) 50%, transparent 80%), radial-gradient(50% 45% at 0% 45%, rgba(var(--tint),0.75) 0%, rgba(var(--tint),0.22) 45%, transparent 75%), radial-gradient(55% 50% at 100% 95%, rgba(var(--tint),0.7) 0%, rgba(var(--tint),0.2) 45%, transparent 75%); }
 
 /* Cadres lumineux : filet bleu et halo doux autour de chaque bloc */

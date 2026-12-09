@@ -15,7 +15,6 @@ export default {
           deep: '#2D57C2',
         },
         petrol: '#174A65',
-        violet: '#493477',
         slate: {
           body: '#9AA5B8',
         },
