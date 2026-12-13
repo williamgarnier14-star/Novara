@@ -6,10 +6,12 @@ import projectThumb from '../assets/emilie-project-thumb.webp'
 import veloraThumb from '../assets/velora-project-thumb.webp'
 import arboisThumb from '../assets/arbois-project-thumb.webp'
 import valmontThumb from '../assets/valmont-project-thumb.webp'
+import terraliaThumb from '../assets/terralia-project-thumb.webp'
+import osmeaThumb from '../assets/osmea-project-thumb.webp'
 import PresentationVideo from '../components/PresentationVideo.jsx'
 import Showcase from '../components/Showcase.jsx'
 
-const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb }
+const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb, terralia: terraliaThumb, osmea: osmeaThumb }
 // Vitrine sous le hero : les sites d'exemple (constante stable pour Showcase)
 const SHOWCASE = PROJECTS.map((p) => ({ url: p.url, category: p.category, name: p.name, image: PROJECT_IMAGES[p.image] }))
 
@@ -236,7 +238,7 @@ function Projects() {
           </button>
         ))}
       </div>
-      <div className={`mt-10 grid gap-6 ${shown.length === 1 ? 'mx-auto max-w-[720px]' : shown.length === 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4'}`}>
+      <div className={`mt-10 grid gap-6 ${shown.length === 1 ? 'mx-auto max-w-[720px]' : shown.length % 3 === 0 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4'}`}>
         {shown.map((p, i) => (
           <a
             key={`${filter}-${p.url}`}

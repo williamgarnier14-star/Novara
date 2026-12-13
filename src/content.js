@@ -165,6 +165,24 @@ export const PROJECTS = [
     image: 'valmont',
     activity: 'Pâtisserie',
   },
+  {
+    url: 'https://exemple-site-paysagiste.vercel.app',
+    category: 'Architecte paysagiste',
+    name: 'Terralia',
+    text: 'Site immersif pour un paysagiste : prestations, réalisations, méthode de travail et demande de devis.',
+    alt: 'Aperçu du site du paysagiste Terralia',
+    image: 'terralia',
+    activity: 'Paysagiste',
+  },
+  {
+    url: 'https://exemple-site-beaut.vercel.app',
+    category: 'Institut de beauté à Saint-Malo',
+    name: 'Osméa',
+    text: 'Site apaisant pour un institut de beauté et spa : soins, univers du lieu et réservation en ligne.',
+    alt: 'Aperçu du site de l\'institut de beauté Osméa',
+    image: 'osmea',
+    activity: 'Beauté',
+  },
 ]
 
 export const FAQ = [
