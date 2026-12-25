@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, Check, ChevronDown, KeyRound, Server, Wrench } from 'lucide-react'
 import { STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, EXTERNAL, IDENTITY } from '../content.js'
 import { Shell, SectionHead } from '../components/ui.jsx'
+import laplaqueThumb from '../assets/laplaque-project-thumb.webp'
 import projectThumb from '../assets/emilie-project-thumb.webp'
 import veloraThumb from '../assets/velora-project-thumb.webp'
 import arboisThumb from '../assets/arbois-project-thumb.webp'
@@ -11,7 +12,7 @@ import osmeaThumb from '../assets/osmea-project-thumb.webp'
 import PresentationVideo from '../components/PresentationVideo.jsx'
 import Showcase from '../components/Showcase.jsx'
 
-const PROJECT_IMAGES = { emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb, terralia: terraliaThumb, osmea: osmeaThumb }
+const PROJECT_IMAGES = { laplaque: laplaqueThumb, emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb, terralia: terraliaThumb, osmea: osmeaThumb }
 // Vitrine sous le hero : les sites d'exemple (constante stable pour Showcase)
 const SHOWCASE = PROJECTS.map((p) => ({ url: p.url, category: p.category, name: p.name, image: PROJECT_IMAGES[p.image] }))
 

@@ -130,6 +130,15 @@ export const PLANS = [
 
 export const PROJECTS = [
   {
+    url: 'https://site-food-truck-exemple.vercel.app',
+    category: 'Food truck',
+    name: 'La Plaque',
+    text: 'Site gourmand pour un food truck : burger animé au défilement, carte, tournée de la semaine et commande par téléphone.',
+    alt: 'Aperçu du site du food truck La Plaque',
+    image: 'laplaque',
+    activity: 'Food truck',
+  },
+  {
     url: 'https://www.emiliecaignetimmobilier.fr',
     category: 'Mandataire immobilier',
     name: 'Emilie Caignet Immobilier',
