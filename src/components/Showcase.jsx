@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { SectionHead } from './ui.jsx'
 
 // Vitrine des sites d'exemple : rail horizontal natif (glisser au doigt, pavé
 // tactile, flèches), effet « coverflow » léger en CSS (perspective, inclinaison,
@@ -104,7 +105,23 @@ export default function Showcase({ projects }) {
 
   const arrow = 'sc-arrow flex h-11 w-11 flex-none items-center justify-center rounded-full border border-white/15 text-white transition-colors duration-200 hover:border-blue-glow hover:bg-blue-glow active:scale-[0.96]'
   return (
-    <section ref={sectionRef} className="sc relative pb-16 md:pb-24" aria-roledescription="carrousel" aria-label="Exemples de sites créés par Agence Novara">
+    <section id="realisations" ref={sectionRef} className="sc relative scroll-mt-36 pb-16 md:scroll-mt-28 md:pb-24" aria-roledescription="carrousel" aria-label="Exemples de sites créés par Agence Novara">
+      <SectionHead title="Exemples de réalisations" />
+      {/* Métiers : un clic amène le site correspondant au centre */}
+      <div className="mx-auto mb-4 mt-7 flex max-w-[1080px] flex-wrap justify-center gap-2 px-5 md:mt-9 md:gap-2.5" role="group" aria-label="Choisir un métier">
+        {projects.map((p, i) => (
+          <button
+            key={p.url}
+            type="button"
+            onClick={() => goRef.current(i)}
+            aria-pressed={i === active}
+            className={`rounded-full border px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200 md:px-5 md:text-sm ${i === active ? 'border-blue-glow bg-blue-glow text-white' : 'border-white/15 bg-white/[0.04] text-slate-body hover:border-white/30 hover:text-white'}`}
+          >
+            {p.activity}
+          </button>
+        ))}
+      </div>
+
       <div ref={railRef} className="sc-rail" onKeyDown={onKey}>
         {projects.map((p, i) => (
           <a

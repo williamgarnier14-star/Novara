@@ -14,7 +14,7 @@ import Showcase from '../components/Showcase.jsx'
 
 const PROJECT_IMAGES = { laplaque: laplaqueThumb, emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb, terralia: terraliaThumb, osmea: osmeaThumb }
 // Vitrine sous le hero : les sites d'exemple (constante stable pour Showcase)
-const SHOWCASE = PROJECTS.map((p) => ({ url: p.url, category: p.category, name: p.name, image: PROJECT_IMAGES[p.image] }))
+const SHOWCASE = PROJECTS.map((p) => ({ url: p.url, category: p.category, name: p.name, activity: p.activity, image: PROJECT_IMAGES[p.image] }))
 
 function Hero() {
   const intro = (
@@ -218,63 +218,6 @@ function FaqItem({ q, a, index }) {
 }
 
 
-function Projects() {
-  const [filter, setFilter] = useState('Tous')
-  const activities = ['Tous', ...PROJECTS.map((p) => p.activity)]
-  const shown = filter === 'Tous' ? PROJECTS : PROJECTS.filter((p) => p.activity === filter)
-  return (
-    <section id="realisations" className="mx-auto max-w-[1180px] scroll-mt-24 px-6 py-16 md:py-24">
-      <SectionHead eyebrow="Réalisations" title="Exemples de réalisations" />
-      <div className="fade-up fade-up-2 mt-10 flex flex-wrap justify-center gap-2.5" role="group" aria-label="Filtrer par activité">
-        {activities.map((a) => (
-          <button
-            key={a}
-            type="button"
-            onClick={() => setFilter(a)}
-            aria-pressed={filter === a}
-            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 ${filter === a ? 'bg-blue-glow text-white' : 'border border-white/15 bg-white/[0.04] text-slate-body hover:border-white/30 hover:text-white'}`}
-            style={filter === a ? { boxShadow: '0 14px 26px -14px rgba(2,6,23,0.85)' } : undefined}
-          >
-            {a}
-          </button>
-        ))}
-      </div>
-      <div className={`mt-10 grid gap-6 ${shown.length === 1 ? 'mx-auto max-w-[720px]' : shown.length % 3 === 0 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4'}`}>
-        {shown.map((p, i) => (
-          <a
-            key={`${filter}-${p.url}`}
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`card-swap group flex flex-col overflow-hidden rounded-2xl glow-card glow-card-hover`}
-          >
-            <div className="overflow-hidden">
-              <img
-                src={PROJECT_IMAGES[p.image]}
-                alt={p.alt}
-                width="1600"
-                height="1000"
-                loading="lazy"
-                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-            </div>
-            <div className="flex flex-1 flex-col items-start gap-4 p-6">
-              <div className="flex-1">
-                <p className="text-[12px] font-semibold uppercase tracking-wide text-blue-soft">{p.category}</p>
-                <p className="mt-1.5 text-lg font-semibold text-white">{p.name}</p>
-                <p className="mt-1 text-[14px] leading-relaxed text-slate-body">{p.text}</p>
-              </div>
-              <span className="inline-flex flex-none items-center gap-1.5 rounded-full border-2 border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 group-hover:border-white/30">
-                Voir le site <ArrowUpRight size={15} />
-              </span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 function Video() {
   return (
     <section className="mx-auto max-w-[880px] px-6 pb-8 pt-16 text-center">
@@ -299,7 +242,6 @@ export default function Home() {
   return (
     <Shell current="/">
       <Hero />
-      <Projects />
       <Process />
       <Pricing />
       <Terms />
