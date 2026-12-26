@@ -4,7 +4,7 @@
 //   CONTACT_TO      facultative  adresse qui reçoit les demandes (par défaut : l'e-mail du site)
 //   CONTACT_FROM    facultative  expéditeur, une fois le domaine vérifié dans Resend
 import { IDENTITY } from '../src/content.js'
-import { HONEYPOT, isEmail, validate } from '../src/contact.js'
+import { HONEYPOT, validate } from '../src/contact.js'
 
 const json = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 
@@ -45,7 +45,8 @@ export async function POST(request) {
   const text = [
     `Nom : ${data.nom}`,
     `Activité : ${data.activite}`,
-    `Téléphone ou e-mail : ${data.contact}`,
+    `Téléphone : ${data.telephone}`,
+    `E-mail : ${data.email}`,
     auto ? 'Demande : automatisation IA' : `Formule souhaitée : ${data.formule}`,
     '',
     'Message :',
@@ -61,7 +62,7 @@ export async function POST(request) {
         to: [process.env.CONTACT_TO || IDENTITY.email],
         subject: `${auto ? 'Demande automatisation' : `Projet web (${data.formule})`} : ${data.nom}, ${data.activite}`,
         text,
-        ...(isEmail(data.contact) ? { reply_to: data.contact } : {}),
+        reply_to: data.email,
       }),
       signal: AbortSignal.timeout(8000),
     })

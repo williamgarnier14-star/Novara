@@ -85,19 +85,22 @@ export default function ContactForm({ sujet = 'site', formule = UNDECIDED, onFor
         <Field name="activite" label="Votre activité" error={errors.activite}>
           {(p) => <input {...p} type="text" placeholder="Ex. restaurant, artisan" maxLength={120} required />}
         </Field>
-        <div className={auto ? 'sm:col-span-2' : ''}>
-          <Field name="contact" label="Téléphone ou e-mail" error={errors.contact}>
-            {(p) => <input {...p} type="text" placeholder="Un seul des deux suffit" autoCapitalize="none" spellCheck="false" maxLength={160} required />}
-          </Field>
-        </div>
+        <Field name="telephone" label="Téléphone" error={errors.telephone}>
+          {(p) => <input {...p} type="tel" autoComplete="tel" maxLength={30} required />}
+        </Field>
+        <Field name="email" label="E-mail" error={errors.email}>
+          {(p) => <input {...p} type="email" autoComplete="email" maxLength={160} required />}
+        </Field>
         {!auto && (
-          <Field name="formule" label="Formule souhaitée">
-            {(p) => (
-              <select {...p} className={`${p.className} h-[50px] [&>option]:bg-navy-900`} value={formule} onChange={(e) => onFormule(e.target.value)}>
-                {FORMULES.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
-              </select>
-            )}
-          </Field>
+          <div className="sm:col-span-2">
+            <Field name="formule" label="Formule souhaitée">
+              {(p) => (
+                <select {...p} className={`${p.className} h-[50px] [&>option]:bg-navy-900`} value={formule} onChange={(e) => onFormule(e.target.value)}>
+                  {FORMULES.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
+                </select>
+              )}
+            </Field>
+          </div>
         )}
         <div className="sm:col-span-2">
           <Field name="message" label={auto ? 'Ce que vous aimeriez simplifier (facultatif)' : 'Votre message (facultatif)'} error={errors.message}>

@@ -71,8 +71,8 @@ export function Confidentialite() {
       </S>
       <S title="Données collectées">
         <ul>
-          <li><strong>Formulaire « Projet web »</strong> : prénom et nom, activité, téléphone ou e-mail, formule souhaitée, message (facultatif).</li>
-          <li><strong>Formulaire « Automatisation IA »</strong> : prénom et nom, activité, téléphone ou e-mail, message (facultatif).</li>
+          <li><strong>Formulaire « Projet web »</strong> : prénom et nom, activité, téléphone, e-mail, formule souhaitée, message (facultatif).</li>
+          <li><strong>Formulaire « Automatisation IA »</strong> : prénom et nom, activité, téléphone, e-mail, message (facultatif).</li>
           <li><strong>Audit</strong> : notes d’entretien et, uniquement avec votre accord préalable, enregistrement audio de l’entretien.</li>
         </ul>
         <p>Chaque demande est transmise par e-mail à {I.brand}, avec le type de formulaire et la date d’envoi.</p>
