@@ -38,7 +38,7 @@ export function AuditDeduction() {
   const { price } = useAuditPrice()
   return (
     <>
-      Le montant payé pour votre audit solo est déduit intégralement si vous nous confiez une mise en place d’au moins 500 € avant déduction, hors suivi mensuel et abonnements aux outils. Par exemple, après un audit payé {price} €, une mise en place à 500 € revient à {500 - price} € à régler.
+      Le montant payé pour votre audit solo est déduit intégralement si vous me confiez une mise en place d’au moins 500 € avant déduction, hors suivi mensuel et abonnements aux outils. Par exemple, après un audit payé {price} €, une mise en place à 500 € revient à {500 - price} € à régler.
     </>
   )
 }

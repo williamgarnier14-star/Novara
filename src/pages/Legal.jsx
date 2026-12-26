@@ -1,15 +1,14 @@
 import { Shell } from '../components/ui.jsx'
 import { IDENTITY as I, AUDIT_PRICE_LAUNCH, AUDIT_PRICE_STANDARD } from '../content.js'
 
-const UPDATED = '20 novembre 2026'
 
-function LegalPage({ current, title, intro, children }) {
+function LegalPage({ current, title, intro, updated = '20 novembre 2026', children }) {
   return (
     <Shell current={current}>
       <article className="mx-auto max-w-[780px] px-6 pb-24 pt-28 md:pb-32 md:pt-36">
         <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-blue-soft">Informations légales</p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white md:text-5xl">{title}</h1>
-        <p className="mt-4 text-[13px] text-slate-body">Dernière mise à jour : {UPDATED}</p>
+        <p className="mt-4 text-[13px] text-slate-body">Dernière mise à jour : {updated}</p>
         {intro && <p className="mt-6 text-[15.5px] leading-relaxed text-slate-body">{intro}</p>}
         <div className="legal mt-10 flex flex-col gap-10">{children}</div>
       </article>
@@ -64,6 +63,7 @@ export function Confidentialite() {
     <LegalPage
       current="/confidentialite"
       title="Politique de confidentialité"
+      updated="26 décembre 2026"
       intro={`${I.brand} attache une grande importance à la protection de vos données. Cette page explique quelles informations sont collectées, pourquoi, et comment exercer vos droits.`}
     >
       <S title="Responsable du traitement">
@@ -71,11 +71,11 @@ export function Confidentialite() {
       </S>
       <S title="Données collectées">
         <ul>
-          <li><strong>Formulaire « Projet web »</strong> (hébergé par Airtable) : nom de l’entreprise, nom et prénom, e-mail, téléphone, adresse professionnelle, activité, SIRET (facultatif), documents joints (facultatif), besoin, site existant, objectifs, fonctionnalités souhaitées, contenus disponibles, délai de lancement, informations complémentaires.</li>
-          <li><strong>Questionnaire « Automatisation IA »</strong> (hébergé par Airtable) : nom de l’entreprise, nom et prénom, activité, e-mail, téléphone, ville, site internet (facultatif), besoins à simplifier, principale difficulté, délai souhaité, message (facultatif).</li>
+          <li><strong>Formulaire « Projet web »</strong> : prénom et nom, activité, téléphone ou e-mail, formule souhaitée, message (facultatif).</li>
+          <li><strong>Formulaire « Automatisation IA »</strong> : prénom et nom, activité, téléphone ou e-mail, message (facultatif).</li>
           <li><strong>Audit</strong> : notes d’entretien et, uniquement avec votre accord préalable, enregistrement audio de l’entretien.</li>
         </ul>
-        <p>Pour chaque demande, nous enregistrons aussi le type de formulaire, la page d’origine et la date d’envoi.</p>
+        <p>Chaque demande est transmise par e-mail à {I.brand}, avec le type de formulaire et la date d’envoi.</p>
       </S>
       <S title="Finalités et base légale">
         <ul>
@@ -83,13 +83,14 @@ export function Confidentialite() {
           <li>Établir un devis, réaliser l’audit ou la prestation commandée (exécution du contrat).</li>
           <li>Enregistrer un entretien d’audit pour préparer le rapport (consentement, retirable à tout moment).</li>
         </ul>
-        <p>Le questionnaire sert uniquement à préparer le contact. La commande est passée par acceptation d’un devis.</p>
+        <p>Le formulaire sert uniquement à préparer le contact. La commande est passée par acceptation d’un devis.</p>
       </S>
       <S title="Destinataires et sous-traitants">
         <p>Vos données sont destinées à {I.owner} pour {I.brand}. Elles ne sont jamais vendues. Elles peuvent être traitées par les prestataires techniques suivants :</p>
         <ul>
-          <li>Vercel (hébergement du site) ;</li>
-          <li>Airtable — Formagrid Inc. (formulaires « Projet web » et « Automatisation IA », et suivi des demandes) ;</li>
+          <li>Vercel (hébergement du site et traitement technique des formulaires) ;</li>
+          <li>Resend (transmission des formulaires par e-mail) ;</li>
+          <li>Airtable — Formagrid Inc. (suivi des demandes) ;</li>
           <li>Plaud (enregistrement et transcription des entretiens d’audit, uniquement avec votre accord) ;</li>
           <li>Google Fonts (affichage des polices du site).</li>
         </ul>

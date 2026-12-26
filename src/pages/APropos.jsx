@@ -1,6 +1,7 @@
 import { ArrowRight, MapPin, HeartHandshake, Lightbulb } from 'lucide-react'
 import { Shell, card } from '../components/ui.jsx'
-import { IDENTITY, FORM_WEB, FORM_AUTO, EXTERNAL } from '../content.js'
+import FounderPhoto from '../components/FounderPhoto.jsx'
+import { IDENTITY, FORM_WEB, FORM_AUTO } from '../content.js'
 
 const VALUES = [
   { icon: HeartHandshake, title: 'Partir de votre réalité', text: 'Chaque projet commence par votre façon de travailler, pas par un outil à vous vendre.' },
@@ -12,7 +13,7 @@ const STORY = [
   {
     kicker: 'Le terrain',
     title: 'Indépendante, sur le Pays de Saint-Malo',
-    text: 'Avant Agence Novara, il y a le quotidien d’une entrepreneure indépendante : se faire connaître, répondre vite aux demandes, suivre chaque client sans rien oublier. Les mêmes défis que ceux de nos clients.',
+    text: 'Avant Agence Novara, il y a le quotidien d’une entrepreneure indépendante : se faire connaître, répondre vite aux demandes, suivre chaque client sans rien oublier. Les mêmes défis que ceux de mes clients.',
   },
   {
     kicker: 'La création',
@@ -22,7 +23,7 @@ const STORY = [
   {
     kicker: 'Aujourd’hui',
     title: 'Des sites et des automatisations',
-    text: 'Aux sites web s’ajoute l’automatisation IA : supprimer les tâches répétitives à partir de vos habitudes de travail. Agence Novara est basée à Miniac-Morvan, travaille en visio partout en France et vous reçoit sur rendez-vous dans le Pays de Saint-Malo.',
+    text: 'Aux sites web s’ajoute l’automatisation IA : supprimer les tâches répétitives à partir de vos habitudes de travail. Agence Novara est basée à Miniac-Morvan, travaille en visio partout en France. Je vous reçois aussi sur rendez-vous dans le Pays de Saint-Malo.',
   },
 ]
 
@@ -31,10 +32,7 @@ export default function APropos() {
     <Shell current="/a-propos">
       <section className="px-6 pb-12 pt-12 md:pt-28">
         <div className="mx-auto grid max-w-[1080px] items-center gap-12 md:grid-cols-[320px_1fr]">
-          <div className="fade-up mx-auto flex aspect-square w-60 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-navy-800 to-navy-900 md:w-full" style={{ boxShadow: '0 14px 68px -14px rgba(2,6,23,0.85)' }}>
-            {/* Remplacer par une photo d'Émilie : src/assets/emilie.jpg */}
-            <span className="font-display text-6xl font-semibold text-blue-soft" aria-hidden="true">ÉC</span>
-          </div>
+          <FounderPhoto className="mx-auto aspect-square w-60 md:w-full" initialsClass="text-6xl" style={{ boxShadow: '0 14px 68px -14px rgba(2,6,23,0.85)' }} />
           <div>
             <p className="fade-up text-[13px] font-semibold uppercase tracking-[0.14em] text-blue-soft">À propos</p>
             <h1 className="fade-up fade-up-1 mt-3 text-4xl font-extrabold tracking-tight text-white md:text-5xl">{IDENTITY.owner}, fondatrice d’{IDENTITY.brand}</h1>
@@ -48,8 +46,8 @@ export default function APropos() {
               <p>Mon approche reste la même : écouter, simplifier, puis vous rendre autonome.</p>
             </div>
             <div className="fade-up fade-up-3 mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={FORM_WEB} {...EXTERNAL} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-glow px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-deep">Démarrer un projet web <ArrowRight size={16} /></a>
-              <a href={FORM_AUTO} {...EXTERNAL} className="inline-flex items-center justify-center rounded-xl border-2 border-white/15 px-6 py-3 font-semibold text-white transition-colors hover:border-white/30">Réserver un rendez-vous automatisation</a>
+              <a href={FORM_WEB} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-glow px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-deep">Démarrer mon projet <ArrowRight size={16} /></a>
+              <a href={FORM_AUTO} className="inline-flex items-center justify-center rounded-xl border-2 border-white/15 px-6 py-3 font-semibold text-white transition-colors hover:border-white/30">Réserver un rendez-vous automatisation</a>
             </div>
           </div>
         </div>
@@ -67,7 +65,7 @@ export default function APropos() {
           ))}
         </ol>
       </section>
-      <section className="mx-auto max-w-[1080px] px-6 pb-16 md:pb-24" aria-label="Nos valeurs">
+      <section className="mx-auto max-w-[1080px] px-6 pb-16 md:pb-24" aria-label="Mes valeurs">
         <div className="grid gap-6 md:grid-cols-3">
           {VALUES.map((v, i) => (
             <div key={v.title} className={`fade-up fade-up-${i + 1} ${card} p-7`}>

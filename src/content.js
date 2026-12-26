@@ -3,10 +3,9 @@
 
 export const SITE_URL = 'https://www.agencenovara.fr'
 
-// Formulaires Airtable (s'ouvrent dans un nouvel onglet, sans connexion Airtable)
-export const FORM_WEB = 'https://airtable.com/appxtl1bFJk12XwM8/pagCz2YcJBILtanPh/form'
-export const FORM_AUTO = 'https://airtable.com/appxtl1bFJk12XwM8/pag4GgjNx8wiIfQNU/form'
-export const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' }
+// Formulaires intégrés au site (src/components/ContactForm.jsx, envoi par api/contact.js)
+export const FORM_WEB = '/#contact'
+export const FORM_AUTO = '/automatisations#questionnaire'
 
 // Identité publique (mentions légales, CGV, données structurées)
 export const IDENTITY = {
@@ -25,6 +24,14 @@ export const IDENTITY = {
   // À vérifier avec les CGV validées
   vat: 'TVA non applicable, article 293 B du Code général des impôts.',
 }
+
+// À COMPLÉTER : photo de la fondatrice. Déposer le fichier dans public/ (carré, 640 px ou plus)
+// puis écrire son chemin, ex. '/emilie.jpg'. Tant que c'est null, les initiales s'affichent.
+export const FOUNDER_PHOTO = null
+
+// À COMPLÉTER : vrais avis clients uniquement, avec leur accord. La section apparaît dès le premier avis.
+// { name: '', activity: '', city: '', text: '', url: '' }  (url : lien vers l'avis Google, facultatif)
+export const REVIEWS = []
 
 export const NAV = [
   { label: 'Sites web', href: '/' },
@@ -62,9 +69,9 @@ export const PROFILES = [
 export const KEY_FACTS = [
   { label: 'Prestation', value: 'Création de site web sur mesure : site vitrine une page ou site multi-pages' },
   { label: 'Pour qui', value: 'Indépendants, artisans, professions libérales, PME et startups' },
-  { label: 'Prix', value: 'De 490 € à 990 €, tarif fixe annoncé dès le départ' },
+  { label: 'Prix', value: 'De 490 € à 990 €, tarif fixe annoncé dès le départ, sans acompte, TVA non applicable' },
   { label: 'Délai', value: '1 à 3 jours selon la formule' },
-  { label: 'Inclus', value: 'Design adapté au mobile, optimisation pour Google, révisions, accompagnement' },
+  { label: 'Inclus', value: 'Design adapté au mobile, optimisation pour Google, révisions, 15 jours de corrections après la mise en ligne' },
   { label: 'Démarrage', value: 'Premier échange offert de 30 minutes, sans engagement' },
   { label: 'Basée', value: 'Pays de Saint-Malo (Ille-et-Vilaine), clients partout en France' },
 ]
@@ -77,10 +84,10 @@ export const WHY = [
 ]
 
 export const STEPS = [
-  { n: '01', title: 'Découverte', text: 'Nous échangeons sur votre activité, vos objectifs et ce dont vous avez vraiment besoin.' },
-  { n: '02', title: 'Design', text: 'Nous vous proposons une direction visuelle sur mesure, alignée avec votre image.' },
-  { n: '03', title: 'Développement', text: 'Nous codons le site : rapide, adapté à tous les écrans, optimisé pour le référencement.' },
-  { n: '04', title: 'Lancement', text: 'Mise en ligne, formation rapide, et nous restons disponibles après la livraison.' },
+  { n: '01', title: 'Découverte', text: 'On échange sur votre activité, vos objectifs et ce dont vous avez vraiment besoin.' },
+  { n: '02', title: 'Design', text: 'Je vous propose une direction visuelle sur mesure, alignée avec votre image.' },
+  { n: '03', title: 'Développement', text: 'Je code le site : rapide, adapté à tous les écrans, optimisé pour le référencement.' },
+  { n: '04', title: 'Lancement', text: 'Mise en ligne, formation rapide, et je reste disponible après la livraison.' },
 ]
 
 export const PLANS = [
@@ -93,8 +100,10 @@ export const PLANS = [
       'Site vitrine une page',
       'Design adapté à tous les écrans (mobile, tablette, ordinateur)',
       "Jusqu'à 4 sections sur mesure",
+      'Téléphone et e-mail cliquables, pour vous joindre en un geste',
       '1 aller-retour de révisions',
     ],
+    note: 'Formulaire de contact à partir de la formule Pro.',
     highlight: false,
   },
   {
@@ -110,24 +119,27 @@ export const PLANS = [
       '2 allers-retours de révisions',
     ],
     highlight: true,
+    badge: 'Le plus complet pour démarrer',
   },
   {
     name: 'Signature',
     price: '990 €',
     amount: 990,
-    tagline: 'Pour un site entièrement sur mesure, sans compromis',
+    tagline: 'Pour un site entièrement sur mesure',
     features: [
-      'Site multi-pages illimité',
+      'Site multi-pages, nombre de pages fixé ensemble au devis',
+      'Formulaire de contact intégré',
       'Direction artistique 100% personnalisée',
       'Animations et micro-interactions',
       'Optimisation avancée pour être bien référencé sur Google',
-      'Révisions illimitées pendant le projet',
+      'Révisions jusqu’à votre validation, dans le cadre du devis',
       'Accompagnement après lancement',
     ],
     highlight: false,
   },
 ]
 
+// badge : « Exemple de site » pour une démonstration, « Site client » pour un vrai client livré.
 export const PROJECTS = [
   {
     url: 'https://site-food-truck-exemple.vercel.app',
@@ -137,6 +149,7 @@ export const PROJECTS = [
     alt: 'Aperçu du site du food truck La Plaque',
     image: 'laplaque',
     activity: 'Food truck',
+    badge: 'Exemple de site',
   },
   {
     url: 'https://www.emiliecaignetimmobilier.fr',
@@ -146,6 +159,7 @@ export const PROJECTS = [
     alt: 'Aperçu du site Emilie Caignet Immobilier',
     image: 'emilie',
     activity: 'Immobilier',
+    badge: 'Exemple de site',
   },
   {
     url: 'https://velora-nine-pink.vercel.app',
@@ -155,6 +169,7 @@ export const PROJECTS = [
     alt: 'Aperçu du site du restaurant Velora',
     image: 'velora',
     activity: 'Restaurant',
+    badge: 'Exemple de site',
   },
   {
     url: 'https://arbois.vercel.app',
@@ -164,6 +179,7 @@ export const PROJECTS = [
     alt: 'Aperçu du site de la menuiserie Arbois',
     image: 'arbois',
     activity: 'Menuiserie',
+    badge: 'Exemple de site',
   },
   {
     url: 'https://exemple-p-tisserie-chi.vercel.app',
@@ -173,6 +189,7 @@ export const PROJECTS = [
     alt: 'Aperçu du site de la pâtisserie Maison Valmont',
     image: 'valmont',
     activity: 'Pâtisserie',
+    badge: 'Exemple de site',
   },
   {
     url: 'https://exemple-site-paysagiste.vercel.app',
@@ -182,6 +199,7 @@ export const PROJECTS = [
     alt: 'Aperçu du site du paysagiste Terralia',
     image: 'terralia',
     activity: 'Paysagiste',
+    badge: 'Exemple de site',
   },
   {
     url: 'https://exemple-site-beaut.vercel.app',
@@ -191,6 +209,7 @@ export const PROJECTS = [
     alt: 'Aperçu du site de l\'institut de beauté Osméa',
     image: 'osmea',
     activity: 'Beauté',
+    badge: 'Exemple de site',
   },
 ]
 
@@ -201,7 +220,7 @@ export const FAQ = [
   },
   {
     q: "Combien coûte la création d'un site internet avec Agence Novara ?",
-    a: "Les tarifs sont fixes et annoncés dès le départ : 490 € pour un site vitrine une page (Essentiel), 790 € pour un site jusqu'à 5 pages (Pro) et 990 € pour un site entièrement sur mesure, sans limite de pages (Signature). Aucun frais caché.",
+    a: "Les tarifs sont fixes et annoncés dès le départ : 490 € pour un site vitrine une page (Essentiel), 790 € pour un site jusqu'à 5 pages (Pro) et 990 € pour un site entièrement sur mesure, avec un nombre de pages fixé ensemble au devis (Signature). Vous ne versez aucun acompte et la TVA n'est pas applicable : le prix affiché est le prix payé.",
   },
   {
     q: 'Mon site sera-t-il bien référencé sur Google et visible dans les IA ?',
@@ -209,7 +228,7 @@ export const FAQ = [
   },
   {
     q: 'Est-ce que je peux modifier le contenu moi-même après ?',
-    a: 'Oui. Selon vos besoins, le site peut être livré avec une interface simple vous permettant de modifier textes et images, ou nous effectuons les mises à jour à votre place, sur devis.',
+    a: 'Oui. Selon vos besoins, le site peut être livré avec une interface simple vous permettant de modifier textes et images, ou j’effectue les mises à jour à votre place, sur devis.',
   },
   {
     q: 'Proposez-vous la maintenance après la mise en ligne ?',

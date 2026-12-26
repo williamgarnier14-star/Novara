@@ -1,11 +1,5 @@
 // Textes de la page Automatisation IA
 
-export const AUTO_META = {
-  title: 'Automatisations sur mesure pour indépendants et TPE | Agence Novara',
-  description:
-    'Agence Novara analyse vos habitudes de travail et crée des automatisations sur mesure pour indépendants et TPE. Premier échange de 30 minutes offert.',
-}
-
 export const SECTORS = [
   {
     icon: 'hammer',
@@ -78,9 +72,9 @@ export const DELIVERY = [
     ],
   },
   {
-    title: 'Nous installons la solution et vous prenez la main',
+    title: 'J’installe la solution et vous prenez la main',
     paragraphs: [
-      'Après validation écrite et règlement, nous mettons la solution en service sur vos comptes. Vous recevez les outils configurés et les automatisations prévues au devis, une formation, une notice d’utilisation et un dossier technique.',
+      'Après validation écrite et règlement, je mets la solution en service sur vos comptes. Vous recevez les outils configurés et les automatisations prévues au devis, une formation, une notice d’utilisation et un dossier technique.',
       'Ce dossier documente les réglages, les connexions et les éléments nécessaires pour reprendre la solution ou la faire évoluer avec un autre prestataire.',
     ],
   },
@@ -100,7 +94,7 @@ export const AUTO_FAQ = [
   },
   {
     q: 'Faut-il changer d’outils pour automatiser ?',
-    a: 'Non. Quand vos outils actuels conviennent, nous nous appuyons dessus : supprimer une double saisie, programmer un rappel ou relier deux outils suffit souvent à alléger vos journées.',
+    a: 'Non. Quand vos outils actuels conviennent, je m’appuie dessus : supprimer une double saisie, programmer un rappel ou relier deux outils suffit souvent à alléger vos journées.',
   },
   {
     q: 'Qui garde la main sur les comptes et les données ?',
@@ -120,7 +114,7 @@ export const DELIVERY_FAQ = [
   },
   {
     q: 'Que se passe-t-il après la validation ?',
-    a: 'Après validation écrite et règlement, nous installons la solution sur vos comptes. Vous recevez une formation, une notice et un dossier technique qui permet de la reprendre ou de la faire évoluer avec un autre prestataire.',
+    a: 'Après validation écrite et règlement, j’installe la solution sur vos comptes. Vous recevez une formation, une notice et un dossier technique qui permet de la reprendre ou de la faire évoluer avec un autre prestataire.',
   },
   {
     q: 'Et si un problème apparaît après la mise en service ?',

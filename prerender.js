@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 
 const dist = path.resolve('dist')
 const ssr = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
-const { render, PAGES, SITE_URL, IDENTITY: I, PLANS, FAQ, KEY_FACTS, AUTO_FAQ, DELIVERY_FAQ, SECTORS, auditPrice, FORM_WEB, FORM_AUTO } = ssr
+const { render, PAGES, SITE_URL, IDENTITY: I, PLANS, FAQ, KEY_FACTS, AUTO_FAQ, DELIVERY_FAQ, SECTORS, auditPrice, FORM_WEB, FORM_AUTO, htmlFile } = ssr
 
 const home = `${SITE_URL}/`
 const orgId = `${home}#agence`
@@ -103,7 +103,7 @@ const graphs = {
 }
 
 for (const [key, page] of Object.entries(PAGES)) {
-  const file = path.join(dist, page.path === '/' ? 'index.html' : `${page.path.slice(1)}/index.html`)
+  const file = path.join(dist, htmlFile(page))
   const ld = graphs[key]
     ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graphs[key] }).replace(/</g, '\\u003c')}</script>`
     : ''
@@ -151,8 +151,8 @@ ${AUTO_FAQ.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 
 ## Contact
 - Site : ${home}
-- Demande de projet web (formulaire) : ${FORM_WEB}
-- Questionnaire automatisations : ${FORM_AUTO}
+- Demande de projet web (formulaire) : ${SITE_URL}${FORM_WEB}
+- Demande automatisation (formulaire) : ${SITE_URL}${FORM_AUTO}
 - E-mail : ${I.email}
 - Téléphone : ${I.phone}
 `

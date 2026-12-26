@@ -18,10 +18,19 @@ Site d'Agence Novara (React, Vite, Tailwind), prérendu page par page pour le r�
 ## Textes et réglages
 - Identité, offres web, FAQ, tarif de l'audit : `src/content.js`
 - Textes de la page automatisations : `src/content-auto.js`
-- Titres et descriptions SEO : `scripts/gen-html.js`
+- Titres et descriptions SEO : `src/meta.js`
 
 ## Fonctions serveur (Vercel)
-- Formulaires : Airtable (liens `FORM_WEB` et `FORM_AUTO` dans `src/content.js`)
+- Formulaires : `src/components/ContactForm.jsx` envoie à `api/contact.js`, qui transmet la demande par e-mail avec Resend
+- Variables d'environnement (Vercel) : `RESEND_API_KEY` (obligatoire), `CONTACT_TO` et `CONTACT_FROM` (facultatives)
+- En local, `npm run dev` n'exécute pas `api/` : tester l'envoi sur un aperçu Vercel
+
+## À compléter quand les vraies informations arrivent (`src/content.js`)
+- `REVIEWS` : avis clients. La section s'affiche dès le premier avis.
+- `FOUNDER_PHOTO` : photo de la fondatrice. Les initiales s'affichent en attendant.
+
+## Redirections
+`/tarifs`, `/contact` et `/realisations` mènent aux sections de l'accueil (`vercel.json`)
 
 ## Documentation
 - `GEO.md` : stratégie de référencement et textes pour les réseaux

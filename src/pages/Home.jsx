@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowUpRight, Check, ChevronDown, KeyRound, Server, Wrench } from 'lucide-react'
-import { STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, EXTERNAL, IDENTITY } from '../content.js'
+import { STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, IDENTITY } from '../content.js'
 import { Shell, SectionHead } from '../components/ui.jsx'
 import laplaqueThumb from '../assets/laplaque-project-thumb.webp'
 import projectThumb from '../assets/emilie-project-thumb.webp'
@@ -11,29 +11,32 @@ import terraliaThumb from '../assets/terralia-project-thumb.webp'
 import osmeaThumb from '../assets/osmea-project-thumb.webp'
 import PresentationVideo from '../components/PresentationVideo.jsx'
 import Showcase from '../components/Showcase.jsx'
+import ContactForm from '../components/ContactForm.jsx'
+import Reviews from '../components/Reviews.jsx'
+import FounderPhoto from '../components/FounderPhoto.jsx'
+import { FORMULES, UNDECIDED } from '../contact.js'
 
 const PROJECT_IMAGES = { laplaque: laplaqueThumb, emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb, terralia: terraliaThumb, osmea: osmeaThumb }
 // Vitrine sous le hero : les sites d'exemple (constante stable pour Showcase)
-const SHOWCASE = PROJECTS.map((p) => ({ url: p.url, category: p.category, name: p.name, activity: p.activity, image: PROJECT_IMAGES[p.image] }))
+const SHOWCASE = PROJECTS.map((p) => ({ url: p.url, category: p.category, name: p.name, activity: p.activity, badge: p.badge, image: PROJECT_IMAGES[p.image] }))
 
 function Hero() {
   const intro = (
     <div className="px-6 pb-12 pt-16 text-center md:pb-20 md:pt-32">
       <div className="mx-auto max-w-[880px]">
-        <div className="hero-in hero-fade inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[13px] font-medium text-slate-body">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[13px] font-medium text-slate-body">
           <span className="animate-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-blue-glow" />
           Sites web dès 490 € · livrés en 1 à 3 jours
         </div>
-        <h1 className="hero-in hero-lead mt-6 text-5xl font-bold leading-[1.05] tracking-[-0.01em] text-white md:text-7xl">
-          Plus de visibilité, <span className="hero-accent text-blue-soft">plus de clients</span>.
+        <h1 className="mt-6 text-5xl font-bold leading-[1.05] tracking-[-0.01em] text-white md:text-7xl">
+          Plus de visibilité, <span className="text-blue-soft">plus de clients</span>.
         </h1>
-        <p className="hero-in hero-sub mx-auto mt-6 max-w-[620px] text-lg leading-relaxed text-slate-body md:text-xl">
-          Des sites sur mesure, rapides et visibles sur Google, pour les indépendants et les petites entreprises.
+        <p className="mx-auto mt-6 max-w-[620px] text-lg leading-relaxed text-slate-body md:text-xl">
+          Des sites sur mesure, rapides et visibles sur Google, pour les indépendants et petites entreprises de Saint-Malo et du Pays malouin.
         </p>
-        <div className="hero-in hero-cta mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
+        <div className="mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
           <a
             href={FORM_WEB}
-            {...EXTERNAL}
             className="rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:-translate-y-px hover:bg-blue-deep"
             style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
           >
@@ -46,11 +49,15 @@ function Hero() {
             Voir les tarifs
           </a>
         </div>
-        <p className="hero-in hero-note mt-4 text-[13px] text-slate-body">Formulaire de 3 minutes, s’ouvre dans un nouvel onglet.</p>
+        <ul className="mx-auto mt-7 flex w-fit max-w-[820px] flex-col items-start justify-center text-left gap-x-6 gap-y-2 text-[14.5px] font-medium text-white/90 md:flex-row">
+          {['Sans acompte — vous payez à la livraison', '15 jours de corrections offertes', 'Site et hébergement à votre nom'].map((t) => (
+            <li key={t} className="flex items-center gap-2"><Check size={16} className="flex-none text-blue-soft" /> {t}</li>
+          ))}
+        </ul>
         <a
           href="#realisations"
           aria-label="Découvrir"
-          className="hero-in hero-note mt-10 inline-flex flex-col items-center gap-2 text-[13px] font-medium text-slate-body transition-colors duration-200 hover:text-white"
+          className="mt-10 inline-flex flex-col items-center gap-2 text-[13px] font-medium text-slate-body transition-colors duration-200 hover:text-white"
         >
           Découvrir
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15">
@@ -72,10 +79,7 @@ function About() {
   return (
     <section id="qui" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 pb-4 pt-10 md:pt-12" aria-labelledby="qui-titre">
       <div className={`fade-up grid items-center gap-8 rounded-3xl glow-card p-8 md:grid-cols-[180px_1fr] md:gap-12 md:p-12`}>
-        <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-navy-800 to-navy-900 md:h-[180px] md:w-[180px]" style={{ boxShadow: '0 14px 48px -14px rgba(2,6,23,0.85)' }}>
-          {/* Remplacer par une photo d'Émilie : src/assets/emilie.jpg */}
-          <span className="font-display text-4xl font-semibold text-blue-soft md:text-5xl" aria-hidden="true">ÉC</span>
-        </div>
+        <FounderPhoto className="mx-auto h-32 w-32 md:h-[180px] md:w-[180px]" initialsClass="text-4xl md:text-5xl" style={{ boxShadow: '0 14px 48px -14px rgba(2,6,23,0.85)' }} />
         <div className="text-center md:text-left">
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-blue-soft">Derrière Agence Novara</p>
           <h2 id="qui-titre" className="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">{IDENTITY.owner}, fondatrice</h2>
@@ -94,7 +98,7 @@ function About() {
 // Conditions : propriété, hébergement, maintenance (voir aussi les CGV, article 7 et 8)
 const TERMS = [
   { icon: KeyRound, title: 'Le site vous appartient', text: 'Après paiement, tout est à vous : le site, ses textes, ses images et votre nom de domaine. Vous restez libre de changer de prestataire.' },
-  { icon: Server, title: 'Hébergé à votre nom', text: 'L’hébergement et le nom de domaine sont ouverts à votre nom. Nous nous occupons de la mise en place, vous réglez directement les éventuels frais, sans intermédiaire.' },
+  { icon: Server, title: 'Hébergé à votre nom', text: 'L’hébergement et le nom de domaine sont ouverts à votre nom. Je m’occupe de la mise en place, vous réglez directement les éventuels frais, sans intermédiaire.' },
   { icon: Wrench, title: 'Maintenance à la demande', text: 'Les corrections sont offertes pendant 15 jours après la mise en ligne. Ensuite, chaque modification fait l’objet d’un devis, seulement quand vous en avez besoin.' },
 ]
 
@@ -111,27 +115,22 @@ function Terms() {
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-center text-[13px] text-slate-body">Détails dans nos <a href="/cgv" className="underline decoration-white/30 underline-offset-2 hover:text-white">conditions générales de vente</a>.</p>
+      <p className="mt-6 text-center text-[13px] text-slate-body">Détails dans les <a href="/cgv" className="underline decoration-white/30 underline-offset-2 hover:text-white">conditions générales de vente</a>.</p>
     </section>
   )
 }
 
-function Contact() {
+function Contact({ formule, onFormule }) {
   return (
-    <section id="contact" className="mx-auto max-w-[720px] scroll-mt-24 px-6 py-24 text-center md:py-32">
-      <div className="fade-up rounded-3xl glow-card p-12 md:p-16">
-        <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">Prêt à avoir un site qui vous ressemble ?</h2>
-        <p className="mx-auto mt-4 max-w-lg text-[15.5px] text-slate-body">
-          Décrivez votre projet en quelques minutes. Nous vous recontactons pour un premier échange de 30 minutes, offert et sans engagement.
-        </p>
-        <a
-          href={FORM_WEB}
-          {...EXTERNAL}
-          className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:-translate-y-px hover:bg-blue-deep"
-          style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
-        >
-          Démarrer mon projet <ArrowUpRight size={17} />
-        </a>
+    <section id="contact" className="mx-auto max-w-[780px] scroll-mt-28 px-4 py-16 sm:px-6 md:scroll-mt-20 md:py-24">
+      <div className="relative rounded-3xl glow-card px-5 py-9 sm:p-10 md:p-14">
+        <div className="text-center">
+          <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">Prêt à avoir un site qui vous ressemble ?</h2>
+          <p className="mx-auto mt-4 max-w-lg text-[15.5px] leading-relaxed text-slate-body">
+            Quelques mots suffisent. Je vous recontacte pour un premier échange de 30 minutes, offert et sans engagement.
+          </p>
+        </div>
+        <ContactForm formule={formule} onFormule={onFormule} />
       </div>
     </section>
   )
@@ -156,19 +155,22 @@ function Process() {
   )
 }
 
-function Pricing() {
+function Pricing({ onChoose }) {
   return (
     <section id="tarifs" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-16 md:py-24">
       <SectionHead eyebrow="Tarifs" title="Un prix clair, sans surprise" />
+      <p className="mx-auto mt-4 max-w-xl text-center text-[15.5px] leading-relaxed text-slate-body">
+        <strong className="font-semibold text-white">Sans acompte</strong>, vous payez à la livraison. TVA non applicable (article 293 B du CGI) : le prix affiché est le prix payé.
+      </p>
       <div className="mt-14 grid gap-6 md:grid-cols-3">
         {PLANS.map((p, i) => (
           <div
             key={p.name}
             className={`fade-up fade-up-${i + 1} relative flex flex-col rounded-2xl border p-8 glow-card ${p.highlight ? 'glow-card-strong' : ''}`}
           >
-            {p.highlight && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-blue-glow px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
-                Le plus choisi
+            {p.badge && (
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-blue-glow px-3.5 py-1 text-[12.5px] font-semibold text-white">
+                {p.badge}
               </span>
             )}
             <h3 className="text-lg font-bold text-white">{p.name}</h3>
@@ -182,9 +184,10 @@ function Pricing() {
                 </li>
               ))}
             </ul>
+            {p.note && <p className="mt-5 text-[13px] leading-relaxed text-slate-body">{p.note}</p>}
             <a
-              href={FORM_WEB}
-              {...EXTERNAL}
+              href={`/?formule=${encodeURIComponent(p.name)}#contact`}
+              onClick={(e) => onChoose(e, p.name)}
               className={`mt-8 rounded-xl px-6 py-3 text-center text-sm font-semibold transition-all duration-200 ${p.highlight ? 'bg-blue-glow text-white hover:bg-blue-deep' : 'border-2 border-white/15 text-white hover:border-white/30 hover:bg-white/[0.03]'}`}
             >
               <span className="inline-flex items-center justify-center gap-1.5">Choisir {p.name} <ArrowUpRight size={15} /></span>
@@ -239,16 +242,34 @@ function Faq() {
 }
 
 export default function Home() {
+  const [formule, setFormule] = useState(UNDECIDED)
+
+  // Lien direct, ex. /?formule=Pro#contact
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get('formule')
+    const found = asked && FORMULES.find((f) => f.value.toLowerCase() === asked.toLowerCase())
+    if (found) setFormule(found.value)
+  }, [])
+
+  // « Choisir Pro » : formule présélectionnée, sans recharger la page
+  function choose(e, name) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    setFormule(name)
+    document.getElementById('contact').scrollIntoView()
+  }
+
   return (
     <Shell current="/">
       <Hero />
       <Process />
-      <Pricing />
+      <Pricing onChoose={choose} />
       <Terms />
+      <Reviews />
       <Faq />
       <Video />
       <About />
-      <Contact />
+      <Contact formule={formule} onFormule={setFormule} />
     </Shell>
   )
 }

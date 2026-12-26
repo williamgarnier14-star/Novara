@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Menu, Star, X } from 'lucide-react'
-import { NAV, FOOTER_LINKS, IDENTITY, FORM_WEB, EXTERNAL } from '../content.js'
+import { ArrowUpRight, Menu, Phone, X } from 'lucide-react'
+import { NAV, FOOTER_LINKS, IDENTITY, FORM_WEB } from '../content.js'
 
 export function Background() {
   return (
@@ -14,22 +14,23 @@ export function Background() {
   )
 }
 
-const FADE = '.fade-up, .fade-up-1, .fade-up-2, .fade-up-3, .fade-up-4'
+// Les blocs sous l'écran glissent légèrement à leur arrivée. Le contenu, lui, est toujours
+// visible : sans JavaScript, avant son chargement et lors d'un saut vers une ancre.
 export function RevealOnScroll() {
   useEffect(() => {
     document.documentElement.classList.remove('no-js')
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in-view')
-            io.unobserve(e.target)
-          }
-        })
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
-    )
-    document.querySelectorAll(FADE).forEach((el) => io.observe(el))
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return
+        e.target.classList.remove('reveal-wait')
+        io.unobserve(e.target)
+      })
+    })
+    document.querySelectorAll('.fade-up').forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return
+      el.classList.add('reveal-wait')
+      io.observe(el)
+    })
     return () => io.disconnect()
   }, [])
   return null
@@ -87,15 +88,14 @@ export function pageNav(current) {
 }
 
 export function Header({ current = '/', cta = { label: 'Démarrer mon projet', short: 'Démarrer', href: FORM_WEB } }) {
-  const ext = cta.href.startsWith('http') ? EXTERNAL : {}
   const [open, setOpen] = useState(false)
   const isCurrent = (href) => href === current
   const links = pageNav(current)
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-navy-950/70 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-2.5 lg:gap-6 lg:px-6 lg:py-5">
-        <a href="/" aria-label="Agence Novara, accueil"><Logo compact className="text-[15px] lg:text-lg" /></a>
-        <nav className="hidden gap-5 whitespace-nowrap text-sm font-medium text-slate-body lg:flex xl:gap-7" aria-label="Navigation principale">
+      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-2.5 max-[359px]:gap-1 max-[359px]:px-3 lg:gap-6 lg:px-6 lg:py-5">
+        <a href="/" aria-label="Agence Novara, accueil"><Logo compact className="text-[15px] max-[359px]:text-[12px] lg:text-lg" /></a>
+        <nav className="hidden gap-5 whitespace-nowrap text-sm font-medium text-slate-body lg:flex xl:gap-6" aria-label="Navigation principale">
           {links.map((l) => (
             <a
               key={l.label}
@@ -107,9 +107,11 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
             </a>
           ))}
         </nav>
+        <a href={`tel:${IDENTITY.phoneIntl}`} aria-label={`Appeler le ${IDENTITY.phone}`} className="hidden min-h-11 flex-none items-center gap-2 whitespace-nowrap text-sm font-semibold text-white transition-colors duration-200 hover:text-blue-soft lg:inline-flex">
+          <Phone size={16} /> <span className="hidden min-[1120px]:inline">{IDENTITY.phone}</span>
+        </a>
         <a
           href={cta.href}
-          {...ext}
           className="hidden flex-none items-center gap-1.5 whitespace-nowrap rounded-full bg-blue-glow px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 active:scale-[0.97] hover:bg-blue-deep lg:inline-flex"
         >
           <span className="xl:hidden">{cta.short || cta.label}</span>
@@ -118,19 +120,18 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
         <div className="flex items-center gap-2 lg:hidden">
           <a
             href={cta.href}
-            {...ext}
-            className="rounded-full bg-blue-glow px-3.5 py-1.5 text-[13px] font-semibold text-white transition-colors duration-200 active:scale-[0.97] hover:bg-blue-deep"
+              className="inline-flex min-h-11 items-center rounded-full bg-blue-glow px-4 text-[13.5px] font-semibold text-white transition-colors duration-200 active:scale-[0.97] hover:bg-blue-deep"
           >
             {cta.short || cta.label}
           </a>
-          <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open} className="flex h-10 w-10 items-center justify-center text-white">
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open} className="flex h-11 w-11 items-center justify-center text-white">
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
       {/* Onglets mobiles : passer d'une offre à l'autre, toujours visibles en haut */}
-      <div className="mx-auto max-w-[1180px] px-5 pb-2.5 lg:hidden">
-        <nav className="grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-0.5" aria-label="Nos offres">
+      <div className="mx-auto flex max-w-[1180px] items-stretch gap-2 px-5 pb-2.5 max-[359px]:px-3 lg:hidden">
+        <nav className="grid flex-1 grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-0.5" aria-label="Offres">
           {[
             { label: 'Site web', href: '/' },
             { label: 'Automatisation', href: '/automatisations' },
@@ -141,7 +142,7 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
                 key={t.href}
                 href={t.href}
                 aria-current={active ? 'page' : undefined}
-                className={`rounded-[10px] py-1.5 text-center text-[13px] font-semibold transition-colors duration-200 ${active ? 'bg-blue-glow text-white' : 'text-slate-body hover:text-white'}`}
+                className={`flex min-h-10 items-center justify-center rounded-[10px] text-center text-[13px] font-semibold transition-colors duration-200 ${active ? 'bg-blue-glow text-white' : 'text-slate-body hover:text-white'}`}
                 style={active ? { boxShadow: '0 14px 26px -14px rgba(2,6,23,0.85)' } : undefined}
               >
                 {t.label}
@@ -149,6 +150,9 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
             )
           })}
         </nav>
+        <a href={`tel:${IDENTITY.phoneIntl}`} aria-label={`Appeler le ${IDENTITY.phone}`} className="inline-flex flex-none items-center gap-1.5 rounded-xl border border-blue-soft/60 px-3 text-[13px] font-semibold text-white">
+          <Phone size={15} /> Appeler
+        </a>
       </div>
       {open && (
         <div className="border-b border-white/[0.06] bg-navy-900 lg:hidden">
@@ -164,7 +168,7 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
                 {l.label}
               </a>
             ))}
-            <a href={cta.href} {...ext} onClick={() => setOpen(false)} className="my-4 rounded-xl bg-blue-glow px-5 py-3 text-center text-sm font-semibold text-white">
+            <a href={cta.href} onClick={() => setOpen(false)} className="my-4 rounded-xl bg-blue-glow px-5 py-3 text-center text-sm font-semibold text-white">
               {cta.label}
             </a>
           </nav>
@@ -209,18 +213,6 @@ export function SectionHead({ eyebrow, title, className = '', id }) {
   )
 }
 
-export function Stars({ rating, size = 16 }) {
-  return (
-    <div className="flex gap-0.5 text-blue-soft">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} size={size} fill={i < rating ? 'currentColor' : 'none'} className={i < rating ? '' : 'text-white/20'} />
-      ))}
-    </div>
-  )
-}
-
-export const inputCls =
-  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-body/70 focus:border-blue-glow focus:outline-none'
 export const card = 'rounded-2xl glow-card'
 
 export function Shell({ current, cta, children }) {

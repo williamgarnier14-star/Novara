@@ -5,7 +5,29 @@
   "headers": [
     {
       "source": "/llms.txt",
-      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/tarifs{/}?",
+      "destination": "/#tarifs",
+      "permanent": false
+    },
+    {
+      "source": "/contact{/}?",
+      "destination": "/#contact",
+      "permanent": false
+    },
+    {
+      "source": "/realisations{/}?",
+      "destination": "/#realisations",
+      "permanent": false
     }
   ]
 }

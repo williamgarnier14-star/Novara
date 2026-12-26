@@ -5,9 +5,10 @@ import {
 import { useState } from 'react'
 import { Shell, SectionHead, card } from '../components/ui.jsx'
 import PresentationVideo from '../components/PresentationVideo.jsx'
+import ContactForm from '../components/ContactForm.jsx'
 import AutomationDemo from '../components/AutomationDemo.jsx'
 import { AuditSoloPrice, AuditDeduction } from '../components/AuditPrice.jsx'
-import { IDENTITY, FORM_AUTO, EXTERNAL } from '../content.js'
+import { IDENTITY, FORM_AUTO } from '../content.js'
 import { SECTORS, CASE_STUDY, OPPORTUNITIES, AUTO_FAQ, DELIVERY_FAQ } from '../content-auto.js'
 
 const ICONS = {
@@ -21,7 +22,6 @@ function PrimaryCta({ className = '' }) {
   return (
     <a
       href={FORM_AUTO}
-      {...EXTERNAL}
       className={`inline-flex items-center justify-center gap-2 rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:-translate-y-px hover:bg-blue-deep ${className}`}
       style={{ boxShadow: '0 14px 32px -14px rgba(2,6,23,0.85)' }}
     >
@@ -47,7 +47,7 @@ function Hero() {
         <div className="fade-up fade-up-3 mt-7 flex flex-col items-center gap-3 md:mt-9">
           <PrimaryCta />
           <p className="max-w-md text-[13.5px] leading-relaxed text-slate-body">
-            Rendez-vous de 30 minutes en visio, offert et sans engagement. Questionnaire de 3 minutes.
+            Rendez-vous de 30 minutes en visio, offert et sans engagement.
           </p>
         </div>
         <PresentationVideo className="fade-up fade-up-4 mt-12" src="/presentation-automatisations.mp4" poster="/presentation-automatisations-poster.jpg" duration="0:24" label="Voir la présentation" />
@@ -136,7 +136,7 @@ function Audit() {
     <section id="audit" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-16 md:py-24" aria-labelledby="audit-titre">
       <SectionHead eyebrow="L’audit" title="Un audit adapté à votre organisation" id="audit-titre" />
       <p className="fade-up fade-up-2 mx-auto mt-5 max-w-[60ch] text-center text-[15.5px] leading-relaxed text-slate-body">
-        Besoin précis ? Nous vous proposons directement un devis. Vous cherchez par où commencer ? L’audit repère les actions les plus utiles.
+        Besoin précis ? Je vous propose directement un devis. Vous cherchez par où commencer ? L’audit repère les actions les plus utiles.
       </p>
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         <div className={`fade-up fade-up-1 ${card} p-8`}>
@@ -145,7 +145,7 @@ function Audit() {
             <h3 className="text-lg font-bold text-white">Vous travaillez seul</h3>
           </div>
           <p className="mt-4 text-[15px] leading-relaxed text-slate-body">
-            Nous convenons des tâches et des outils à examiner. L’audit comprend un entretien individuel d’environ 1 h 30. Nous reprenons ensemble les étapes de votre travail pour repérer les blocages, les doubles saisies et les tâches répétitives.
+            Nous convenons ensemble des tâches et des outils à examiner. L’audit comprend un entretien individuel d’environ 1 h 30. Nous reprenons ensemble les étapes de votre travail pour repérer les blocages, les doubles saisies et les tâches répétitives.
           </p>
         </div>
         <div className={`fade-up fade-up-2 ${card} p-8`}>
@@ -154,7 +154,7 @@ function Audit() {
             <h3 className="text-lg font-bold text-white">Vous travaillez en petite équipe ou en TPE</h3>
           </div>
           <p className="mt-4 text-[15px] leading-relaxed text-slate-body">
-            Nous définissons un forfait sur devis selon les services concernés et le nombre de personnes à rencontrer dans chacun d’eux. Le devis précise le périmètre, les entretiens, les livrables et le délai.
+            Je définis un forfait sur devis selon les services concernés et le nombre de personnes à rencontrer dans chacun d’eux. Le devis précise le périmètre, les entretiens, les livrables et le délai.
           </p>
         </div>
       </div>
@@ -240,7 +240,7 @@ function Pricing() {
         <div>
           <h3 className="text-lg font-bold text-white">Vos comptes restent sous votre contrôle</h3>
           <p className="mt-3 text-[15px] leading-relaxed text-slate-body">
-            Les comptes d’hébergement, d’automatisation et d’intelligence artificielle nécessaires à la prestation sont ouverts à votre nom ou à celui de votre entreprise. Vous gardez les accès administrateur et payez directement vos éventuels abonnements aux outils. Si vous souhaitez une intervention d’Agence Novara, vous pouvez nous accorder un accès délégué et le retirer ensuite.
+            Les comptes d’hébergement, d’automatisation et d’intelligence artificielle nécessaires à la prestation sont ouverts à votre nom ou à celui de votre entreprise. Vous gardez les accès administrateur et payez directement vos éventuels abonnements aux outils. Si vous souhaitez une intervention d’Agence Novara, vous pouvez m’accorder un accès délégué et le retirer ensuite.
           </p>
           <p className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium text-blue-soft"><KeyRound size={15} /> Accès administrateur toujours à votre nom</p>
         </div>
@@ -252,26 +252,15 @@ function Pricing() {
 function Questionnaire() {
   return (
     <section id="questionnaire" className="mx-auto max-w-[780px] scroll-mt-24 px-6 py-16 md:py-24" aria-labelledby="questionnaire-titre">
-      <div className="rounded-3xl glow-card p-7 md:p-12">
+      <div className="relative rounded-3xl glow-card px-5 py-9 sm:p-10 md:p-12">
         <div className="text-center">
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-glow/15 text-blue-soft"><MessagesSquare size={22} /></span>
           <h2 id="questionnaire-titre" className="mt-5 text-3xl font-bold tracking-tight text-white md:text-4xl">Qu’aimeriez-vous simplifier dans votre quotidien ?</h2>
           <p className="mx-auto mt-4 max-w-lg text-[15.5px] leading-relaxed text-slate-body">
-            Prenez quelques minutes pour nous décrire votre activité et ce qui vous prend du temps. Vos réponses nous aideront à préparer notre premier échange.
+            Décrivez en quelques mots votre activité et ce qui vous prend du temps. Je vous recontacte pour un premier échange de 30 minutes, offert et sans engagement.
           </p>
         </div>
-        <ul className="mx-auto mt-8 flex max-w-md flex-col gap-2.5 text-left text-[14.5px] text-slate-body">
-          {['Votre activité et votre organisation', 'Une tâche qui revient souvent et ce qui vous prend du temps', 'Les outils que vous utilisez aujourd’hui'].map((t) => (
-            <li key={t} className="flex items-start gap-2.5"><span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-blue-glow" />{t}</li>
-          ))}
-        </ul>
-        <div className="mt-10 flex flex-col items-center gap-4 text-center">
-          <PrimaryCta />
-          <p className="max-w-md text-[12.5px] leading-relaxed text-slate-body">
-            Le questionnaire s’ouvre dans un nouvel onglet. Vos réponses servent à préparer notre premier échange ; la commande se fait uniquement par acceptation d’un devis.{' '}
-            <a href="/confidentialite" className="text-blue-soft underline underline-offset-2 hover:text-white">Politique de confidentialité</a>
-          </p>
-        </div>
+        <ContactForm sujet="automatisation" />
       </div>
     </section>
   )

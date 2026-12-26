@@ -41,7 +41,7 @@ export default function Showcase({ projects }) {
         const a = Math.min(1, Math.abs(d))
         if (Math.abs(c - mid) < bestDist) { bestDist = Math.abs(c - mid); best = i }
         if (!reduce) {
-          card.style.transform = `perspective(1600px) rotateY(${(-d * 16).toFixed(2)}deg) scale(${(1 - a * 0.12).toFixed(3)})`
+          card.firstElementChild.style.transform = `perspective(1600px) rotateY(${(-d * 16).toFixed(2)}deg) scale(${(1 - a * 0.12).toFixed(3)})`
           card.style.setProperty('--shine', `${(50 + d * 40).toFixed(1)}%`)
         }
         card.style.opacity = (1 - a * 0.5).toFixed(3)
@@ -75,10 +75,10 @@ export default function Showcase({ projects }) {
     }
     on(window, 'resize', schedule, { passive: true })
 
-    // Entrée : une seule fois, quand la vitrine arrive à l'écran
+    // La rotation démarre peu après l'arrivée de la vitrine à l'écran
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting
-      if (e.isIntersecting) { section.classList.add('is-in'); lastAction = performance.now() - RESUME_AFTER + 1800 }
+      if (e.isIntersecting) { lastAction = performance.now() - RESUME_AFTER + 1800 }
     }, { threshold: 0.25 })
     io.observe(section)
     cleanups.push(() => io.disconnect())
@@ -105,8 +105,8 @@ export default function Showcase({ projects }) {
 
   const arrow = 'sc-arrow flex h-11 w-11 flex-none items-center justify-center rounded-full border border-white/15 text-white transition-colors duration-200 hover:border-blue-glow hover:bg-blue-glow active:scale-[0.96]'
   return (
-    <section id="realisations" ref={sectionRef} className="sc relative scroll-mt-36 pb-16 md:scroll-mt-28 md:pb-24" aria-roledescription="carrousel" aria-label="Exemples de sites créés par Agence Novara">
-      <SectionHead title="Exemples de réalisations" />
+    <section id="realisations" ref={sectionRef} className="sc relative scroll-mt-36 pb-16 md:scroll-mt-28 md:pb-24" aria-roledescription="carrousel" aria-label="Exemples de sites">
+      <SectionHead title="Exemples de sites que je peux créer pour votre métier" className="mx-auto max-w-[760px] px-5" />
       {/* Métiers : un clic amène le site correspondant au centre */}
       <div className="mx-auto mb-4 mt-7 flex max-w-[1080px] flex-wrap justify-center gap-2 px-5 md:mt-9 md:gap-2.5" role="group" aria-label="Choisir un métier">
         {projects.map((p, i) => (
@@ -115,7 +115,7 @@ export default function Showcase({ projects }) {
             type="button"
             onClick={() => goRef.current(i)}
             aria-pressed={i === active}
-            className={`rounded-full border px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200 md:px-5 md:text-sm ${i === active ? 'border-blue-glow bg-blue-glow text-white' : 'border-white/15 bg-white/[0.04] text-slate-body hover:border-white/30 hover:text-white'}`}
+            className={`min-h-11 rounded-full border px-4 text-[13.5px] font-semibold transition-colors duration-200 md:px-5 md:text-sm ${i === active ? 'border-blue-glow bg-blue-glow text-white' : 'border-white/15 bg-white/[0.04] text-slate-body hover:border-white/30 hover:text-white'}`}
           >
             {p.activity}
           </button>
@@ -132,14 +132,14 @@ export default function Showcase({ projects }) {
             rel="noopener noreferrer"
             onClick={(e) => onCardClick(e, i)}
             className="sc-card"
-            aria-label={`${p.name}, ${p.category} : voir le site (nouvel onglet)`}
+            aria-label={`${p.badge} : ${p.name}, ${p.category}, voir le site (nouvel onglet)`}
             aria-current={i === active ? 'true' : undefined}
-            style={{ '--i': i }}
           >
             <div className="sc-inner glow-card rounded-2xl">
               <div className="sc-shot">
                 <img src={p.image} alt="" width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
                 <span className="sc-shine" aria-hidden="true" />
+                <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-navy-950/90 px-3 py-1 text-[12.5px] font-semibold text-white">{p.badge}</span>
               </div>
               <div className="flex items-center justify-between gap-4 px-5 py-4 md:px-6">
                 <div className="min-w-0 text-left">

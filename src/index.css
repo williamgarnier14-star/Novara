@@ -30,29 +30,16 @@ body {
   animation: dotPulse 1.6s ease-in-out infinite;
 }
 
-.fade-up {
-  opacity: 0;
-  transform: translateX(-56px);
-  transition: opacity 0.85s var(--ease-soft), transform 0.85s var(--ease-soft);
-}
-.fade-up.in-view {
-  opacity: 1;
-  transform: none;
-}
-.fade-up-1 { transition-delay: 0.07s; }
-.fade-up-2 { transition-delay: 0.13s; }
-.fade-up-3 { transition-delay: 0.18s; }
-.fade-up-4 { transition-delay: 0.22s; }
-
-/* Sans JavaScript (robots, IA) : tout reste visible */
-.no-js .fade-up { opacity: 1; transform: none; }
+/* Glissement léger des blocs sous l'écran ; jamais d'opacité : le contenu reste toujours lisible */
+.fade-up { transition: transform 0.6s var(--ease-soft); }
+.fade-up.reveal-wait { transform: translateY(18px); }
+.fade-up-1 { transition-delay: 0.05s; }
+.fade-up-2 { transition-delay: 0.09s; }
+.fade-up-3 { transition-delay: 0.13s; }
+.fade-up-4 { transition-delay: 0.16s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-up, .fade-up-1, .fade-up-2, .fade-up-3, .fade-up-4 {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  .fade-up, .fade-up.reveal-wait { transform: none; transition: none; }
   .animate-breathe, .animate-dot-pulse { animation: none; }
   *, :before, :after {
     transition-duration: 0.01ms !important;
@@ -98,35 +85,20 @@ p, li, dd { text-wrap: pretty; }
 html { scrollbar-color: #2a3a63 #060912; }
 a:focus-visible, button:focus-visible { outline: 2px solid #6E8FE8; outline-offset: 3px; }
 
-/* ===== Entrée du haut de page : un seul geste ===== */
-@keyframes heroRise { from { opacity: 0; transform: translateY(var(--rise, 12px)); } to { opacity: 1; transform: none; } }
-@keyframes heroFade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes accentReveal { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
-.hero-in { animation: heroRise 0.8s var(--ease-soft) both; }
-.hero-fade { animation: heroFade 0.6s ease-out both; }
-.hero-lead { --rise: 26px; animation-duration: 0.9s; }
-.hero-accent { display: inline-block; animation: accentReveal 0.8s var(--ease-soft) 0.25s both; }
-.hero-sub { --rise: 14px; animation-delay: 0.22s; }
-.hero-cta { --rise: 10px; animation-delay: 0.34s; }
-.hero-note { animation-name: heroFade; animation-duration: 0.6s; animation-delay: 0.5s; }
-
 /* Motif N : les rayures se dessinent une fois */
 .n-motif path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawN 2.4s var(--ease-soft) 0.15s forwards; }
 .n-motif path + path { animation-delay: 0.55s; }
 @keyframes drawN { to { stroke-dashoffset: 0; } }
 
 /* Trait des titres : les trois lignes poussent depuis le bas */
-.stripes i { transform: scaleY(0.2); transform-origin: bottom; transition: transform 0.6s var(--ease-soft); }
-.stripes.in-view i { transform: none; }
-.stripes.in-view i:nth-child(2) { transition-delay: 0.06s; }
-.stripes.in-view i:nth-child(3) { transition-delay: 0.1s; }
-.no-js .stripes i { transform: none; }
+.stripes i { transform-origin: bottom; transition: transform 0.6s var(--ease-soft); }
+.stripes.reveal-wait i { transform: scaleY(0.2); }
+.stripes i:nth-child(2) { transition-delay: 0.06s; }
+.stripes i:nth-child(3) { transition-delay: 0.1s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-in, .hero-accent { animation: heroFade 0.01ms both; }
   .n-motif path { animation: none; stroke-dashoffset: 0; }
-  .stripes i { transform: none; transition: none; }
-  .fade-up { filter: none; }
+  .stripes i, .stripes.reveal-wait i { transform: none; transition: none; }
 }
 
 /* ---------- Vitrine des sites (src/components/Showcase.jsx) ---------- */
@@ -140,11 +112,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid #6E8FE8; outline-offs
 @media (min-width: 768px) { .sc-rail { --card-w: min(64vw, 780px); } }
 .sc-card {
   flex: 0 0 var(--card-w); scroll-snap-align: center; display: block; margin-inline: -2%;
-  transform-origin: center; will-change: transform, opacity; -webkit-tap-highlight-color: transparent;
+  will-change: opacity; -webkit-tap-highlight-color: transparent;
   outline-offset: 6px;
 }
 .sc-card[aria-current] { z-index: 2; position: relative; }
-.sc-inner { overflow: hidden; }
+.sc-card:first-child { margin-left: 0; }
+.sc-card:last-child { margin-right: 0; }
+.sc-inner { overflow: hidden; will-change: transform; }
 .sc-shot { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
 .sc-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; -webkit-user-drag: none; user-select: none; }
 .sc-shine {
@@ -158,11 +132,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #6E8FE8; outline-offs
 .sc-dot::after { content: ""; position: absolute; inset: -10px; }
 .sc-dot { position: relative; }
 
-/* Entrée : les sites glissent depuis la droite, une seule fois */
-.sc .sc-inner { opacity: 0; transform: translate3d(80px, 0, 0); transition: opacity 0.7s var(--ease-soft), transform 0.9s var(--ease-soft); transition-delay: calc(var(--i) * 90ms); }
-.sc.is-in .sc-inner, .no-js .sc .sc-inner { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .sc .sc-inner { opacity: 1; transform: none; transition: none; }
   .sc-rail { scroll-behavior: auto; }
 }
 

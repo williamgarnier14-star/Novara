@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
+import { META, htmlFile } from './src/meta.js'
 
-const pages = ['index.html', 'automatisations', 'a-propos', 'mentions-legales', 'confidentialite', 'cgv']
 
 export default defineConfig({
   plugins: [react()],
@@ -12,7 +12,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: Object.fromEntries(
-        pages.map((p) => [p === 'index.html' ? 'home' : p, resolve(__dirname, p === 'index.html' ? p : `${p}/index.html`)]),
+        Object.entries(META).map(([key, m]) => [key, resolve(__dirname, htmlFile(m))]),
       ),
     },
   },
