@@ -5,6 +5,7 @@ export const SITE_URL = 'https://www.agencenovara.fr'
 
 // Formulaires intégrés au site (src/components/ContactForm.jsx, envoi par api/contact.js)
 export const FORM_WEB = '/#contact'
+export const QUESTIONNAIRE = '/questionnaire'
 export const FORM_AUTO = '/automatisations#questionnaire'
 
 // Identité publique (mentions légales, CGV, données structurées)

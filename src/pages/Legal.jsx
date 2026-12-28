@@ -63,7 +63,7 @@ export function Confidentialite() {
     <LegalPage
       current="/confidentialite"
       title="Politique de confidentialité"
-      updated="26 décembre 2026"
+      updated="28 décembre 2026"
       intro={`${I.brand} attache une grande importance à la protection de vos données. Cette page explique quelles informations sont collectées, pourquoi, et comment exercer vos droits.`}
     >
       <S title="Responsable du traitement">
@@ -72,6 +72,7 @@ export function Confidentialite() {
       <S title="Données collectées">
         <ul>
           <li><strong>Formulaire « Projet web »</strong> : prénom et nom, activité, téléphone, e-mail, formule souhaitée, message (facultatif).</li>
+          <li><strong>Questionnaire « Quel site vous faut-il ? »</strong> : vos réponses écrites sur votre activité, votre projet de site, votre budget et vos coordonnées. Tant que vous n’avez pas terminé, elles restent dans votre navigateur et disparaissent à la fermeture de l’onglet.</li>
           <li><strong>Formulaire « Automatisation IA »</strong> : prénom et nom, activité, téléphone, e-mail, message (facultatif).</li>
           <li><strong>Audit</strong> : notes d’entretien et, uniquement avec votre accord préalable, enregistrement audio de l’entretien.</li>
         </ul>

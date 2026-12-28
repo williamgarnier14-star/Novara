@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Check, ChevronDown, KeyRound, Server, Wrench } from 'lucide-react'
-import { STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, IDENTITY } from '../content.js'
+import { STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, QUESTIONNAIRE, IDENTITY } from '../content.js'
 import { Shell, SectionHead } from '../components/ui.jsx'
 import laplaqueThumb from '../assets/laplaque-project-thumb.webp'
 import projectThumb from '../assets/emilie-project-thumb.webp'
@@ -49,7 +49,10 @@ function Hero() {
             Voir les tarifs
           </a>
         </div>
-        <ul className="mx-auto mt-7 flex w-fit max-w-[820px] flex-col items-start justify-center text-left gap-x-6 gap-y-2 text-[14.5px] font-medium text-white/90 md:flex-row">
+        <a href={QUESTIONNAIRE} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[15.5px] font-semibold text-white underline decoration-blue-soft/70 underline-offset-4 transition-colors duration-200 hover:text-blue-soft">
+          Je ne sais pas quelle formule choisir
+        </a>
+        <ul className="mx-auto mt-5 flex w-fit max-w-[820px] flex-col items-start justify-center text-left gap-x-6 gap-y-2 text-[14.5px] font-medium text-white/90 md:flex-row">
           {['Sans acompte — vous payez à la livraison', '15 jours de corrections offertes', 'Site et hébergement à votre nom'].map((t) => (
             <li key={t} className="flex items-center gap-2"><Check size={16} className="flex-none text-blue-soft" /> {t}</li>
           ))}
@@ -195,6 +198,11 @@ function Pricing({ onChoose }) {
           </div>
         ))}
       </div>
+      <p className="mx-auto mt-10 max-w-2xl text-center text-[16px] leading-relaxed text-slate-body">
+        Vous hésitez entre les formules ?{' '}
+        <a href={QUESTIONNAIRE} className="font-semibold text-white underline decoration-blue-soft/70 underline-offset-4 hover:text-blue-soft">Répondez à notre questionnaire</a>
+        , nous vous indiquerons celle qui vous convient.
+      </p>
     </section>
   )
 }

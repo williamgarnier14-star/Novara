@@ -19,6 +19,12 @@ export const META = {
     description: 'Entrepreneure indépendante à Miniac-Morvan, près de Saint-Malo, Émilie Caignet crée des sites web et des automatisations pour les petites entreprises.',
     priority: '0.6',
   },
+  questionnaire: {
+    path: '/questionnaire',
+    title: 'Quel site web créer à Saint-Malo ? Questionnaire | Agence Novara',
+    description: 'Création de site web à Saint-Malo : répondez à 20 questions simples sur votre activité et découvrez la formule adaptée, de 490 à 990 €, sans acompte.',
+    priority: '0.7',
+  },
   mentions: { path: '/mentions-legales', title: 'Mentions légales | Agence Novara', description: 'Éditrice, hébergeur et propriété intellectuelle : les mentions légales du site Agence Novara.', priority: '0.1', noindex: true },
   confidentialite: { path: '/confidentialite', title: 'Politique de confidentialité | Agence Novara', description: 'Comment Agence Novara collecte, utilise et protège vos données personnelles.', priority: '0.1', noindex: true },
   cgv: { path: '/cgv', title: 'Conditions générales de vente | Agence Novara', description: 'Conditions générales de vente des prestations d’Agence Novara : sites web, audits, automatisations et suivi.', priority: '0.1', noindex: true },
