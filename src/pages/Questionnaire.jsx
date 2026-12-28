@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Phone } from 'lucide-react'
 import { Shell } from '../components/ui.jsx'
-import { FORM_WEB, IDENTITY, PLANS } from '../content.js'
+import { IDENTITY, PLANS } from '../content.js'
 import { HONEYPOT } from '../contact.js'
 import { MAX_REPONSE, QUESTIONS, analyser, reponseErreur } from '../questionnaire.js'
 
@@ -79,8 +79,11 @@ export default function Questionnaire() {
   const carte = useRef(null)
   const piege = useRef(null)
   const aBouge = useRef(false)
+  const choix = useRef('') // formule choisie dans les tarifs, transmise dans l'e-mail
 
   useEffect(() => {
+    const demandee = new URLSearchParams(window.location.search).get('formule')
+    choix.current = PLANS.find((p) => p.name === demandee)?.name || ''
     const b = brouillon.lire()
     if (!b?.reponses) return
     setReponses(b.reponses)
@@ -116,7 +119,7 @@ export default function Questionnaire() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sujet: 'questionnaire', reponses: suite, [HONEYPOT]: piege.current || '' }),
+        body: JSON.stringify({ sujet: 'questionnaire', choix: choix.current, reponses: suite, [HONEYPOT]: piege.current || '' }),
         signal: AbortSignal.timeout?.(15000),
       })
       const ok = res.ok && (await res.json()).ok
@@ -201,7 +204,7 @@ export default function Questionnaire() {
           )}
         </form>
         <p className="mt-6 text-center text-[14.5px] leading-relaxed text-slate-body">
-          Vous préférez aller vite ? <a href={FORM_WEB} className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:text-blue-soft">Envoyez une demande rapide</a>
+          Vous préférez appeler ? <a href={`tel:${IDENTITY.phoneIntl}`} className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:text-blue-soft">{IDENTITY.phone}</a>
         </p>
       </section>
     </Shell>

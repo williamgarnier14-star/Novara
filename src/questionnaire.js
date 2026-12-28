@@ -178,13 +178,15 @@ export function analyser(reponses = {}) {
 }
 
 /* ---------- E-mail envoyé à l'agence ---------- */
-export function resumer(reponses) {
+export function resumer(reponses, choix = '') {
+  const voulue = PLANS.find((p) => p.name === choix)?.name
   const a = analyser(reponses)
   const ligne = (id) => String(reponses[id] ?? '').replace(/\s+/g, ' ').trim()
   return {
     sujet: `Questionnaire site web — ${ligne('entreprise').slice(0, 80)} — formule conseillée : ${a.formule}${a.confirmer ? ' (à confirmer)' : ''}`,
     texte: [
       `Formule conseillée : ${a.formule}${a.confirmer ? ' (à confirmer)' : ''}`,
+      ...(voulue ? [`Formule choisie par le client dans les tarifs : ${voulue}`] : []),
       '', 'Pourquoi :', ...a.raisons.map((x) => `- ${x}`),
       ...(a.aConfirmer.length ? ['', 'À confirmer ensemble :', ...a.aConfirmer.map((x) => `- ${x}`)] : []),
       '', `Contact : ${ligne('contact')}`, '', '--- Réponses ---',

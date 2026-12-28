@@ -151,7 +151,7 @@ ${AUTO_FAQ.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 
 ## Contact
 - Site : ${home}
-- Demande de projet web (formulaire) : ${SITE_URL}${FORM_WEB}
+- Demande de projet web (questionnaire) : ${SITE_URL}${FORM_WEB}
 - Demande automatisation (formulaire) : ${SITE_URL}${FORM_AUTO}
 - E-mail : ${I.email}
 - Téléphone : ${I.phone}

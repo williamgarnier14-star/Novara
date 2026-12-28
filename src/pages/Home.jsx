@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { ArrowUpRight, Check, ChevronDown, KeyRound, Server, Wrench } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, Check, ChevronDown, KeyRound, Server, Wrench, Phone, Mail } from 'lucide-react'
 import { STEPS, PLANS, PROJECTS, FAQ, FORM_WEB, QUESTIONNAIRE, IDENTITY } from '../content.js'
 import { Shell, SectionHead } from '../components/ui.jsx'
 import laplaqueThumb from '../assets/laplaque-project-thumb.webp'
@@ -11,10 +11,8 @@ import terraliaThumb from '../assets/terralia-project-thumb.webp'
 import osmeaThumb from '../assets/osmea-project-thumb.webp'
 import PresentationVideo from '../components/PresentationVideo.jsx'
 import Showcase from '../components/Showcase.jsx'
-import ContactForm from '../components/ContactForm.jsx'
 import Reviews from '../components/Reviews.jsx'
 import FounderPhoto from '../components/FounderPhoto.jsx'
-import { FORMULES, UNDECIDED } from '../contact.js'
 
 const PROJECT_IMAGES = { laplaque: laplaqueThumb, emilie: projectThumb, velora: veloraThumb, arbois: arboisThumb, valmont: valmontThumb, terralia: terraliaThumb, osmea: osmeaThumb }
 // Vitrine sous le hero : les sites d'exemple (constante stable pour Showcase)
@@ -43,15 +41,13 @@ function Hero() {
             <span className="inline-flex items-center gap-2">Démarrer mon projet <ArrowUpRight size={17} /></span>
           </a>
           <a
-            href={QUESTIONNAIRE}
-            className="rounded-xl border-2 border-blue-soft/60 px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:border-white/30 hover:bg-white/[0.03]"
+            href="#tarifs"
+            className="rounded-xl border-2 border-white/15 px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:border-white/30 hover:bg-white/[0.03]"
           >
-            Quelle formule choisir ?
+            Voir les tarifs
           </a>
         </div>
-        <a href="#tarifs" className="mt-4 inline-flex min-h-11 items-center gap-2 text-[15.5px] font-semibold text-white underline decoration-blue-soft/70 underline-offset-4 transition-colors duration-200 hover:text-blue-soft">
-          Voir les tarifs
-        </a>
+        <p className="mt-4 text-[14.5px] text-slate-body">20 questions simples, puis la formule adaptée à votre projet.</p>
         <ul className="mx-auto mt-5 flex w-fit max-w-[820px] flex-col items-start justify-center text-left gap-x-6 gap-y-2 text-[14.5px] font-medium text-white/90 md:flex-row">
           {['Sans acompte — vous payez à la livraison', '15 jours de corrections offertes', 'Site et hébergement à votre nom'].map((t) => (
             <li key={t} className="flex items-center gap-2"><Check size={16} className="flex-none text-blue-soft" /> {t}</li>
@@ -123,17 +119,22 @@ function Terms() {
   )
 }
 
-function Contact({ formule, onFormule }) {
+function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-[780px] scroll-mt-28 px-4 py-16 sm:px-6 md:scroll-mt-20 md:py-24">
-      <div className="relative rounded-3xl glow-card px-5 py-9 sm:p-10 md:p-14">
-        <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">Prêt à avoir un site qui vous ressemble ?</h2>
-          <p className="mx-auto mt-4 max-w-lg text-[15.5px] leading-relaxed text-slate-body">
-            Quelques mots suffisent. Je vous recontacte pour un premier échange de 30 minutes, offert et sans engagement.
-          </p>
+      <div className="rounded-3xl glow-card glow-card-strong px-5 py-10 text-center sm:p-10 md:p-14">
+        <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">Quel site vous faut-il ?</h2>
+        <p className="mx-auto mt-4 max-w-lg text-[16px] leading-relaxed text-slate-body">
+          Répondez à 20 questions simples sur votre activité et ce que vous souhaitez. À la fin, nous vous indiquerons la formule adaptée.
+        </p>
+        <a href={QUESTIONNAIRE} className="mt-7 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-blue-glow px-7 text-[17px] font-semibold text-white transition-colors duration-200 hover:bg-blue-deep sm:w-auto">
+          Répondre au questionnaire <ArrowUpRight size={18} />
+        </a>
+        <p className="mt-8 border-t border-white/10 pt-6 text-[14.5px] text-slate-body">Vous préférez nous parler directement ?</p>
+        <div className="mt-2 flex flex-col items-center justify-center gap-x-8 text-[15.5px] font-semibold text-white sm:flex-row">
+          <a href={`tel:${IDENTITY.phoneIntl}`} className="inline-flex min-h-11 items-center gap-2 hover:text-blue-soft"><Phone size={17} /> {IDENTITY.phone}</a>
+          <a href={`mailto:${IDENTITY.email}`} className="inline-flex min-h-11 items-center gap-2 hover:text-blue-soft"><Mail size={17} /> {IDENTITY.email}</a>
         </div>
-        <ContactForm formule={formule} onFormule={onFormule} />
       </div>
     </section>
   )
@@ -158,7 +159,7 @@ function Process() {
   )
 }
 
-function Pricing({ onChoose }) {
+function Pricing() {
   return (
     <section id="tarifs" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 py-16 md:py-24">
       <SectionHead eyebrow="Tarifs" title="Un prix clair, sans surprise" />
@@ -189,8 +190,7 @@ function Pricing({ onChoose }) {
             </ul>
             {p.note && <p className="mt-5 text-[13px] leading-relaxed text-slate-body">{p.note}</p>}
             <a
-              href={`/?formule=${encodeURIComponent(p.name)}#contact`}
-              onClick={(e) => onChoose(e, p.name)}
+              href={`${QUESTIONNAIRE}?formule=${encodeURIComponent(p.name)}`}
               className={`mt-8 rounded-xl px-6 py-3 text-center text-sm font-semibold transition-all duration-200 ${p.highlight ? 'bg-blue-glow text-white hover:bg-blue-deep' : 'border-2 border-white/15 text-white hover:border-white/30 hover:bg-white/[0.03]'}`}
             >
               <span className="inline-flex items-center justify-center gap-1.5">Choisir {p.name} <ArrowUpRight size={15} /></span>
@@ -250,34 +250,17 @@ function Faq() {
 }
 
 export default function Home() {
-  const [formule, setFormule] = useState(UNDECIDED)
-
-  // Lien direct, ex. /?formule=Pro#contact
-  useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get('formule')
-    const found = asked && FORMULES.find((f) => f.value.toLowerCase() === asked.toLowerCase())
-    if (found) setFormule(found.value)
-  }, [])
-
-  // « Choisir Pro » : formule présélectionnée, sans recharger la page
-  function choose(e, name) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return
-    e.preventDefault()
-    setFormule(name)
-    document.getElementById('contact').scrollIntoView()
-  }
-
   return (
     <Shell current="/">
       <Hero />
       <Process />
-      <Pricing onChoose={choose} />
+      <Pricing />
       <Terms />
       <Reviews />
       <Faq />
       <Video />
       <About />
-      <Contact formule={formule} onFormule={setFormule} />
+      <Contact />
     </Shell>
   )
 }

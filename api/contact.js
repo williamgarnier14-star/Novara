@@ -48,7 +48,7 @@ function mailQuestionnaire(input) {
     if (e) errors[q.id] = e
   }
   if (Object.keys(errors).length) return { errors }
-  const { sujet, texte } = resumer(reponses)
+  const { sujet, texte } = resumer(reponses, input.choix)
   const email = findEmail(reponses.contact)
   return { subject: sujet, text: texte, ...(email ? { reply_to: email } : {}) }
 }
