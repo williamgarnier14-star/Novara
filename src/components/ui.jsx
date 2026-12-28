@@ -92,7 +92,8 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
   const isCurrent = (href) => href === current
   const links = pageNav(current)
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-navy-950/70 backdrop-blur-md">
+    // Questionnaire sur mobile : l'en-tête défile avec la page, pour laisser la place au clavier
+    <header className={`${current === '/questionnaire' ? 'relative lg:sticky' : 'sticky'} top-0 z-50 border-b border-white/[0.06] bg-navy-950/70 backdrop-blur-md`}>
       <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-2.5 max-[359px]:gap-1 max-[359px]:px-3 lg:gap-6 lg:px-6 lg:py-5">
         <a href="/" aria-label="Agence Novara, accueil"><Logo compact className="text-[15px] max-[359px]:text-[12px] lg:text-lg" /></a>
         <nav className="hidden gap-5 whitespace-nowrap text-sm font-medium text-slate-body lg:flex xl:gap-6" aria-label="Navigation principale">
