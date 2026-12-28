@@ -102,7 +102,7 @@ export function Header({ current = '/', cta = { label: 'Démarrer mon projet', s
               key={l.label}
               href={l.href}
               aria-current={isCurrent(l.href) ? 'page' : undefined}
-              className={`transition-colors duration-200 hover:text-white ${isCurrent(l.href) ? 'text-white' : ''}`}
+              className={`transition-colors duration-200 hover:text-white ${l.href === '/questionnaire' ? 'hidden min-[1440px]:inline' : ''} ${isCurrent(l.href) ? 'text-white' : ''}`}
             >
               {l.label}
             </a>

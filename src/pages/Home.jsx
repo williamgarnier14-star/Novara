@@ -22,19 +22,19 @@ const SHOWCASE = PROJECTS.map((p) => ({ url: p.url, category: p.category, name: 
 
 function Hero() {
   const intro = (
-    <div className="px-6 pb-12 pt-16 text-center md:pb-20 md:pt-32">
+    <div className="px-6 pb-12 pt-8 text-center md:pb-20 md:pt-32">
       <div className="mx-auto max-w-[880px]">
         <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[13px] font-medium text-slate-body">
           <span className="animate-dot-pulse inline-block h-1.5 w-1.5 rounded-full bg-blue-glow" />
           Sites web dès 490 € · livrés en 1 à 3 jours
         </div>
-        <h1 className="mt-6 text-5xl font-bold leading-[1.05] tracking-[-0.01em] text-white md:text-7xl">
+        <h1 className="mt-5 text-5xl font-bold leading-[1.05] tracking-[-0.01em] text-white md:text-7xl">
           Plus de visibilité, <span className="text-blue-soft">plus de clients</span>.
         </h1>
-        <p className="mx-auto mt-6 max-w-[620px] text-lg leading-relaxed text-slate-body md:text-xl">
+        <p className="mx-auto mt-5 max-w-[620px] text-lg md:mt-6 leading-relaxed text-slate-body md:text-xl">
           Des sites sur mesure, rapides et visibles sur Google, pour les indépendants et petites entreprises de Saint-Malo et du Pays malouin.
         </p>
-        <div className="mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-3.5">
           <a
             href={FORM_WEB}
             className="rounded-xl bg-blue-glow px-7 py-3.5 font-semibold text-white transition-all duration-200 active:scale-[0.97] hover:-translate-y-px hover:bg-blue-deep"
@@ -43,14 +43,14 @@ function Hero() {
             <span className="inline-flex items-center gap-2">Démarrer mon projet <ArrowUpRight size={17} /></span>
           </a>
           <a
-            href="#tarifs"
-            className="rounded-xl border-2 border-white/15 px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:border-white/30 hover:bg-white/[0.03]"
+            href={QUESTIONNAIRE}
+            className="rounded-xl border-2 border-blue-soft/60 px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:border-white/30 hover:bg-white/[0.03]"
           >
-            Voir les tarifs
+            Quelle formule choisir ?
           </a>
         </div>
-        <a href={QUESTIONNAIRE} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[15.5px] font-semibold text-white underline decoration-blue-soft/70 underline-offset-4 transition-colors duration-200 hover:text-blue-soft">
-          Je ne sais pas quelle formule choisir
+        <a href="#tarifs" className="mt-4 inline-flex min-h-11 items-center gap-2 text-[15.5px] font-semibold text-white underline decoration-blue-soft/70 underline-offset-4 transition-colors duration-200 hover:text-blue-soft">
+          Voir les tarifs
         </a>
         <ul className="mx-auto mt-5 flex w-fit max-w-[820px] flex-col items-start justify-center text-left gap-x-6 gap-y-2 text-[14.5px] font-medium text-white/90 md:flex-row">
           {['Sans acompte — vous payez à la livraison', '15 jours de corrections offertes', 'Site et hébergement à votre nom'].map((t) => (
